@@ -1,0 +1,8 @@
+node_modules
+dist
+coverage
+.aws-sam
+package-lock.json
+data/landmarks/patna.json
+data/landmarks/raw/
+samconfig.toml

@@ -1,0 +1,6 @@
+{
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:180];\n(\n  nwr[\"man_made\"~\"^(water_tower|tower|chimney|mast|communications_tower)$\"](25.55,85.05,25.66,85.2);\n  nwr[\"building\"=\"water_tower\"](25.55,85.05,25.66,85.2);\n  nwr[\"amenity\"=\"place_of_worship\"](25.55,85.05,25.66,85.2);\n  nwr[\"railway\"~\"^(station|halt)$\"](25.55,85.05,25.66,85.2);\n  nwr[\"building\"][\"name\"](25.55,85.05,25.66,85.2);\n  way[\"bridge\"][\"name\"][\"highway\"~\"^(motorway|trunk|primary|secondary|tertiary)$\"](25.55,85.05,25.66,85.2);\n  way[\"bridge\"][\"name\"][\"railway\"](25.55,85.05,25.66,85.2);\n  nwr[\"man_made\"=\"bridge\"](25.55,85.05,25.66,85.2);\n  nwr[\"leisure\"=\"stadium\"][\"name\"](25.55,85.05,25.66,85.2);\n  nwr[\"historic\"][\"name\"](25.55,85.05,25.66,85.2);\n  nwr[\"tourism\"~\"^(attraction|museum|viewpoint)$\"][\"name\"](25.55,85.05,25.66,85.2);\n);\nout center tags;",
+  "fetchedAt": "2026-12-18T16:22:29.152Z",
+  "license": "OpenStreetMap contributors, ODbL 1.0"
+}

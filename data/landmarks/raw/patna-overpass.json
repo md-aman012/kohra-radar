@@ -1,0 +1,8790 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-18T16:21:05Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1133738533,
+  "lat": 25.6216198,
+  "lon": 85.0688695,
+  "tags": {
+    "name": "Patliputra",
+    "network": "IR",
+    "operator": "ECR",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "PPTA",
+    "train": "yes",
+    "wikidata": "Q15265674"
+  }
+},
+{
+  "type": "node",
+  "id": 1356134786,
+  "lat": 25.6201136,
+  "lon": 85.1468603,
+  "tags": {
+    "historic": "memorial",
+    "name": "SriKrishna Memorial Hall"
+  }
+},
+{
+  "type": "node",
+  "id": 1356715097,
+  "lat": 25.6171520,
+  "lon": 85.1412622,
+  "tags": {
+    "addr:housename": "Biscomaun Towers",
+    "building": "yes",
+    "name": "Biscomaun Bhavan"
+  }
+},
+{
+  "type": "node",
+  "id": 1358028150,
+  "lat": 25.6163072,
+  "lon": 85.1410845,
+  "tags": {
+    "name": "Srikrishna Science Museum",
+    "tourism": "museum"
+  }
+},
+{
+  "type": "node",
+  "id": 1358037038,
+  "lat": 25.6058747,
+  "lon": 85.1199339,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Shree Premnidhi Roopkala Smarak Panch Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 2287131127,
+  "lat": 25.6040765,
+  "lon": 85.1051668,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "hanuman mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 2652331683,
+  "lat": 25.6069713,
+  "lon": 85.1334882,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "ISKCON Temple",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 2793685789,
+  "lat": 25.6219489,
+  "lon": 85.1310602,
+  "tags": {
+    "building": "school",
+    "name": "B. D. Public School"
+  }
+},
+{
+  "type": "node",
+  "id": 3217293296,
+  "lat": 25.6063037,
+  "lon": 85.1360618,
+  "tags": {
+    "addr:city": "Patna",
+    "amenity": "place_of_worship",
+    "name": "Stupa",
+    "religion": "buddhist"
+  }
+},
+{
+  "type": "node",
+  "id": 3475444908,
+  "lat": 25.6171031,
+  "lon": 85.1413765,
+  "tags": {
+    "building": "university",
+    "name": "Nalanda Open University",
+    "name:en": "Nalanda Open University",
+    "name:hi": "नालन्दा खुला विश्वविद्यालय",
+    "wikidata": "Q6960805"
+  }
+},
+{
+  "type": "node",
+  "id": 3674628465,
+  "lat": 25.6208907,
+  "lon": 85.1424329,
+  "tags": {
+    "name": "गांधी संग्रहालय पटना",
+    "name:en": "Gandhi Museum, Patna",
+    "tourism": "museum"
+  }
+},
+{
+  "type": "node",
+  "id": 4286414000,
+  "lat": 25.6181712,
+  "lon": 85.1217693,
+  "tags": {
+    "addr:postcode": "800001",
+    "addr:street": "East Boring Canal Road",
+    "amenity": "place_of_worship",
+    "name": "Panchmukhi Hanuman Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 4462257489,
+  "lat": 25.5804572,
+  "lon": 85.0842268,
+  "tags": {
+    "historic": "memorial",
+    "name": "Khoja Imli Mazar",
+    "name:en": "Khoja Imli Mazar"
+  }
+},
+{
+  "type": "node",
+  "id": 5261505923,
+  "lat": 25.6543203,
+  "lon": 85.1811273,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "GANGA-GANDAK SAMGHAM",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 5289865353,
+  "lat": 25.6006402,
+  "lon": 85.1913305,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Kali Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 5289865354,
+  "lat": 25.6012158,
+  "lon": 85.1869898,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Durga Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 5314316922,
+  "lat": 25.5999464,
+  "lon": 85.1855402,
+  "tags": {
+    "historic": "memorial",
+    "name": "Ashoka Pillar"
+  }
+},
+{
+  "type": "node",
+  "id": 5594793671,
+  "lat": 25.6032169,
+  "lon": 85.1406785,
+  "tags": {
+    "man_made": "water_tower"
+  }
+},
+{
+  "type": "node",
+  "id": 5618184395,
+  "lat": 25.5786469,
+  "lon": 85.0932378,
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "800002",
+    "addr:street": "Beur, Patna, Bihar 800002",
+    "amenity": "place_of_worship",
+    "name": "Devi Maa Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 5768199586,
+  "lat": 25.5959928,
+  "lon": 85.1174602,
+  "tags": {
+    "addr:city": "Patna",
+    "name": "Sachiwalaya",
+    "operator": "ECR",
+    "railway": "halt",
+    "ref": "SCY",
+    "wikidata": "Q30593340"
+  }
+},
+{
+  "type": "node",
+  "id": 5845682091,
+  "lat": 25.6066738,
+  "lon": 85.1359959,
+  "tags": {
+    "addr:postcode": "800001",
+    "addr:street": "Fraser Road (Mazrul Haque Path)",
+    "amenity": "place_of_worship",
+    "name": "पाटलीपुत्र करुणा स्तूप",
+    "name:en": "Patliputra Karuna Stupa",
+    "name:hi": "पाटलीपुत्र करुणा स्तूप",
+    "religion": "buddhist"
+  }
+},
+{
+  "type": "node",
+  "id": 5845700486,
+  "lat": 25.6095266,
+  "lon": 85.1343546,
+  "tags": {
+    "name": "Maurya Lok Complex",
+    "name:en": "Maurya Lok Complex",
+    "name:hi": "मौर्या लोक कॉम्पलेक्स",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 6265753042,
+  "lat": 25.6449045,
+  "lon": 85.0795938,
+  "tags": {
+    "name": "Digha Bridge Halt",
+    "operator": "ECR",
+    "public_transport": "station",
+    "railway": "halt",
+    "ref": "DGBH",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6552844787,
+  "lat": 25.5575578,
+  "lon": 85.1857887,
+  "tags": {
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 6557338771,
+  "lat": 25.5580104,
+  "lon": 85.1851431,
+  "tags": {
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 7197094206,
+  "lat": 25.6225121,
+  "lon": 85.1240682,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 7200202112,
+  "lat": 25.6235936,
+  "lon": 85.1288379,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 7205814479,
+  "lat": 25.6023027,
+  "lon": 85.1627778,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 7418881886,
+  "lat": 25.6325357,
+  "lon": 85.1152233,
+  "tags": {
+    "name": "Sadaquat Gandhi Ashram",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 7478460558,
+  "lat": 25.6186945,
+  "lon": 85.1640404,
+  "tags": {
+    "addr:street": "Ashok Raj Path",
+    "amenity": "place_of_worship",
+    "name": "Chauhatta Mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 7572390828,
+  "lat": 25.6032109,
+  "lon": 85.1376861,
+  "tags": {
+    "name": "Patna Junction",
+    "name:en": "Patna Junction",
+    "name:hi": "पटना जंक्शन",
+    "operator": "ECR",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "PNBE",
+    "train": "yes",
+    "wikidata": "Q15265677",
+    "wikipedia": "en:Patna Junction railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 7944666582,
+  "lat": 25.5847457,
+  "lon": 85.1635946,
+  "tags": {
+    "name": "Khemnichak",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q135412343"
+  }
+},
+{
+  "type": "node",
+  "id": 7944685821,
+  "lat": 25.5856705,
+  "lon": 85.1867521,
+  "tags": {
+    "name": "Zero Mile",
+    "name:hi": "ज़ीरो माइल",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q135412302"
+  }
+},
+{
+  "type": "node",
+  "id": 7944687362,
+  "lat": 25.5854746,
+  "lon": 85.1735758,
+  "tags": {
+    "name": "Bhootnath",
+    "name:hi": "भूतनाथ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q135412342"
+  }
+},
+{
+  "type": "node",
+  "id": 8026641158,
+  "lat": 25.6030071,
+  "lon": 85.1623451,
+  "tags": {
+    "is_in": "Patna",
+    "name": "Rajendra Nagar Terminal (Patna)",
+    "name:hi": "राजेंद्र नगर टर्मिनल",
+    "name:ur": "راجندر نگر ٹرمینل",
+    "operator": "ECR",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "RJPB",
+    "train": "yes",
+    "wikidata": "Q7286007",
+    "wikipedia": "en:Rajendra Nagar Terminal railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 8117851170,
+  "lat": 25.6005126,
+  "lon": 85.1650391,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Sankat Mochan Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 8117852830,
+  "lat": 25.5960327,
+  "lon": 85.1615972,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Jaleshwar Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 8117973769,
+  "lat": 25.5979133,
+  "lon": 85.1544543,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Gyatri Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 8118416349,
+  "lat": 25.5965442,
+  "lon": 85.1717120,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Sankat Mochan Shiv Shakti Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 8118832686,
+  "lat": 25.6510530,
+  "lon": 85.0800868,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Shiv Mandir nahar ghat",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 8119898367,
+  "lat": 25.5893248,
+  "lon": 85.1594191,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Shiv Shakti Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 8122556346,
+  "lat": 25.5948323,
+  "lon": 85.1631176,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "shiv mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 8150347780,
+  "lat": 25.6187668,
+  "lon": 85.1425286,
+  "tags": {
+    "artist_name": "Anil Sutar",
+    "height": "22",
+    "historic": "memorial",
+    "material": "bronze",
+    "memorial": "statue",
+    "name": "Mahatma Gandhi",
+    "start_date": "2013-02-15",
+    "subject:wikidata": "Q1001",
+    "subject:wikipedia": "hi:महात्मा गांधी",
+    "wikidata": "Q17022073",
+    "wikipedia": "hi:स्टैच्यू ऑफ महात्मा गाँधी, गाँधी मैदान"
+  }
+},
+{
+  "type": "node",
+  "id": 8882521806,
+  "lat": 25.5872961,
+  "lon": 85.1010388,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Maa Sidheshwari Dhaam",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 8916783807,
+  "lat": 25.6106493,
+  "lon": 85.1339763,
+  "tags": {
+    "amenity": "place_of_worship"
+  }
+},
+{
+  "type": "node",
+  "id": 8917218744,
+  "lat": 25.5848528,
+  "lon": 85.0716079,
+  "tags": {
+    "addr:city": "Patna",
+    "addr:housenumber": "Birla colony",
+    "addr:postcode": "801505",
+    "addr:street": "Phulwari Sharif",
+    "amenity": "place_of_worship",
+    "name": "Purani Shiv Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 8917218747,
+  "lat": 25.5833101,
+  "lon": 85.0710860,
+  "tags": {
+    "addr:city": "patna",
+    "addr:housenumber": "birla colony",
+    "addr:postcode": "801505",
+    "addr:street": "phulwari sharif",
+    "amenity": "place_of_worship",
+    "name": "Durga mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 10053499915,
+  "lat": 25.6283653,
+  "lon": 85.1042224,
+  "tags": {
+    "man_made": "tower",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 10090013609,
+  "lat": 25.6348124,
+  "lon": 85.1065304,
+  "tags": {
+    "man_made": "tower",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 10090095609,
+  "lat": 25.6295049,
+  "lon": 85.1047201,
+  "tags": {
+    "man_made": "tower",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 10091325034,
+  "lat": 25.5964563,
+  "lon": 85.1453888,
+  "tags": {
+    "addr:city": "Kankarbagh",
+    "addr:district": "Patna",
+    "addr:housenumber": "01",
+    "addr:state": "Bihar",
+    "address": "Saraswati Niwas, House No. 01, Dr. Ram Govind Singh Path, Behind Panch Shiv Sai Mandir, Kankarbagh",
+    "building": "yes",
+    "name": "ProConnect Integrated Logistics",
+    "website": "https://proconnect.co.in/"
+  }
+},
+{
+  "type": "node",
+  "id": 10091332208,
+  "lat": 25.5964736,
+  "lon": 85.1455754,
+  "tags": {
+    "addr:street": "Dr. Ram Govind Singh Path",
+    "building": "yes",
+    "name": "Rampadarth Enclave"
+  }
+},
+{
+  "type": "node",
+  "id": 10091339565,
+  "lat": 25.5964522,
+  "lon": 85.1453239,
+  "tags": {
+    "addr:street": "Saraswati Bhawan",
+    "building": "yes",
+    "name": "Dr. Shambhu Nath"
+  }
+},
+{
+  "type": "node",
+  "id": 10131816129,
+  "lat": 25.6100070,
+  "lon": 85.1271383,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 10593345947,
+  "lat": 25.6039984,
+  "lon": 85.1162656,
+  "tags": {
+    "addr:city": "Patna, Bihar",
+    "addr:postcode": "800015",
+    "addr:street": "Near Vikas Bhawan New Secretariat",
+    "amenity": "place_of_worship",
+    "name": "Naulakha Durga Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 10593346473,
+  "lat": 25.6184850,
+  "lon": 85.1350673,
+  "tags": {
+    "addr:city": "Patna, Bihar",
+    "addr:postcode": "800001",
+    "addr:street": "Near St. Joseph’s High School",
+    "amenity": "place_of_worship",
+    "name": "Baptist Church Patna",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 10593346637,
+  "lat": 25.6200352,
+  "lon": 85.1278176,
+  "tags": {
+    "addr:city": "Patna, Bihar",
+    "addr:postcode": "800001",
+    "addr:street": "Near Model St. Michael High School",
+    "amenity": "place_of_worship",
+    "name": "St. Mary's Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 10593368425,
+  "lat": 25.6150486,
+  "lon": 85.1536461,
+  "tags": {
+    "addr:city": "Patna, Bihar",
+    "addr:postcode": "800004",
+    "addr:street": "Near Patna Collegiate School",
+    "amenity": "place_of_worship",
+    "name": "Baptist Union Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 10593395681,
+  "lat": 25.5796870,
+  "lon": 85.0724734,
+  "tags": {
+    "addr:city": "Patna, Bihar",
+    "addr:postcode": "801505",
+    "addr:street": "Near Quazi Nagar Masjid",
+    "amenity": "place_of_worship",
+    "name": "Roman Catholic Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 10723124191,
+  "lat": 25.6175410,
+  "lon": 85.0999473,
+  "tags": {
+    "addr:housenumber": "1",
+    "addr:street": "Kanti Verma path",
+    "building": "yes",
+    "name": "1, Kanti Verma path, Dr  B. hattacharya road, Patel Nagar, West Patel Nagar, Adarsh Colony, North Shastri Nagar, Patna, Bihar 800023"
+  }
+},
+{
+  "type": "node",
+  "id": 10789359617,
+  "lat": 25.6041248,
+  "lon": 85.1614865,
+  "tags": {
+    "amenity": "place_of_worship"
+  }
+},
+{
+  "type": "node",
+  "id": 10903081534,
+  "lat": 25.5863800,
+  "lon": 85.1654420,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Manas Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 11149287405,
+  "lat": 25.6108987,
+  "lon": 85.1595649,
+  "tags": {
+    "historic": "monument",
+    "name": "दिनकर चौक",
+    "name:en": "Dinkar Chowk"
+  }
+},
+{
+  "type": "node",
+  "id": 11180992502,
+  "lat": 25.6514138,
+  "lon": 85.0968435,
+  "tags": {
+    "man_made": "mast",
+    "tower:type": "lighting"
+  }
+},
+{
+  "type": "node",
+  "id": 11194431138,
+  "lat": 25.6173290,
+  "lon": 85.1355458,
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "Patna",
+    "addr:postcode": "800001",
+    "addr:street": "Christian Colony",
+    "name": "Bihar Museum of Wax",
+    "tourism": "museum"
+  }
+},
+{
+  "type": "node",
+  "id": 11241263837,
+  "lat": 25.5876875,
+  "lon": 85.1579647,
+  "tags": {
+    "addr:postcode": "800020",
+    "addr:street": "90 Feet Road",
+    "name": "अरविंद रेसीडेंसी",
+    "name:en": "Arvind Lok Residency",
+    "name:hi": "अरविंद लोक रेसीडेंसी",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 11252725839,
+  "lat": 25.5877446,
+  "lon": 85.1582438,
+  "tags": {
+    "addr:postcode": "800020",
+    "addr:street": "90 Feet Road",
+    "name": "अशोक रेजीडेंसी",
+    "name:en": "Ashoka Residency",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 11691681883,
+  "lat": 25.5914758,
+  "lon": 85.1494696,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Hanuman Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 11697581172,
+  "lat": 25.5954363,
+  "lon": 85.1300168,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Devi sthan",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 11697811492,
+  "lat": 25.6000520,
+  "lon": 85.1306749,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "hanuman mandir,mithapur",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 11697847751,
+  "lat": 25.6001912,
+  "lon": 85.1308157,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Sri digamber Jain mandir"
+  }
+},
+{
+  "type": "node",
+  "id": 11698439497,
+  "lat": 25.6067464,
+  "lon": 85.1428624,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Shiva's temple",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 11698518074,
+  "lat": 25.6189986,
+  "lon": 85.1160625,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 11698546452,
+  "lat": 25.5958367,
+  "lon": 85.1706344,
+  "tags": {
+    "communication:radio": "yes",
+    "man_made": "mast",
+    "tower:construction": "airtel_fiber",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11698575177,
+  "lat": 25.5955193,
+  "lon": 85.1757127,
+  "tags": {
+    "castle_type": "palace",
+    "historic": "castle",
+    "name": "shubham palace"
+  }
+},
+{
+  "type": "node",
+  "id": 11698586049,
+  "lat": 25.5961670,
+  "lon": 85.1745412,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Shree Shani Dev Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 11698666962,
+  "lat": 25.6065089,
+  "lon": 85.1678663,
+  "tags": {
+    "leisure": "stadium",
+    "name": "Cricket Academy of Bihar"
+  }
+},
+{
+  "type": "node",
+  "id": 11698678292,
+  "lat": 25.6124517,
+  "lon": 85.1187501,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 11698706814,
+  "lat": 25.6127830,
+  "lon": 85.1187361,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Hanuman temple",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 12162968290,
+  "lat": 25.5866072,
+  "lon": 85.0802796,
+  "tags": {
+    "addr:city": "patna",
+    "addr:postcode": "801505",
+    "addr:street": "Phulwari Sharif",
+    "name": "Phulwari Sharif",
+    "operator": "ECR",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "PWS",
+    "train": "yes",
+    "wikidata": "Q16898365",
+    "wikipedia": "en:Phulwari Sharif railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 12595833417,
+  "lat": 25.5973145,
+  "lon": 85.1749174,
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "Patna",
+    "addr:postcode": "800020",
+    "addr:street": "Bhootnath Road",
+    "amenity": "place_of_worship",
+    "name": "Bhootnath Shiv Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 12595859362,
+  "lat": 25.6180748,
+  "lon": 85.0576715,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Issyoga MSMB Bhawan",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 12595930696,
+  "lat": 25.5916278,
+  "lon": 85.1735907,
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "Patna",
+    "addr:postcode": "800026",
+    "addr:street": "Bhootnath Road",
+    "amenity": "place_of_worship",
+    "name": "Mahaveer Mandir Bhootanth Mata Rani",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 12596105898,
+  "lat": 25.6421412,
+  "lon": 85.1024459,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Saraswati Mandir"
+  }
+},
+{
+  "type": "node",
+  "id": 12596111108,
+  "lat": 25.6425659,
+  "lon": 85.1026412,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Saamudayik Bhavan"
+  }
+},
+{
+  "type": "node",
+  "id": 12596135681,
+  "lat": 25.6410133,
+  "lon": 85.1010205,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Shiv mandir"
+  }
+},
+{
+  "type": "node",
+  "id": 12596140058,
+  "lat": 25.6416354,
+  "lon": 85.1010573,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Hanuman Mandir"
+  }
+},
+{
+  "type": "node",
+  "id": 12596167304,
+  "lat": 25.6400140,
+  "lon": 85.0536068,
+  "tags": {
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 12596236995,
+  "lat": 25.6402131,
+  "lon": 85.0507326,
+  "tags": {
+    "addr:city": "danapur",
+    "addr:district": "patna",
+    "addr:postcode": "801503",
+    "addr:street": "Macchua toli",
+    "amenity": "place_of_worship",
+    "name": "Hanuman Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 12596242728,
+  "lat": 25.6393871,
+  "lon": 85.0501500,
+  "tags": {
+    "addr:city": "danapur",
+    "addr:district": "patna",
+    "addr:postcode": "801503",
+    "addr:street": "Danapur pulice station, Badi Machchua Toli",
+    "amenity": "place_of_worship",
+    "name": "Jai Maa Kali Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 12596306948,
+  "lat": 25.6415027,
+  "lon": 85.0546084,
+  "tags": {
+    "addr:city": "danapur",
+    "addr:district": "patna",
+    "addr:postcode": "801503",
+    "addr:street": "Gola road uttari more sadar bazar road",
+    "amenity": "place_of_worship",
+    "name": "Sree Shree Choti Devi Ji Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 12596313090,
+  "lat": 25.6392760,
+  "lon": 85.0545635,
+  "tags": {
+    "addr:city": "danapur",
+    "addr:district": "patna",
+    "addr:postcode": "801503",
+    "addr:street": "Gola Road",
+    "amenity": "place_of_worship",
+    "name": "Shree Ram Janki Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 12596345551,
+  "lat": 25.6404887,
+  "lon": 85.0569278,
+  "tags": {
+    "addr:city": "danapur",
+    "addr:district": "patna",
+    "addr:postcode": "801503",
+    "addr:street": "Tarkariya bazar",
+    "amenity": "place_of_worship",
+    "name": "Bajrangbali mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 12596378942,
+  "lat": 25.6425863,
+  "lon": 85.0575808,
+  "tags": {
+    "addr:city": "danapur",
+    "addr:district": "patna",
+    "addr:postcode": "801503",
+    "addr:street": "Near Tarkariya bazzar",
+    "amenity": "place_of_worship",
+    "name": "Teliya Mahadev Temple",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 12596380679,
+  "lat": 25.6419315,
+  "lon": 85.0570725,
+  "tags": {
+    "addr:city": "danapur",
+    "addr:district": "patna",
+    "addr:postcode": "801503",
+    "addr:street": "Tarkariya bazzar",
+    "amenity": "place_of_worship",
+    "name": "Devi sthan, Tarkariya bazzar",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 12596382820,
+  "lat": 25.5933430,
+  "lon": 85.1600695,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "durga mandir"
+  }
+},
+{
+  "type": "node",
+  "id": 12596386095,
+  "lat": 25.6423533,
+  "lon": 85.0591191,
+  "tags": {
+    "addr:city": "danapur",
+    "addr:district": "patna",
+    "addr:postcode": "801503",
+    "addr:street": "Nichali road, takiyapar",
+    "amenity": "place_of_worship",
+    "name": "Sri Sri Thakurbaari Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 12596397753,
+  "lat": 25.5883072,
+  "lon": 85.1620245,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "mandir"
+  }
+},
+{
+  "type": "node",
+  "id": 12596409566,
+  "lat": 25.5897890,
+  "lon": 85.1683818,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "mandir"
+  }
+},
+{
+  "type": "node",
+  "id": 12596502034,
+  "lat": 25.6257959,
+  "lon": 85.0539313,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "hanuman mandir"
+  }
+},
+{
+  "type": "node",
+  "id": 12597673767,
+  "lat": 25.6465770,
+  "lon": 85.0631385,
+  "tags": {
+    "addr:city": "danapur",
+    "addr:district": "patna",
+    "addr:postcode": "800012",
+    "addr:street": "Danapur Nizamat",
+    "amenity": "place_of_worship",
+    "name": "Sri Surya Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 12613400113,
+  "lat": 25.5922322,
+  "lon": 85.1138948,
+  "tags": {
+    "check_date": "2025-02-24",
+    "name": "Bapu Tower",
+    "tourism": "museum"
+  }
+},
+{
+  "type": "node",
+  "id": 12757439126,
+  "lat": 25.5753601,
+  "lon": 85.1181382,
+  "tags": {
+    "addr:housenumber": "VishunpurPakri",
+    "addr:street": "70 Feet Road",
+    "amenity": "place_of_worship",
+    "name": "Radha Krishna Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 12987605054,
+  "lat": 25.6046220,
+  "lon": 85.1746959,
+  "tags": {
+    "addr": "Infront of water pump house, Saketpuri, Near Bazaar Samiti, Patna - 800016",
+    "addr:city": "Patna",
+    "addr:district": "Patna",
+    "addr:postcode": "800016",
+    "addr:street": "Bahadurpur Road",
+    "building": "house",
+    "name": "Sinha Niwas"
+  }
+},
+{
+  "type": "node",
+  "id": 13234324356,
+  "lat": 25.5763224,
+  "lon": 85.1897525,
+  "tags": {
+    "name": "Patliputra Bus Terminal",
+    "name:hi": "पाटलिपुत्र बस टर्मिनल",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13234324383,
+  "lat": 25.5935082,
+  "lon": 85.1571167,
+  "tags": {
+    "name": "Malahi Pakri",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q135412326"
+  }
+},
+{
+  "type": "node",
+  "id": 13236162083,
+  "lat": 25.5725699,
+  "lon": 85.1961261,
+  "tags": {
+    "man_made": "mast"
+  }
+},
+{
+  "type": "node",
+  "id": 13440411528,
+  "lat": 25.5830316,
+  "lon": 85.1183050,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Shree Hanuman Mandir",
+    "name:hi": "श्री हनुमान मंदिर",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 13440411529,
+  "lat": 25.5831207,
+  "lon": 85.1184153,
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "Patna",
+    "addr:postcode": "800002",
+    "addr:street": "70 Feet Road",
+    "amenity": "place_of_worship",
+    "name": "Durga Mandir",
+    "name:hi": "दुर्गा मंदिर",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 13607660704,
+  "lat": 25.6248769,
+  "lon": 85.0970788,
+  "tags": {
+    "building": "warehouse",
+    "name": "Utsav Gas Seva"
+  }
+},
+{
+  "type": "node",
+  "id": 13607660709,
+  "lat": 25.6245401,
+  "lon": 85.0969461,
+  "tags": {
+    "building": "commercial",
+    "name": "AB Mart"
+  }
+},
+{
+  "type": "node",
+  "id": 13607660741,
+  "lat": 25.6219784,
+  "lon": 85.0948204,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Balaji Vishnu mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 13680806801,
+  "lat": 25.6296012,
+  "lon": 85.1039141,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Khatu Shyam Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 13683743202,
+  "lat": 25.6022609,
+  "lon": 85.0750320,
+  "tags": {
+    "addr:postcode": "800014",
+    "addr:street": "Murlichak",
+    "amenity": "place_of_worship",
+    "name": "Devisthan Murlichak",
+    "opening_hours": "24/7"
+  }
+},
+{
+  "type": "node",
+  "id": 14455144702,
+  "lat": 25.6056733,
+  "lon": 85.1365870,
+  "tags": {
+    "name": "Buddha Smirti Museum",
+    "tourism": "museum"
+  }
+},
+{
+  "type": "node",
+  "id": 14495498726,
+  "lat": 25.5998233,
+  "lon": 85.1859686,
+  "tags": {
+    "name": "Hall of the 80 pillars",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "way",
+  "id": 28736903,
+  "center": {
+    "lat": 25.6188586,
+    "lon": 85.1584661
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "motorroad": "no",
+    "name": "Ashok Raj Path",
+    "name:en": "Ashok Raj Path",
+    "name:etymology:wikidata": "Q8589",
+    "name:hi": "अशोक राज पथ",
+    "oneway": "yes",
+    "ref:old": "NH30",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 96982905,
+  "center": {
+    "lat": 25.5847140,
+    "lon": 85.1325379
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Flyover",
+    "oneway": "yes",
+    "ref": "NH22",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 96992659,
+  "center": {
+    "lat": 25.5845332,
+    "lon": 85.1264663
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Flyover",
+    "oneway": "yes",
+    "ref": "NH22",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 97955310,
+  "center": {
+    "lat": 25.6003607,
+    "lon": 85.1356205
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Flyover",
+    "oneway": "yes",
+    "ref": "NH139",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 97955350,
+  "center": {
+    "lat": 25.5887855,
+    "lon": 85.1025193
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "Chitkohara Flyover"
+  }
+},
+{
+  "type": "way",
+  "id": 129092341,
+  "center": {
+    "lat": 25.6060046,
+    "lon": 85.1422439
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "layer": "1",
+    "name": "Station Road Flyover",
+    "name:hi": "स्टेशन रोड फ्लाईओवर",
+    "name:ur": "اسٹیشن روڈ فلائی اوور",
+    "oneway": "yes",
+    "ref": "NH922"
+  }
+},
+{
+  "type": "way",
+  "id": 129092349,
+  "center": {
+    "lat": 25.6104776,
+    "lon": 85.1427493
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "Chiriya Taar overbridge",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 129093872,
+  "center": {
+    "lat": 25.6027487,
+    "lon": 85.1332982
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "junction": "roundabout",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Station Road Flyover",
+    "name:hi": "स्टेशन रोड फ्लाईओवर",
+    "name:ur": "اسٹیشن روڈ فلائی اوور",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 133727151,
+  "center": {
+    "lat": 25.6186184,
+    "lon": 85.1482762
+  },
+  "tags": {
+    "name": "Sahid Kargil Chowk",
+    "name:en": "Sahid kargil chowk",
+    "name:hi": "शहीद कारगिल चौक",
+    "surface": "grass",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "way",
+  "id": 133729056,
+  "center": {
+    "lat": 25.6078900,
+    "lon": 85.1674453
+  },
+  "tags": {
+    "leisure": "stadium",
+    "name": "Moin-ul-Haq Stadium",
+    "name:en": "Moin-ul-Haq Stadium",
+    "name:etymology:wikidata": "Q16006807",
+    "name:hi": "मोइन उल हक स्टेडियम",
+    "wikidata": "Q6894602"
+  }
+},
+{
+  "type": "way",
+  "id": 137824466,
+  "center": {
+    "lat": 25.6416298,
+    "lon": 85.0857116
+  },
+  "tags": {
+    "building": "yes",
+    "name": "St. Xavier's College"
+  }
+},
+{
+  "type": "way",
+  "id": 140117325,
+  "center": {
+    "lat": 25.5994296,
+    "lon": 85.1239335
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "R Block Road Flyover",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 140118265,
+  "center": {
+    "lat": 25.5995209,
+    "lon": 85.1187738
+  },
+  "tags": {
+    "building": "yes",
+    "name": "State Legislature"
+  }
+},
+{
+  "type": "way",
+  "id": 140118268,
+  "center": {
+    "lat": 25.5996629,
+    "lon": 85.1170226
+  },
+  "tags": {
+    "building": "yes",
+    "name": "State Secretariat",
+    "name:en": "State Secretariat",
+    "name:hi": "सचिवालय"
+  }
+},
+{
+  "type": "way",
+  "id": 146351041,
+  "center": {
+    "lat": 25.6028278,
+    "lon": 85.1457659
+  },
+  "tags": {
+    "bicycle": "yes",
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Chiriya Taar overbridge",
+    "oneway": "yes",
+    "ref": "NH139"
+  }
+},
+{
+  "type": "way",
+  "id": 146351042,
+  "center": {
+    "lat": 25.6033652,
+    "lon": 85.1584718
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Rajendra Nagar Flyover",
+    "name:en": "Rajendra Nagar Flyover",
+    "name:etymology:wikidata": "Q15271424",
+    "name:hi": "राजेंद्र नगर फ्लाईओवर",
+    "oneway": "yes",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 146351043,
+  "center": {
+    "lat": 25.6033964,
+    "lon": 85.1583902
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Rajendra Nagar Flyover",
+    "name:en": "Rajendra Nagar Flyover",
+    "name:etymology:wikidata": "Q15271424",
+    "name:hi": "राजेंद्र नगर फ्लाईओवर",
+    "oneway": "yes",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 146351047,
+  "center": {
+    "lat": 25.6002427,
+    "lon": 85.1581099
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "name": "Rajendra Nagar Flyover",
+    "name:en": "Rajendra Nagar Flyover",
+    "name:etymology:wikidata": "Q15271424",
+    "name:hi": "राजेंद्र नगर फ्लाईओवर",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 169832570,
+  "center": {
+    "lat": 25.6020095,
+    "lon": 85.1413401
+  },
+  "tags": {
+    "bicycle": "yes",
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Chiriya Taar overbridge",
+    "oneway": "yes",
+    "ref": "NH139"
+  }
+},
+{
+  "type": "way",
+  "id": 169832572,
+  "center": {
+    "lat": 25.6058387,
+    "lon": 85.1406765
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "Station Road Flyover",
+    "name:hi": "स्टेशन रोड फ्लाईओवर",
+    "name:ur": "اسٹیشن روڈ فلائی اوور",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 193368538,
+  "center": {
+    "lat": 25.6021739,
+    "lon": 85.1656917
+  },
+  "tags": {
+    "bridge": "yes",
+    "foot": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Dhanush Setu Flyover",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 193368638,
+  "center": {
+    "lat": 25.6018434,
+    "lon": 85.1664666
+  },
+  "tags": {
+    "bridge": "yes",
+    "foot": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Dhanush Setu",
+    "oneway": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 206486197,
+  "center": {
+    "lat": 25.6202931,
+    "lon": 85.1394700
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "monument",
+    "name": "गोलघर",
+    "name:en": "Golghar",
+    "roof:shape": "dome",
+    "wikidata": "Q3630493",
+    "wikipedia": "en:Golghar"
+  }
+},
+{
+  "type": "way",
+  "id": 223213817,
+  "center": {
+    "lat": 25.6234529,
+    "lon": 85.1097162
+  },
+  "tags": {
+    "building": "apartments",
+    "name": "Alankar Palace"
+  }
+},
+{
+  "type": "way",
+  "id": 223214012,
+  "center": {
+    "lat": 25.6213934,
+    "lon": 85.1098030
+  },
+  "tags": {
+    "addr:city": "Boring Road",
+    "addr:district": "Patna",
+    "addr:housenumber": "305",
+    "addr:postcode": "800014",
+    "addr:street": "Hamara St.",
+    "amenity": "studio",
+    "building": "house",
+    "email": "theweddingknots.in@gmail.com",
+    "name": "TheWeddingKnots.In",
+    "studio": "video"
+  }
+},
+{
+  "type": "way",
+  "id": 226301369,
+  "center": {
+    "lat": 25.6276645,
+    "lon": 85.1042415
+  },
+  "tags": {
+    "building": "yes",
+    "building:levels": "4",
+    "name": "Dropdati kunj",
+    "roof:shape": "flat",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 258106041,
+  "center": {
+    "lat": 25.6187077,
+    "lon": 85.1090583
+  },
+  "tags": {
+    "addr:street": "Boring Road",
+    "amenity": "library",
+    "building": "yes",
+    "name": "Central Library",
+    "operator": "AN College"
+  }
+},
+{
+  "type": "way",
+  "id": 292261987,
+  "center": {
+    "lat": 25.5806150,
+    "lon": 85.0508351
+  },
+  "tags": {
+    "addr:city": "khagaul,patna",
+    "addr:street": "chhoti badal pura",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "mahavir & shiv mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "way",
+  "id": 292266040,
+  "center": {
+    "lat": 25.5803235,
+    "lon": 85.0508512
+  },
+  "tags": {
+    "addr:city": "khagaul,patna",
+    "addr:street": "chhoti badalpura",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "durga mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "way",
+  "id": 292282997,
+  "center": {
+    "lat": 25.5843930,
+    "lon": 85.0501409
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:street": "new colony,khagaul",
+    "building": "commercial",
+    "name": "bijli office"
+  }
+},
+{
+  "type": "way",
+  "id": 292283000,
+  "center": {
+    "lat": 25.5855121,
+    "lon": 85.0516571
+  },
+  "tags": {
+    "building": "house",
+    "name": "quarter no.221ef"
+  }
+},
+{
+  "type": "way",
+  "id": 297113170,
+  "center": {
+    "lat": 25.6035352,
+    "lon": 85.1668506
+  },
+  "tags": {
+    "bridge": "yes",
+    "foot": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Dhanush Setu flyover",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 297117122,
+  "center": {
+    "lat": 25.6002455,
+    "lon": 85.1740004
+  },
+  "tags": {
+    "amenity": "college",
+    "building": "yes",
+    "name": "Nalanda medical College"
+  }
+},
+{
+  "type": "way",
+  "id": 315435196,
+  "center": {
+    "lat": 25.5908053,
+    "lon": 85.1020379
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "Chitkohara Flyover"
+  }
+},
+{
+  "type": "way",
+  "id": 315478894,
+  "center": {
+    "lat": 25.5751368,
+    "lon": 85.1263594
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Patna - Gaya",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 315478906,
+  "center": {
+    "lat": 25.5919758,
+    "lon": 85.1676871
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "tertiary",
+    "name": "Kanti Factory Road"
+  }
+},
+{
+  "type": "way",
+  "id": 315604518,
+  "center": {
+    "lat": 25.6201434,
+    "lon": 85.1468479
+  },
+  "tags": {
+    "building": "yes",
+    "name": "SriKrishna Memorial Hall",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 315604588,
+  "center": {
+    "lat": 25.6066782,
+    "lon": 85.1359913
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Stupa",
+    "religion": "buddhist",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 316544874,
+  "center": {
+    "lat": 25.5988148,
+    "lon": 85.1227009
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "R Block Road Flyover",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 323806664,
+  "center": {
+    "lat": 25.6172434,
+    "lon": 85.1408161
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "building": "commercial",
+    "name": "Biscomaun Towers"
+  }
+},
+{
+  "type": "way",
+  "id": 332266289,
+  "center": {
+    "lat": 25.6043175,
+    "lon": 85.1382419
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "building": "hotel",
+    "name": "Hotel City Centre"
+  }
+},
+{
+  "type": "way",
+  "id": 333587642,
+  "center": {
+    "lat": 25.6043729,
+    "lon": 85.1386731
+  },
+  "tags": {
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Cinema Center"
+  }
+},
+{
+  "type": "way",
+  "id": 333587651,
+  "center": {
+    "lat": 25.6001690,
+    "lon": 85.1350832
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower"
+  }
+},
+{
+  "type": "way",
+  "id": 333587655,
+  "center": {
+    "lat": 25.6056508,
+    "lon": 85.1355005
+  },
+  "tags": {
+    "historic": "archaeological_site",
+    "name": "Jain Ruins"
+  }
+},
+{
+  "type": "way",
+  "id": 339927950,
+  "center": {
+    "lat": 25.5936711,
+    "lon": 85.1795501
+  },
+  "tags": {
+    "amenity": "community_centre",
+    "building": "yes",
+    "community_centre": "community_hall",
+    "name": "Bhagwat Milan Mandir"
+  }
+},
+{
+  "type": "way",
+  "id": 365035159,
+  "center": {
+    "lat": 25.5821654,
+    "lon": 85.0514547
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Neora Road",
+    "oneway": "yes",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 367456766,
+  "center": {
+    "lat": 25.6007577,
+    "lon": 85.1716551
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "800026",
+    "addr:street": "Savitri Devi Road",
+    "building": "apartments",
+    "building:levels": "3",
+    "name": "Savitri Bhawan"
+  }
+},
+{
+  "type": "way",
+  "id": 367457209,
+  "center": {
+    "lat": 25.6010359,
+    "lon": 85.1717630
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "800026",
+    "addr:street": "Savitri Devi Road",
+    "building": "yes",
+    "name": "Ranbaxy Laboratories",
+    "office": "company"
+  }
+},
+{
+  "type": "way",
+  "id": 367459185,
+  "center": {
+    "lat": 25.6009552,
+    "lon": 85.1711787
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "800026",
+    "addr:street": "Kumhrar Road",
+    "building": "yes",
+    "name": "Yadav Timber",
+    "office": "company"
+  }
+},
+{
+  "type": "way",
+  "id": 367478661,
+  "center": {
+    "lat": 25.6050640,
+    "lon": 85.1662846
+  },
+  "tags": {
+    "bridge": "yes",
+    "foot": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Dhanush Setu Flyover",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 367479555,
+  "center": {
+    "lat": 25.6027194,
+    "lon": 85.1626453
+  },
+  "tags": {
+    "building": "train_station",
+    "name": "Rajendra Nagar Terminal"
+  }
+},
+{
+  "type": "way",
+  "id": 376484110,
+  "center": {
+    "lat": 25.5801932,
+    "lon": 85.0832414
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:housenumber": "Fancy Market",
+    "addr:postcode": "801505",
+    "addr:street": "haroon nager sector 2 , phulwari sharif",
+    "building": "yes",
+    "building:levels": "1",
+    "name": "Punjab Sports & Gift",
+    "opening_hours": "09:00-21:00",
+    "shop": "sports_and_gift_Item",
+    "smoking": "outside"
+  }
+},
+{
+  "type": "way",
+  "id": 376484236,
+  "center": {
+    "lat": 25.5829294,
+    "lon": 85.0834104
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:housenumber": "41",
+    "addr:postcode": "801505",
+    "addr:street": "shanti kunj",
+    "building": "house",
+    "building:levels": "3",
+    "name": "Shamshad Ahmed"
+  }
+},
+{
+  "type": "way",
+  "id": 379746700,
+  "center": {
+    "lat": 25.5794146,
+    "lon": 85.0824432
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:postcode": "801505",
+    "addr:street": "haroon nager 2",
+    "amenity": "fuel",
+    "brand": "Bharat Petroleum",
+    "brand:wikidata": "Q854826",
+    "brand:wikipedia": "en:Bharat Petroleum",
+    "building": "yes",
+    "name": "Bharat Petroleum",
+    "name:en": "Indian Oil",
+    "name:hi": "Indian Oil",
+    "opening_hours": "24/7"
+  }
+},
+{
+  "type": "way",
+  "id": 387137623,
+  "center": {
+    "lat": 25.5991209,
+    "lon": 85.1849604
+  },
+  "tags": {
+    "historic": "archaeological_site",
+    "leisure": "park",
+    "name": "Kumhrar Excavation Park",
+    "wikipedia:en": "Kumhrar"
+  }
+},
+{
+  "type": "way",
+  "id": 387587894,
+  "center": {
+    "lat": 25.5852293,
+    "lon": 85.0954069
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:postcode": "800002",
+    "addr:street": "Khagaul Anisabad Road",
+    "amenity": "bank",
+    "atm": "yes",
+    "brand": "IDBI Bank",
+    "brand:wikidata": "Q3633485",
+    "brand:wikipedia": "en:IDBI Bank",
+    "building": "yes",
+    "drive_through": "no",
+    "name": "IDBI Bank",
+    "name:en": "IDBI Bank",
+    "old_name": "Industrial Development Bank of India",
+    "opening_hours": "Monday 10 am-4 pm  Tuesday 10 am-4 pm  Wednesday 10 am-4 pm  Thursday 10 am-4 pm  Friday 10 am-4 pm  Saturday Closed  Sunday Closed",
+    "short_name": "IDBI",
+    "website": "https://www.idbi.com"
+  }
+},
+{
+  "type": "way",
+  "id": 388210922,
+  "center": {
+    "lat": 25.6038693,
+    "lon": 85.1330043
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "Buddha Marg Flyover",
+    "name:en": "Buddha Marg Flyover",
+    "name:etymology:wikidata": "Q9441",
+    "name:hi": "बुद्ध मार्ग फ्लाईओवर",
+    "oneway": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 388210925,
+  "center": {
+    "lat": 25.6030374,
+    "lon": 85.1466793
+  },
+  "tags": {
+    "bicycle": "yes",
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Chiriya Taar overbridge",
+    "oneway": "yes",
+    "ref": "NH139"
+  }
+},
+{
+  "type": "way",
+  "id": 388210926,
+  "center": {
+    "lat": 25.6035617,
+    "lon": 85.1420815
+  },
+  "tags": {
+    "bicycle": "yes",
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Chiriya Taar overbridge",
+    "oneway": "yes",
+    "ref": "NH922"
+  }
+},
+{
+  "type": "way",
+  "id": 388210929,
+  "center": {
+    "lat": 25.6056708,
+    "lon": 85.1658359
+  },
+  "tags": {
+    "bridge": "yes",
+    "foot": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Dhanush Setu Flyover",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 388210931,
+  "center": {
+    "lat": 25.6021313,
+    "lon": 85.1640098
+  },
+  "tags": {
+    "bridge": "yes",
+    "foot": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Dhanush Setu Flyover",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 388210933,
+  "center": {
+    "lat": 25.6040316,
+    "lon": 85.1366103
+  },
+  "tags": {
+    "alt_name": "Hanuman Temple",
+    "amenity": "place_of_worship",
+    "building": "temple",
+    "name": "Mahavir Sthan",
+    "name:en": "Mahavir Sthan (Hanuman Temple)",
+    "name:hi": "महावीर स्थान (हनुमान मंदिर)",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "way",
+  "id": 388210940,
+  "center": {
+    "lat": 25.6050064,
+    "lon": 85.1417012
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "layer": "1",
+    "name": "Station Road Flyover",
+    "name:hi": "स्टेशन रोड फ्लाईओवर",
+    "name:ur": "اسٹیشن روڈ فلائی اوور",
+    "oneway": "yes",
+    "ref": "NH922"
+  }
+},
+{
+  "type": "way",
+  "id": 388210955,
+  "center": {
+    "lat": 25.6020540,
+    "lon": 85.1317373
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "layer": "1",
+    "name": "R Block Road Flyover",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 388210962,
+  "center": {
+    "lat": 25.5982771,
+    "lon": 85.1252882
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "layer": "1",
+    "name": "Flyover",
+    "ref": "NH139",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 388210965,
+  "center": {
+    "lat": 25.6014966,
+    "lon": 85.1399311
+  },
+  "tags": {
+    "bicycle": "yes",
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "Chiriya Taar overbridge",
+    "oneway": "yes",
+    "ref": "NH139"
+  }
+},
+{
+  "type": "way",
+  "id": 388216799,
+  "center": {
+    "lat": 25.5995635,
+    "lon": 85.1248002
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "layer": "1",
+    "name": "R Block Road Flyover",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 388216805,
+  "center": {
+    "lat": 25.5975811,
+    "lon": 85.1233132
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "layer": "1",
+    "name": "Flyover",
+    "ref": "NH139",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 388217906,
+  "center": {
+    "lat": 25.6042615,
+    "lon": 85.1366290
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "Station Road Flyover",
+    "name:hi": "स्टेशन रोड फ्लाईओवर",
+    "name:ur": "اسٹیشن روڈ فلائی اوور",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 388217907,
+  "center": {
+    "lat": 25.6042697,
+    "lon": 85.1369383
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "Station Road Flyover",
+    "name:hi": "स्टेशन रोड फ्लाईओवर",
+    "name:ur": "اسٹیشن روڈ فلائی اوور",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 388306538,
+  "center": {
+    "lat": 25.5929214,
+    "lon": 85.1015731
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "Chitkohara Flyover"
+  }
+},
+{
+  "type": "way",
+  "id": 412677191,
+  "center": {
+    "lat": 25.6032614,
+    "lon": 85.1354736
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 412898805,
+  "center": {
+    "lat": 25.5785856,
+    "lon": 85.0783476
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:postcode": "801505",
+    "amenity": "cinema",
+    "building": "yes",
+    "name": "Susil Plaza",
+    "opening_hours": "09:00-21:00"
+  }
+},
+{
+  "type": "way",
+  "id": 449239477,
+  "center": {
+    "lat": 25.6002693,
+    "lon": 85.1580172
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "name": "Rajendra Nagar Flyover",
+    "name:en": "Rajendra Nagar Flyover",
+    "name:etymology:wikidata": "Q15271424",
+    "name:hi": "राजेंद्र नगर फ्लाईओवर",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 461574598,
+  "center": {
+    "lat": 25.5996216,
+    "lon": 85.1985844
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "tertiary",
+    "layer": "1",
+    "name": "Agam Kuan Flyover",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 461575855,
+  "center": {
+    "lat": 25.5970890,
+    "lon": 85.1963199
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "Flyover",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 477642225,
+  "center": {
+    "lat": 25.6012716,
+    "lon": 85.1993199
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "tertiary",
+    "layer": "1",
+    "name": "Agam Kuan Flyover",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 568891717,
+  "center": {
+    "lat": 25.5854316,
+    "lon": 85.1877772
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "layer": "1",
+    "motorroad": "no",
+    "name": "Flyover",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 585465362,
+  "center": {
+    "lat": 25.6127539,
+    "lon": 85.1284629
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "800001",
+    "building": "hotel",
+    "name": "Hotel Element Guestline"
+  }
+},
+{
+  "type": "way",
+  "id": 590736674,
+  "center": {
+    "lat": 25.6164020,
+    "lon": 85.1487274
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Udyog Bhavan",
+    "name:en": "Udyog Bhavan",
+    "name:hi": "उद्योग भवन"
+  }
+},
+{
+  "type": "way",
+  "id": 602999978,
+  "center": {
+    "lat": 25.6245318,
+    "lon": 85.1096098
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "800013",
+    "addr:street": "Road no. 3",
+    "building": "apartments",
+    "building:levels": "5",
+    "name": "Shankar Sadan Apartment"
+  }
+},
+{
+  "type": "way",
+  "id": 603002038,
+  "center": {
+    "lat": 25.6247339,
+    "lon": 85.1096627
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "800013",
+    "addr:street": "Road no. 3",
+    "building": "apartments",
+    "building:levels": "4",
+    "name": "Jag Kailash Apartment"
+  }
+},
+{
+  "type": "way",
+  "id": 603002474,
+  "center": {
+    "lat": 25.6248087,
+    "lon": 85.1093904
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "800013",
+    "addr:street": "Road no. 3",
+    "building": "apartments",
+    "building:levels": "5",
+    "name": "Wazir Apartment"
+  }
+},
+{
+  "type": "way",
+  "id": 603093035,
+  "center": {
+    "lat": 25.6367192,
+    "lon": 85.0509850
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "801503",
+    "addr:street": "Bhatha Road, Danapur Cantt",
+    "building": "house",
+    "building:levels": "3",
+    "name": "Bikramaditya Singh"
+  }
+},
+{
+  "type": "way",
+  "id": 603097604,
+  "center": {
+    "lat": 25.6369642,
+    "lon": 85.0509280
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "801503",
+    "addr:street": "Bhatha Road",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Prachin Devi Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "way",
+  "id": 603915915,
+  "center": {
+    "lat": 25.6238169,
+    "lon": 85.1094431
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "800013",
+    "addr:street": "Patliputra Kurji Road",
+    "building": "apartments",
+    "name": "Shyama Shanti Apartment"
+  }
+},
+{
+  "type": "way",
+  "id": 603916160,
+  "center": {
+    "lat": 25.6229433,
+    "lon": 85.1083439
+  },
+  "tags": {
+    "building": "yes",
+    "name": "CISF",
+    "office": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 614450143,
+  "center": {
+    "lat": 25.5948213,
+    "lon": 85.1534866
+  },
+  "tags": {
+    "leisure": "stadium",
+    "name": "पाटलीपुत्र स्टेडियम",
+    "name:en": "Patliputra Stadium"
+  }
+},
+{
+  "type": "way",
+  "id": 623063390,
+  "center": {
+    "lat": 25.6092159,
+    "lon": 85.1274666
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 623063414,
+  "center": {
+    "lat": 25.6023068,
+    "lon": 85.1041358
+  },
+  "tags": {
+    "man_made": "water_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 625944920,
+  "center": {
+    "lat": 25.5764881,
+    "lon": 85.1145344
+  },
+  "tags": {
+    "building": "yes",
+    "name": "G.C Tiles",
+    "shop": "tiles"
+  }
+},
+{
+  "type": "way",
+  "id": 626835758,
+  "center": {
+    "lat": 25.5989865,
+    "lon": 85.1960788
+  },
+  "tags": {
+    "IRrouterank": "1",
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "maxspeed": "130",
+    "name": "Howrah - Delhi Railway",
+    "name:ur": "ہاوڑہ - دہلی ریلوے",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:kavach": "4.0",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 626835760,
+  "center": {
+    "lat": 25.5990268,
+    "lon": 85.1960979
+  },
+  "tags": {
+    "IRrouterank": "1",
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "maxspeed": "130",
+    "name": "Howrah - Delhi Railway",
+    "name:ur": "ہاوڑہ - دہلی ریلوے",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:kavach": "4.0",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 630003540,
+  "center": {
+    "lat": 25.5935823,
+    "lon": 85.1710749
+  },
+  "tags": {
+    "communication:television": "yes",
+    "man_made": "tower",
+    "tower:construction": "lattice",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "way",
+  "id": 639641123,
+  "center": {
+    "lat": 25.5995280,
+    "lon": 85.1575027
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Geological Survey of india"
+  }
+},
+{
+  "type": "way",
+  "id": 639694610,
+  "center": {
+    "lat": 25.5936271,
+    "lon": 85.1522257
+  },
+  "tags": {
+    "amenity": "restaurant",
+    "building": "yes",
+    "name": "well food kankarbagh"
+  }
+},
+{
+  "type": "way",
+  "id": 640602142,
+  "center": {
+    "lat": 25.6216188,
+    "lon": 85.1644108
+  },
+  "tags": {
+    "building": "university",
+    "name": "दरभंगा हाउस",
+    "name:hi": "दरभंगा हाउस"
+  }
+},
+{
+  "type": "way",
+  "id": 641808218,
+  "center": {
+    "lat": 25.5899786,
+    "lon": 85.1686433
+  },
+  "tags": {
+    "building": "yes",
+    "name": "APARTMAENT"
+  }
+},
+{
+  "type": "way",
+  "id": 650082038,
+  "center": {
+    "lat": 25.5943642,
+    "lon": 85.1521052
+  },
+  "tags": {
+    "building": "bakehouse",
+    "name": "home baker"
+  }
+},
+{
+  "type": "way",
+  "id": 650082046,
+  "center": {
+    "lat": 25.5949902,
+    "lon": 85.1512460
+  },
+  "tags": {
+    "building": "yes",
+    "name": "rental"
+  }
+},
+{
+  "type": "way",
+  "id": 650082082,
+  "center": {
+    "lat": 25.5941167,
+    "lon": 85.1499646
+  },
+  "tags": {
+    "amenity": "prep_school",
+    "building": "yes",
+    "name": "english acadmey"
+  }
+},
+{
+  "type": "way",
+  "id": 650082093,
+  "center": {
+    "lat": 25.5991764,
+    "lon": 85.1631636
+  },
+  "tags": {
+    "building": "hospital",
+    "name": "Ashtha lok hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 651012998,
+  "center": {
+    "lat": 25.5921802,
+    "lon": 85.1739362
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Nav Uday Summer Camp",
+    "office": "educational_institution"
+  }
+},
+{
+  "type": "way",
+  "id": 651013002,
+  "center": {
+    "lat": 25.5925952,
+    "lon": 85.1739999
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Laxmi Electricals",
+    "shop": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 651013013,
+  "center": {
+    "lat": 25.5932048,
+    "lon": 85.1740990
+  },
+  "tags": {
+    "amenity": "school",
+    "building": "yes",
+    "name": "Sindhu Public School"
+  }
+},
+{
+  "type": "way",
+  "id": 651013023,
+  "center": {
+    "lat": 25.5943108,
+    "lon": 85.1742547
+  },
+  "tags": {
+    "amenity": "restaurant",
+    "building": "yes",
+    "name": "Shivam Family Restaurant"
+  }
+},
+{
+  "type": "way",
+  "id": 651013030,
+  "center": {
+    "lat": 25.5940029,
+    "lon": 85.1741981
+  },
+  "tags": {
+    "amenity": "bank",
+    "brand": "Bank of India",
+    "brand:wikidata": "Q2004439",
+    "building": "yes",
+    "name": "Bank of India"
+  }
+},
+{
+  "type": "way",
+  "id": 657133557,
+  "center": {
+    "lat": 25.6216073,
+    "lon": 85.1629261
+  },
+  "tags": {
+    "building": "yes",
+    "name": "इन्दिरा गांधी हृदयरोग संस्थान",
+    "name:hi": "इन्दिरा गांधी हृदयरोग संस्थान",
+    "office": "educational_institution"
+  }
+},
+{
+  "type": "way",
+  "id": 657135099,
+  "center": {
+    "lat": 25.6206068,
+    "lon": 85.1576156
+  },
+  "tags": {
+    "building": "hospital",
+    "name": "इन्दिरा गाँधी आकस्मिक सेन्टर",
+    "name:hi": "इन्दिरा गाँधी आकस्मिक सेन्टर"
+  }
+},
+{
+  "type": "way",
+  "id": 660579253,
+  "center": {
+    "lat": 25.6182255,
+    "lon": 85.1248921
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Shibu Tower"
+  }
+},
+{
+  "type": "way",
+  "id": 666090395,
+  "center": {
+    "lat": 25.6091709,
+    "lon": 85.1449092
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:street": "Free Press Lane",
+    "building": "yes",
+    "name": "Baba MoXsh"
+  }
+},
+{
+  "type": "way",
+  "id": 668577712,
+  "center": {
+    "lat": 25.6019351,
+    "lon": 85.1682961
+  },
+  "tags": {
+    "bridge": "yes",
+    "foot": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Dhanush Setu Flyover",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 691681574,
+  "center": {
+    "lat": 25.5847429,
+    "lon": 85.1315143
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "Flyover",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 693345493,
+  "center": {
+    "lat": 25.6133898,
+    "lon": 85.0660642
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "layer": "2",
+    "maxspeed": "100",
+    "name": "AIIMS- Digha elevated road",
+    "oneway": "yes",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 693345496,
+  "center": {
+    "lat": 25.6134453,
+    "lon": 85.0659505
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "layer": "2",
+    "maxspeed": "120",
+    "name": "AIIMS- Digha elevated road",
+    "oneway": "yes",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 697755730,
+  "center": {
+    "lat": 25.6006292,
+    "lon": 85.1890183
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "Kumrahar Flyover",
+    "name:etymology:wikidata": "Q12031901"
+  }
+},
+{
+  "type": "way",
+  "id": 726774732,
+  "center": {
+    "lat": 25.6223315,
+    "lon": 85.1339357
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Ashok Rajpath",
+    "name:en": "Ashok Raj Path",
+    "name:etymology:wikidata": "Q8589",
+    "name:hi": "अशोक राज पथ",
+    "ref:old": "NH30",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 729516310,
+  "center": {
+    "lat": 25.6070690,
+    "lon": 85.1155730
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "800015",
+    "addr:street": "Bailey Road",
+    "building": "yes",
+    "government": "State_Government_Office",
+    "name": "Visvesvaraya Bhavan",
+    "name:hi": "विश्वेश्वरैया भवन",
+    "office": "government",
+    "opening_hours": "Mo-Sa 09:30-17:30"
+  }
+},
+{
+  "type": "way",
+  "id": 729520769,
+  "center": {
+    "lat": 25.6210045,
+    "lon": 85.1250929
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "800001",
+    "addr:street": "Buddha Colony Main Road",
+    "building": "apartments",
+    "building:levels": "4",
+    "name": "Amitabh Kunj - 2",
+    "name:hi": "अमिताभ कुंज - 2"
+  }
+},
+{
+  "type": "way",
+  "id": 729520770,
+  "center": {
+    "lat": 25.6209317,
+    "lon": 85.1252727
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "800001",
+    "addr:street": "Buddha Colony Main Road",
+    "building": "apartments",
+    "name": "Amitabh Kunj - 1"
+  }
+},
+{
+  "type": "way",
+  "id": 729520771,
+  "center": {
+    "lat": 25.6206320,
+    "lon": 85.1251154
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "800001",
+    "addr:street": "Buddha Colony Main Road",
+    "building": "apartments",
+    "name": "Hari Tower"
+  }
+},
+{
+  "type": "way",
+  "id": 729523512,
+  "center": {
+    "lat": 25.6193492,
+    "lon": 85.1253594
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "800001",
+    "addr:street": "Mahavir Lane",
+    "amenity": "clinic",
+    "building": "yes",
+    "healthcare": "clinic",
+    "name": "Hospito India",
+    "name:hi": "होस्पिटो इंडिया"
+  }
+},
+{
+  "type": "way",
+  "id": 732573108,
+  "center": {
+    "lat": 25.6173136,
+    "lon": 85.1265609
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:postcode": "800001",
+    "addr:street": "Sri Krishnanagar Road",
+    "amenity": "bank",
+    "atm": "yes",
+    "brand": "Bank of India",
+    "brand:wikidata": "Q2004439",
+    "brand:wikipedia": "en:Bank of India",
+    "building": "yes",
+    "drive_through": "yes",
+    "name": "Bank of India"
+  }
+},
+{
+  "type": "way",
+  "id": 736832961,
+  "center": {
+    "lat": 25.6008473,
+    "lon": 85.1981046
+  },
+  "tags": {
+    "building": "hospital",
+    "building:levels": "4",
+    "height": "10",
+    "name": "NMCH"
+  }
+},
+{
+  "type": "way",
+  "id": 739875544,
+  "center": {
+    "lat": 25.5880678,
+    "lon": 85.1772818
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Hanuman Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "way",
+  "id": 739875546,
+  "center": {
+    "lat": 25.5881354,
+    "lon": 85.1779253
+  },
+  "tags": {
+    "building": "yes",
+    "name": "The Bakery Delight",
+    "shop": "bakery"
+  }
+},
+{
+  "type": "way",
+  "id": 739875578,
+  "center": {
+    "lat": 25.5884066,
+    "lon": 85.1768836
+  },
+  "tags": {
+    "amenity": "pharmacy",
+    "building": "yes",
+    "healthcare": "pharmacy",
+    "name": "Zenithia Med Pvt Ltd"
+  }
+},
+{
+  "type": "way",
+  "id": 739875599,
+  "center": {
+    "lat": 25.5889268,
+    "lon": 85.1775214
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:country": "IN",
+    "addr:district": "Patna",
+    "addr:landmark": "Ganesh Tower Apartment",
+    "addr:postcode": "800026",
+    "addr:state": "Bihar",
+    "building": "house",
+    "height": "6",
+    "name": "Bimal House"
+  }
+},
+{
+  "type": "way",
+  "id": 739875600,
+  "center": {
+    "lat": 25.5892351,
+    "lon": 85.1773204
+  },
+  "tags": {
+    "building": "yes",
+    "fitness_station": "yes",
+    "leisure": "fitness_centre",
+    "name": "Raw Fitness",
+    "sport": "fitness"
+  }
+},
+{
+  "type": "way",
+  "id": 739875603,
+  "center": {
+    "lat": 25.5890902,
+    "lon": 85.1780534
+  },
+  "tags": {
+    "building": "yes",
+    "leisure": "fitness_centre",
+    "name": "Shreya Dance & Yoga Center",
+    "sport": "yoga"
+  }
+},
+{
+  "type": "way",
+  "id": 742758901,
+  "center": {
+    "lat": 25.5842403,
+    "lon": 85.1631163
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "building": "yes",
+    "name": "Ford Hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 742759705,
+  "center": {
+    "lat": 25.6000640,
+    "lon": 85.1596004
+  },
+  "tags": {
+    "building": "hospital",
+    "name": "Heart hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 743222446,
+  "center": {
+    "lat": 25.5905676,
+    "lon": 85.1619119
+  },
+  "tags": {
+    "building": "yes",
+    "name": "buddha hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 744256988,
+  "center": {
+    "lat": 25.5904461,
+    "lon": 85.1626229
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "kali mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "way",
+  "id": 746891834,
+  "center": {
+    "lat": 25.5853376,
+    "lon": 85.1877765
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "layer": "1",
+    "motorroad": "no",
+    "name": "Flyover",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 747166809,
+  "center": {
+    "lat": 25.6020013,
+    "lon": 85.1317727
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "layer": "1",
+    "name": "R Block Road Flyover",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 747166812,
+  "center": {
+    "lat": 25.6056800,
+    "lon": 85.1403589
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "Chiraiyatand Flyover",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 748848672,
+  "center": {
+    "lat": 25.5795727,
+    "lon": 85.0535894
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Neora Road",
+    "oneway": "yes",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 748848681,
+  "center": {
+    "lat": 25.5821934,
+    "lon": 85.0515017
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Neora Road",
+    "oneway": "yes",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 748852496,
+  "center": {
+    "lat": 25.5762650,
+    "lon": 85.0502390
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "layer": "2",
+    "name": "AIIMS- Digha elevated road",
+    "oneway": "yes",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 748852497,
+  "center": {
+    "lat": 25.5764325,
+    "lon": 85.0504413
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "layer": "2",
+    "maxspeed": "40",
+    "name": "AIIMS- Digha elevated road",
+    "oneway": "yes",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 770966317,
+  "center": {
+    "lat": 25.6242995,
+    "lon": 85.1273644
+  },
+  "tags": {
+    "building": "apartments",
+    "name": "B"
+  }
+},
+{
+  "type": "way",
+  "id": 771020926,
+  "center": {
+    "lat": 25.6236735,
+    "lon": 85.1245807
+  },
+  "tags": {
+    "bridge": "yes",
+    "man_made": "bridge",
+    "name": "Rajapur Pul"
+  }
+},
+{
+  "type": "way",
+  "id": 771029746,
+  "center": {
+    "lat": 25.6244292,
+    "lon": 85.1268380
+  },
+  "tags": {
+    "building": "apartments",
+    "name": "A"
+  }
+},
+{
+  "type": "way",
+  "id": 771282928,
+  "center": {
+    "lat": 25.6207181,
+    "lon": 85.1089973
+  },
+  "tags": {
+    "amenity": "clinic",
+    "building": "yes",
+    "contact:phone": "+91 72609 56035",
+    "healthcare": "clinic",
+    "healthcare:speciality": "otolaryngology",
+    "name": "Vellore ENT Centre"
+  }
+},
+{
+  "type": "way",
+  "id": 771527302,
+  "center": {
+    "lat": 25.6233625,
+    "lon": 85.1265276
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Sheela Sadan"
+  }
+},
+{
+  "type": "way",
+  "id": 771629837,
+  "center": {
+    "lat": 25.6184903,
+    "lon": 85.1223966
+  },
+  "tags": {
+    "building": "commercial",
+    "name": "Maa Sharade Complex",
+    "name:hi": "मा शारदे कौंप्लेक्स"
+  }
+},
+{
+  "type": "way",
+  "id": 771629839,
+  "center": {
+    "lat": 25.6215051,
+    "lon": 85.1230734
+  },
+  "tags": {
+    "addr:housename": "Shyama Bhawan",
+    "addr:postcode": "800001",
+    "addr:street": "West Boring Canal Road",
+    "building": "apartments",
+    "designation": "Commercial & Resedential",
+    "name": "Shyama Bhawan"
+  }
+},
+{
+  "type": "way",
+  "id": 771640120,
+  "center": {
+    "lat": 25.6138973,
+    "lon": 85.1187025
+  },
+  "tags": {
+    "building": "apartments",
+    "building:levels": "5",
+    "name": "Surya Pushpanjali"
+  }
+},
+{
+  "type": "way",
+  "id": 771640122,
+  "center": {
+    "lat": 25.6136982,
+    "lon": 85.1185364
+  },
+  "tags": {
+    "building": "commercial",
+    "name": "AMS Park"
+  }
+},
+{
+  "type": "way",
+  "id": 771817579,
+  "center": {
+    "lat": 25.6172728,
+    "lon": 85.1487706
+  },
+  "tags": {
+    "building": "yes",
+    "building:levels": "3",
+    "name": "Khadi Mall",
+    "shop": "clothes",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 771870399,
+  "center": {
+    "lat": 25.6097987,
+    "lon": 85.1367053
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Patna One Mall",
+    "shop": "mall"
+  }
+},
+{
+  "type": "way",
+  "id": 771870402,
+  "center": {
+    "lat": 25.6094617,
+    "lon": 85.1364048
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Kaushalya Estate"
+  }
+},
+{
+  "type": "way",
+  "id": 771883271,
+  "center": {
+    "lat": 25.6025932,
+    "lon": 85.1638138
+  },
+  "tags": {
+    "amenity": "toilets",
+    "building": "yes",
+    "female": "yes",
+    "male": "yes",
+    "name": "Sulabh Deluxe Toilet"
+  }
+},
+{
+  "type": "way",
+  "id": 783915458,
+  "center": {
+    "lat": 25.5846561,
+    "lon": 85.1682160
+  },
+  "tags": {
+    "building": "yes",
+    "name": "gyan ganga"
+  }
+},
+{
+  "type": "way",
+  "id": 799612645,
+  "center": {
+    "lat": 25.6184387,
+    "lon": 85.1636419
+  },
+  "tags": {
+    "amenity": "bank",
+    "atm": "yes",
+    "brand": "HDFC Bank",
+    "brand:wikidata": "Q631047",
+    "brand:wikipedia": "en:HDFC Bank",
+    "building": "yes",
+    "name": "HDFC Bank",
+    "opening_hours": "Mo-Sa 09:00-16:00"
+  }
+},
+{
+  "type": "way",
+  "id": 810406066,
+  "center": {
+    "lat": 25.6147628,
+    "lon": 85.1513025
+  },
+  "tags": {
+    "addr:city": "Bakerganj, Patna",
+    "addr:housenumber": "Ground Floor",
+    "addr:postcode": "800004",
+    "addr:street": "Vision Ruppak, Baripath,",
+    "building": "commercial",
+    "name": "Rajlaxmi Jewellers Pvt. ltd.",
+    "source": "bakerganj"
+  }
+},
+{
+  "type": "way",
+  "id": 828991324,
+  "center": {
+    "lat": 25.6007282,
+    "lon": 85.1282336
+  },
+  "tags": {
+    "bridge": "yes",
+    "construction": "primary",
+    "highway": "primary",
+    "layer": "1",
+    "name": "R Block Road Flyover",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 828991325,
+  "center": {
+    "lat": 25.6008119,
+    "lon": 85.1282476
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "R Block Road Flyover",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 828991327,
+  "center": {
+    "lat": 25.6022151,
+    "lon": 85.1269050
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "Birchand Patel Path Flyover (Gardner Road Flyover)",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 828991340,
+  "center": {
+    "lat": 25.6022696,
+    "lon": 85.1267542
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "Birchand Patel Path Flyover (Gardner Road Flyover)",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 828991343,
+  "center": {
+    "lat": 25.6002426,
+    "lon": 85.1259822
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "junction": "roundabout",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "layer": "1",
+    "name": "R Block Road Flyover",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 868756161,
+  "center": {
+    "lat": 25.6471175,
+    "lon": 85.0812180
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "800011",
+    "addr:street": "Ashok Rajpath",
+    "amenity": "police",
+    "building": "yes",
+    "name": "Digha Thana"
+  }
+},
+{
+  "type": "way",
+  "id": 870430053,
+  "center": {
+    "lat": 25.6475204,
+    "lon": 85.0760450
+  },
+  "tags": {
+    "amenity": "post_office",
+    "building": "yes",
+    "name": "Bata Post Office"
+  }
+},
+{
+  "type": "way",
+  "id": 870430054,
+  "center": {
+    "lat": 25.6475175,
+    "lon": 85.0761705
+  },
+  "tags": {
+    "building": "retail",
+    "name": "Bata Showroom"
+  }
+},
+{
+  "type": "way",
+  "id": 870839734,
+  "center": {
+    "lat": 25.6475144,
+    "lon": 85.0769116
+  },
+  "tags": {
+    "addr:postcode": "800018",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Bhramsthani Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "way",
+  "id": 870839735,
+  "center": {
+    "lat": 25.6475008,
+    "lon": 85.0764171
+  },
+  "tags": {
+    "addr:postcode": "800018",
+    "amenity": "restaurant",
+    "building": "yes",
+    "name": "Digha Handi Mutton House"
+  }
+},
+{
+  "type": "way",
+  "id": 870840841,
+  "center": {
+    "lat": 25.6472165,
+    "lon": 85.0765908
+  },
+  "tags": {
+    "addr:postcode": "800018",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "Patna Medical Hall"
+  }
+},
+{
+  "type": "way",
+  "id": 870841186,
+  "center": {
+    "lat": 25.6471937,
+    "lon": 85.0753818
+  },
+  "tags": {
+    "addr:postcode": "800018",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "Royal Medical Hall"
+  }
+},
+{
+  "type": "way",
+  "id": 870844909,
+  "center": {
+    "lat": 25.6472609,
+    "lon": 85.0772329
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Raj Telecom",
+    "shop": "mobile_phone"
+  }
+},
+{
+  "type": "way",
+  "id": 871543806,
+  "center": {
+    "lat": 25.5992221,
+    "lon": 85.1649336
+  },
+  "tags": {
+    "amenity": "restaurant",
+    "building": "yes",
+    "name": "Orange in"
+  }
+},
+{
+  "type": "way",
+  "id": 871556523,
+  "center": {
+    "lat": 25.6009881,
+    "lon": 85.1574651
+  },
+  "tags": {
+    "building": "yes",
+    "name": "RBI quarters"
+  }
+},
+{
+  "type": "way",
+  "id": 871638045,
+  "center": {
+    "lat": 25.6473653,
+    "lon": 85.0739801
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Hanuman Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "way",
+  "id": 875385464,
+  "center": {
+    "lat": 25.6053334,
+    "lon": 85.0836731
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Bailey Road Flyover",
+    "name:etymology:wikidata": "Q15196141",
+    "oneway": "yes",
+    "ref": "NH922",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 875385467,
+  "center": {
+    "lat": 25.6052612,
+    "lon": 85.0836662
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Bailey Road Flyover",
+    "name:etymology:wikidata": "Q15196141",
+    "oneway": "yes",
+    "ref": "NH922",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 891178363,
+  "center": {
+    "lat": 25.6125181,
+    "lon": 85.1170972
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:housenumber": "2nd Floor, Shriram Place",
+    "addr:postcode": "800001",
+    "addr:street": "Santushti lane",
+    "air_conditioning": "yes",
+    "building": "commercial",
+    "description": "Chartered Commerce Classes is one of the Best Commerce Coaching in Patna for commerce students. Our goal is to provide quality commerce education for academics and professional career. In academic Chartered Commerce classes in Patna provide commerce cours",
+    "email": "infocharteredcommerce@gmail.com",
+    "image": "https://www.charteredcommerce.org/wp-content/uploads/2020/09/gautam-sawarn-director-founder-of-chartered-commerce.jpg",
+    "internet_access": "yes",
+    "name": "Chartered Commerce",
+    "name:hi": "चार्टर्ड कॉमर्स",
+    "office": "educational_institution",
+    "opening_hours": "Mo-Fr 09:00-17:00",
+    "phone": "+91 9570718434",
+    "website": "https://www.charteredcommerce.org/"
+  }
+},
+{
+  "type": "way",
+  "id": 891202574,
+  "center": {
+    "lat": 25.6115322,
+    "lon": 85.1204733
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:housenumber": "3rd & 4th floor,",
+    "addr:postcode": "800001",
+    "addr:street": "Radhika Complex, Opposite Harihar Chamber, Boring Road",
+    "air_conditioning": "yes",
+    "building": "yes",
+    "name": "Chartered Commerce",
+    "office": "educational_institution",
+    "opening_hours": "Mo-Sat 09:00-20:00",
+    "phone": "+91 97989 22212",
+    "source": "local knowledge",
+    "website": "https://www.charteredcommerce.org/"
+  }
+},
+{
+  "type": "way",
+  "id": 910376523,
+  "center": {
+    "lat": 25.5598960,
+    "lon": 85.1244600
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "804453",
+    "addr:street": "Sachidanand Colony",
+    "building": "yes",
+    "man_made": "works",
+    "name": "Alkatra Factory",
+    "product": "tar;graphite"
+  }
+},
+{
+  "type": "way",
+  "id": 910380672,
+  "center": {
+    "lat": 25.5562517,
+    "lon": 85.1219912
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "804453",
+    "addr:street": "Ram Nagar Colony",
+    "building": "yes",
+    "man_made": "works",
+    "name": "Powder Factory",
+    "product": "Powder"
+  }
+},
+{
+  "type": "way",
+  "id": 912405191,
+  "center": {
+    "lat": 25.5751432,
+    "lon": 85.1263262
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Patna - Gaya",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 955130300,
+  "center": {
+    "lat": 25.5852394,
+    "lon": 85.1010400
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Durga Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "way",
+  "id": 955130301,
+  "center": {
+    "lat": 25.5858275,
+    "lon": 85.1013832
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Gurudwara",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "way",
+  "id": 955130302,
+  "center": {
+    "lat": 25.5926426,
+    "lon": 85.1123971
+  },
+  "tags": {
+    "amenity": "library",
+    "building": "yes",
+    "name": "G.A.I.T. Public Library"
+  }
+},
+{
+  "type": "way",
+  "id": 960045438,
+  "center": {
+    "lat": 25.5886101,
+    "lon": 85.1027294
+  },
+  "tags": {
+    "building": "school",
+    "name": "Government Girls High school"
+  }
+},
+{
+  "type": "way",
+  "id": 960045439,
+  "center": {
+    "lat": 25.5855656,
+    "lon": 85.1010998
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Laddi Kirana Store",
+    "shop": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 960045441,
+  "center": {
+    "lat": 25.5890367,
+    "lon": 85.1030343
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Taj Vastralaya",
+    "shop": "clothes"
+  }
+},
+{
+  "type": "way",
+  "id": 960045442,
+  "center": {
+    "lat": 25.5889614,
+    "lon": 85.1034217
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Gupta Patanjali Super Store",
+    "shop": "general"
+  }
+},
+{
+  "type": "way",
+  "id": 960045443,
+  "center": {
+    "lat": 25.5857581,
+    "lon": 85.1021896
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Agarbatti Store",
+    "shop": "pyrotechnics"
+  }
+},
+{
+  "type": "way",
+  "id": 960045444,
+  "center": {
+    "lat": 25.5855330,
+    "lon": 85.1014036
+  },
+  "tags": {
+    "building": "school",
+    "name": "Basic Point Study Circle (BPSC)"
+  }
+},
+{
+  "type": "way",
+  "id": 960045446,
+  "center": {
+    "lat": 25.5854243,
+    "lon": 85.0954421
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:postcode": "800002",
+    "addr:street": "Khagaul Anisabad Road",
+    "amenity": "fast_food",
+    "brand": "Domino's",
+    "brand:ks": "ڈومینوز",
+    "brand:pa": "ਡੋਮੀਨੋਜ਼",
+    "brand:ur": "ڈومینوز",
+    "brand:wikidata": "Q839466",
+    "brand:wikipedia": "en:Domino's Pizza",
+    "building": "yes",
+    "cuisine": "pizza",
+    "diet:non-vegetarian": "yes",
+    "diet:vegetarian": "yes",
+    "name": "Domino's",
+    "name:ks": "ڈومینوز",
+    "name:pa": "ਡੋਮੀਨੋਜ਼",
+    "name:ur": "ڈومینوز",
+    "opening_hours": "Mo-Su 10:00-23:00",
+    "phone": "18002081234",
+    "takeaway": "yes",
+    "website": "https://www.dominos.co.in/store-locations/patna/paharpur-patna"
+  }
+},
+{
+  "type": "way",
+  "id": 960045447,
+  "center": {
+    "lat": 25.5851222,
+    "lon": 85.0950826
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:housenumber": "H3PV+2X9, Ali Nagar Colony, Police Colony, Anisabad, Patna, Bihar",
+    "addr:postcode": "800002",
+    "addr:street": "Khagaul Anisabad Road",
+    "building": "yes",
+    "name": "DTDC",
+    "phone": "09431494480",
+    "shop": "mall"
+  }
+},
+{
+  "type": "way",
+  "id": 960045448,
+  "center": {
+    "lat": 25.5870139,
+    "lon": 85.1025542
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Sudha Milk Parlour",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "way",
+  "id": 960045449,
+  "center": {
+    "lat": 25.5861760,
+    "lon": 85.1005762
+  },
+  "tags": {
+    "building": "yes",
+    "name": "New Fashion Tailoring House",
+    "shop": "tailor"
+  }
+},
+{
+  "type": "way",
+  "id": 960045450,
+  "center": {
+    "lat": 25.5859322,
+    "lon": 85.0998847
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Shiv Shishya Boutique",
+    "shop": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 960045451,
+  "center": {
+    "lat": 25.5892527,
+    "lon": 85.1054634
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Hanuman Temple",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "way",
+  "id": 960726693,
+  "center": {
+    "lat": 25.6203679,
+    "lon": 85.1430005
+  },
+  "tags": {
+    "building": "yes",
+    "museum": "art",
+    "name": "Baapu Sabha ghar",
+    "tourism": "museum"
+  }
+},
+{
+  "type": "way",
+  "id": 963985602,
+  "center": {
+    "lat": 25.6106117,
+    "lon": 85.1344431
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "A1"
+  }
+},
+{
+  "type": "way",
+  "id": 964019307,
+  "center": {
+    "lat": 25.6054952,
+    "lon": 85.0563332
+  },
+  "tags": {
+    "building": "apartments",
+    "layer": "1",
+    "name": "Jalalpur City Homes"
+  }
+},
+{
+  "type": "way",
+  "id": 974767451,
+  "center": {
+    "lat": 25.6026906,
+    "lon": 85.1420440
+  },
+  "tags": {
+    "bicycle": "yes",
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Chiriya Taar overbridge",
+    "oneway": "yes",
+    "ref": "NH922"
+  }
+},
+{
+  "type": "way",
+  "id": 974767453,
+  "center": {
+    "lat": 25.6047308,
+    "lon": 85.1417086
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "name": "Chiriya Taar overbridge",
+    "oneway": "yes",
+    "ref": "NH922"
+  }
+},
+{
+  "type": "way",
+  "id": 974767455,
+  "center": {
+    "lat": 25.6050148,
+    "lon": 85.1415433
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "Chiriya Taar overbridge",
+    "oneway": "yes",
+    "ref": "NH922"
+  }
+},
+{
+  "type": "way",
+  "id": 985284982,
+  "center": {
+    "lat": 25.5826976,
+    "lon": 85.1549658
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "800027",
+    "addr:street": "Patna central school road",
+    "building": "yes",
+    "building:levels": "3",
+    "name": "Acharya Shri Sudarshan Patna Central School"
+  }
+},
+{
+  "type": "way",
+  "id": 985284983,
+  "center": {
+    "lat": 25.5830131,
+    "lon": 85.1542687
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "800027",
+    "addr:street": "Patna central school road",
+    "building": "yes",
+    "name": "PCS Boy's Hostel"
+  }
+},
+{
+  "type": "way",
+  "id": 985284987,
+  "center": {
+    "lat": 25.5794315,
+    "lon": 85.1565326
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 996605900,
+  "center": {
+    "lat": 25.5988773,
+    "lon": 85.1241460
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "GauriyaMath Flyover",
+    "oneway": "yes",
+    "source": "maxar",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 998297487,
+  "center": {
+    "lat": 25.6236783,
+    "lon": 85.1245347
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Ashok Rajpath",
+    "name:en": "Ashok Raj Path",
+    "name:etymology:wikidata": "Q8589",
+    "name:hi": "अशोक राज पथ",
+    "oneway": "yes",
+    "ref:old": "NH30",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 998385922,
+  "center": {
+    "lat": 25.5983598,
+    "lon": 85.1977355
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "Flyover",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 998681110,
+  "center": {
+    "lat": 25.6031576,
+    "lon": 85.1418455
+  },
+  "tags": {
+    "bicycle": "yes",
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Chiriya Taar overbridge",
+    "oneway": "yes",
+    "ref": "NH922"
+  }
+},
+{
+  "type": "way",
+  "id": 998681111,
+  "center": {
+    "lat": 25.6039488,
+    "lon": 85.1417186
+  },
+  "tags": {
+    "bicycle": "yes",
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Chiriya Taar overbridge",
+    "oneway": "yes",
+    "ref": "NH922"
+  }
+},
+{
+  "type": "way",
+  "id": 999851247,
+  "center": {
+    "lat": 25.6415519,
+    "lon": 85.1051825
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Ashok Rajpath",
+    "name:en": "Ashok Raj Path",
+    "name:etymology:wikidata": "Q8589",
+    "name:hi": "अशोक राज पथ",
+    "oneway": "yes",
+    "ref:old": "NH30",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1001062287,
+  "center": {
+    "lat": 25.6473888,
+    "lon": 85.0801367
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "Ashok Rajpath",
+    "name:en": "Ashok Raj Path",
+    "name:etymology:wikidata": "Q8589",
+    "name:hi": "अशोक राज पथ",
+    "oneway": "yes",
+    "ref:old": "NH30",
+    "source": "maxar",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1001062290,
+  "center": {
+    "lat": 25.6416274,
+    "lon": 85.1052066
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "Ashok Rajpath",
+    "name:en": "Ashok Raj Path",
+    "name:etymology:wikidata": "Q8589",
+    "name:hi": "अशोक राज पथ",
+    "oneway": "yes",
+    "ref:old": "NH30",
+    "source": "maxar",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1011484256,
+  "center": {
+    "lat": 25.5844525,
+    "lon": 85.1269499
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Flyover",
+    "oneway": "yes",
+    "ref": "NH22",
+    "ref:old": "NH83",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1011484261,
+  "center": {
+    "lat": 25.5847821,
+    "lon": 85.1366578
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Flyover",
+    "oneway": "yes",
+    "ref": "NH22",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1011988457,
+  "center": {
+    "lat": 25.6052732,
+    "lon": 85.1332501
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "Buddha Marg Flyover",
+    "name:en": "Buddha Marg Flyover",
+    "name:etymology:wikidata": "Q9441",
+    "name:hi": "बुद्ध मार्ग फ्लाईओवर",
+    "oneway": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 1056560853,
+  "center": {
+    "lat": 25.6191600,
+    "lon": 85.1226128
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "800001",
+    "addr:street": "AG TOWER, E Boring Canal Rd, beside Bata Showroom, Patna, Bihar 800001",
+    "building": "commercial",
+    "image": "https://lawpreptutorialpatna.com/",
+    "landuse": "commercial",
+    "name": "Law Prep Tutorial",
+    "phone": "+91 8055424453",
+    "surface": "concrete",
+    "website": "https://lawpreptutorialpatna.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 1058341696,
+  "center": {
+    "lat": 25.6187213,
+    "lon": 85.1029077
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "800024",
+    "addr:street": "Ashoday, Gokul Path, Road No 11, Patel NagarPatna, Bihar 800024",
+    "building": "yes",
+    "building:levels": "2",
+    "description": "Photon Classes is the Best Science Coaching in Patel Nagar, Patna. It Offers coaching for Class 6 to 12. It also offers classes for NEET and IIT JEE Prepration in Patna. It is situated at a Latitue:25.621506761311316 and Longitude:85.10188779688353",
+    "image": "https://photonclasses.com/wp-content/uploads/2021/06/Foundation-course-for-schoo.png",
+    "name": "Photon Classes",
+    "source": "local knowledge"
+  }
+},
+{
+  "type": "way",
+  "id": 1068900576,
+  "center": {
+    "lat": 25.6163994,
+    "lon": 85.0820303
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "800025",
+    "addr:street": "3rd Floor, Singh Complex, Ashiana - Digha Road, Ashiana, Patna, Bihar 800025",
+    "building": "commercial",
+    "image": "https://www.charteredcommerce.org/wp-content/uploads/2021/05/gautam-sawarn-director-founder-of-chartered-commerce.webp?x68409",
+    "name": "Chartered Commerce"
+  }
+},
+{
+  "type": "way",
+  "id": 1076254094,
+  "center": {
+    "lat": 25.5997786,
+    "lon": 85.1345732
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Flyover",
+    "oneway": "yes",
+    "ref": "NH139",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1076254100,
+  "center": {
+    "lat": 25.5995757,
+    "lon": 85.1343509
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "layer": "1",
+    "name": "Mithapur karbigahiya flyover",
+    "oneway": "yes",
+    "ref": "NH139",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1076754973,
+  "center": {
+    "lat": 25.6451596,
+    "lon": 85.0929331
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "historic:railway": "rail",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Flyover",
+    "oneway": "yes",
+    "source:bridge": "Esri World imagery (retreived 04/2024)",
+    "source:lanes": "Esri World imagery (retreived 04/2024)",
+    "source:surface": "Esri World imagery (retreived 04/2024)",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1080104868,
+  "center": {
+    "lat": 25.6310046,
+    "lon": 85.1088643
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:housenumber": "747",
+    "addr:postcode": "800013",
+    "addr:street": "Patliputra Colony",
+    "amenity": "restaurant",
+    "building": "semidetached_house",
+    "cuisine": "coffee_shop;chicken;chinese;italian;regional",
+    "delivery": "yes",
+    "diet:halal": "yes",
+    "diet:kosher": "yes",
+    "diet:local": "yes",
+    "diet:non-vegetarian": "yes",
+    "diet:vegetarian": "yes",
+    "name": "The Hunger Games",
+    "opening_hours": "Mo-Su 10:00-22:00",
+    "outdoor_seating": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+91 72949 38919",
+    "reservation": "recommended"
+  }
+},
+{
+  "type": "way",
+  "id": 1088208587,
+  "center": {
+    "lat": 25.6031917,
+    "lon": 85.1223255
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Shiv mandir AG",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "way",
+  "id": 1088208589,
+  "center": {
+    "lat": 25.6044905,
+    "lon": 85.1220505
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:postcode": "800001",
+    "addr:street": "Serpentine Road",
+    "building": "yes",
+    "name": "SUDHA DAIRY (MILK SHOP)",
+    "payment:cash": "yes",
+    "payment:google_pay": "yes",
+    "shop": "bakery"
+  }
+},
+{
+  "type": "way",
+  "id": 1089107799,
+  "center": {
+    "lat": 25.5506123,
+    "lon": 85.1286671
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:postcode": "804453",
+    "addr:street": "Bodhachak, Bodha Chak - Parsa Bazar Station Rd, near Hanuman Mandir",
+    "building": "yes",
+    "name": "CINFOGEN - PARSHA(Internet Service Provider)",
+    "office": "telecommunication",
+    "opening_hours": "24/7",
+    "phone": "+91 6202525048",
+    "website": "https://cinfogen-parshainternet-service.business.site/"
+  }
+},
+{
+  "type": "way",
+  "id": 1090698378,
+  "center": {
+    "lat": 25.6028068,
+    "lon": 85.1224639
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:postcode": "800001",
+    "addr:street": "Serpentine Road",
+    "building": "apartments",
+    "building:levels": "3",
+    "name": "A.G QUARTER, TYPE 3, Q.NO 01-16"
+  }
+},
+{
+  "type": "way",
+  "id": 1090698379,
+  "center": {
+    "lat": 25.6026321,
+    "lon": 85.1226801
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:postcode": "800001",
+    "addr:street": "Serpentine Road",
+    "building": "apartments",
+    "building:levels": "3",
+    "name": "A.G QUARTER, TYPE 3 Q.N 17-32"
+  }
+},
+{
+  "type": "way",
+  "id": 1090698380,
+  "center": {
+    "lat": 25.6024184,
+    "lon": 85.1228895
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:postcode": "800001",
+    "addr:street": "Serpentine Road",
+    "building": "apartments",
+    "building:levels": "3",
+    "name": "A.G QUARTER, TYPE 3 Q.NO 33-48"
+  }
+},
+{
+  "type": "way",
+  "id": 1093158919,
+  "center": {
+    "lat": 25.6022930,
+    "lon": 85.1230776
+  },
+  "tags": {
+    "building": "apartments",
+    "building:levels": "3",
+    "name": "Type 1"
+  }
+},
+{
+  "type": "way",
+  "id": 1093158920,
+  "center": {
+    "lat": 25.6019620,
+    "lon": 85.1232108
+  },
+  "tags": {
+    "building": "apartments",
+    "building:levels": "3",
+    "name": "type 2"
+  }
+},
+{
+  "type": "way",
+  "id": 1094674760,
+  "center": {
+    "lat": 25.6454896,
+    "lon": 85.0928470
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Flyover",
+    "oneway": "yes",
+    "source:bridge": "Esri World imagery (retreived 04/2024)",
+    "source:lanes": "Esri World imagery (retreived 04/2024)",
+    "source:surface": "Esri World imagery (retreived 04/2024)",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1094728691,
+  "center": {
+    "lat": 25.6060724,
+    "lon": 85.1833642
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "hindu",
+    "name": "Shiva Temple",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "way",
+  "id": 1096118473,
+  "center": {
+    "lat": 25.6050548,
+    "lon": 85.1182826
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "2",
+    "name": "Atal Path",
+    "name:etymology:wikidata": "Q233289",
+    "oneway": "yes",
+    "source:lanes": "Esri World imagery (retreived 04/2024)",
+    "source:surface": "Esri World imagery (retreived 04/2024)",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1096118475,
+  "center": {
+    "lat": 25.6050126,
+    "lon": 85.1182064
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "2",
+    "name": "Atal Path",
+    "name:etymology:wikidata": "Q233289",
+    "oneway": "yes",
+    "source:lanes": "Esri World imagery (retreived 04/2024)",
+    "source:surface": "Esri World imagery (retreived 04/2024)",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1096118477,
+  "center": {
+    "lat": 25.6302996,
+    "lon": 85.1005696
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Atal Path Flyover",
+    "oneway": "yes",
+    "source:lanes": "Esri World imagery (retreived 04/2024)",
+    "source:surface": "Esri World imagery (retreived 04/2024)",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1096165949,
+  "center": {
+    "lat": 25.6279390,
+    "lon": 85.1043304
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "Patna",
+    "addr:postcode": "800013",
+    "addr:street": "1/F Road",
+    "building": "apartments",
+    "building:levels": "4",
+    "name": "Maa sharda kunj"
+  }
+},
+{
+  "type": "way",
+  "id": 1096167637,
+  "center": {
+    "lat": 25.6295725,
+    "lon": 85.1038976
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "check_date": "2026-03-26",
+    "name": "Sai Baba Temple",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "way",
+  "id": 1096167643,
+  "center": {
+    "lat": 25.6272417,
+    "lon": 85.1040290
+  },
+  "tags": {
+    "building": "school",
+    "building:material": "plaster",
+    "name": "St Louis Academy",
+    "roof:levels": "3",
+    "roof:shape": "flat"
+  }
+},
+{
+  "type": "way",
+  "id": 1097858202,
+  "center": {
+    "lat": 25.6295859,
+    "lon": 85.1043722
+  },
+  "tags": {
+    "amenity": "bank",
+    "atm": "yes",
+    "brand": "Axis Bank",
+    "brand:wikidata": "Q2003549",
+    "building": "yes",
+    "drive_through": "yes",
+    "name": "Axis Bank"
+  }
+},
+{
+  "type": "way",
+  "id": 1097858203,
+  "center": {
+    "lat": 25.6301358,
+    "lon": 85.1045830
+  },
+  "tags": {
+    "brand": "Tata",
+    "brand:wikidata": "Q188514",
+    "building": "yes",
+    "name": "Tata Nexus",
+    "shop": "car"
+  }
+},
+{
+  "type": "way",
+  "id": 1097858209,
+  "center": {
+    "lat": 25.6346204,
+    "lon": 85.1077645
+  },
+  "tags": {
+    "building": "school",
+    "layer": "1",
+    "name": "Primary Block"
+  }
+},
+{
+  "type": "way",
+  "id": 1097858210,
+  "center": {
+    "lat": 25.6359304,
+    "lon": 85.1080987
+  },
+  "tags": {
+    "building": "school",
+    "building:levels": "5",
+    "name": "Monfort Block"
+  }
+},
+{
+  "type": "way",
+  "id": 1097858211,
+  "center": {
+    "lat": 25.6361408,
+    "lon": 85.1084177
+  },
+  "tags": {
+    "building": "school",
+    "building:levels": "4",
+    "name": "Brother Raymond Block"
+  }
+},
+{
+  "type": "way",
+  "id": 1097858212,
+  "center": {
+    "lat": 25.6357484,
+    "lon": 85.1086851
+  },
+  "tags": {
+    "building": "school",
+    "building:levels": "4",
+    "name": "Adminstrative Block"
+  }
+},
+{
+  "type": "way",
+  "id": 1097858214,
+  "center": {
+    "lat": 25.6354773,
+    "lon": 85.1091269
+  },
+  "tags": {
+    "building": "school",
+    "building:levels": "5",
+    "name": "Gabriel's block"
+  }
+},
+{
+  "type": "way",
+  "id": 1097858218,
+  "center": {
+    "lat": 25.6348954,
+    "lon": 85.1075132
+  },
+  "tags": {
+    "building": "school",
+    "layer": "2",
+    "name": "ITI block"
+  }
+},
+{
+  "type": "way",
+  "id": 1097858219,
+  "center": {
+    "lat": 25.6350466,
+    "lon": 85.1074573
+  },
+  "tags": {
+    "amenity": "bank",
+    "atm": "no",
+    "brand": "UCO Bank",
+    "brand:wikidata": "Q2005310",
+    "building": "yes",
+    "drive_through": "no",
+    "name": "UCO Bank"
+  }
+},
+{
+  "type": "way",
+  "id": 1097869474,
+  "center": {
+    "lat": 25.6273755,
+    "lon": 85.1036453
+  },
+  "tags": {
+    "addr:housenumber": "B block",
+    "building": "apartments",
+    "building:levels": "8",
+    "building:material": "concrete",
+    "name": "B Block",
+    "roof:shape": "flat"
+  }
+},
+{
+  "type": "way",
+  "id": 1097869475,
+  "center": {
+    "lat": 25.6270102,
+    "lon": 85.1035318
+  },
+  "tags": {
+    "addr:housename": "B2 Block",
+    "building": "apartments",
+    "building:levels": "7",
+    "building:material": "concrete",
+    "name": "B2 Block",
+    "roof:shape": "flat"
+  }
+},
+{
+  "type": "way",
+  "id": 1097869476,
+  "center": {
+    "lat": 25.6270288,
+    "lon": 85.1038226
+  },
+  "tags": {
+    "addr:housename": "A block",
+    "building": "apartments",
+    "building:levels": "7",
+    "name": "A Block",
+    "roof:shape": "flat"
+  }
+},
+{
+  "type": "way",
+  "id": 1097956494,
+  "center": {
+    "lat": 25.6275736,
+    "lon": 85.1053516
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Tansen School",
+    "office": "educational_institution",
+    "opening_hours": "Mo-Sa 09:00-18:00"
+  }
+},
+{
+  "type": "way",
+  "id": 1097956495,
+  "center": {
+    "lat": 25.6270356,
+    "lon": 85.1049391
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "name": "Sacred Heart Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 1097956496,
+  "center": {
+    "lat": 25.6272492,
+    "lon": 85.1049875
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Urusline Convent",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 1097960914,
+  "center": {
+    "lat": 25.6246825,
+    "lon": 85.1104638
+  },
+  "tags": {
+    "building": "apartments",
+    "name": "Satyam apartment"
+  }
+},
+{
+  "type": "way",
+  "id": 1097960930,
+  "center": {
+    "lat": 25.6345348,
+    "lon": 85.1074979
+  },
+  "tags": {
+    "amenity": "arts_centre",
+    "building": "yes",
+    "name": "Julie hall"
+  }
+},
+{
+  "type": "way",
+  "id": 1098708041,
+  "center": {
+    "lat": 25.6291475,
+    "lon": 85.1044131
+  },
+  "tags": {
+    "amenity": "food_court",
+    "building": "yes",
+    "name": "KrishnaShree"
+  }
+},
+{
+  "type": "way",
+  "id": 1098708042,
+  "center": {
+    "lat": 25.6292010,
+    "lon": 85.1041793
+  },
+  "tags": {
+    "building": "yes",
+    "building:levels": "2",
+    "name": "Reliance Trends",
+    "shop": "clothes"
+  }
+},
+{
+  "type": "way",
+  "id": 1098708043,
+  "center": {
+    "lat": 25.6292010,
+    "lon": 85.1041793
+  },
+  "tags": {
+    "brand": "Reliance Digital",
+    "brand:wikidata": "Q7311012",
+    "building": "yes",
+    "layer": "1",
+    "name": "Reliance Digital",
+    "shop": "electronics"
+  }
+},
+{
+  "type": "way",
+  "id": 1098708044,
+  "center": {
+    "lat": 25.6291475,
+    "lon": 85.1044131
+  },
+  "tags": {
+    "amenity": "restaurant",
+    "building": "yes",
+    "layer": "2",
+    "level": "1",
+    "name": "Cook Book"
+  }
+},
+{
+  "type": "way",
+  "id": 1098708045,
+  "center": {
+    "lat": 25.6291475,
+    "lon": 85.1044131
+  },
+  "tags": {
+    "amenity": "prep_school",
+    "building": "yes",
+    "layer": "1",
+    "name": "Byjus Classes"
+  }
+},
+{
+  "type": "way",
+  "id": 1101030890,
+  "center": {
+    "lat": 25.6031088,
+    "lon": 85.1227157
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Orthodox chamber"
+  }
+},
+{
+  "type": "way",
+  "id": 1101601665,
+  "center": {
+    "lat": 25.6286775,
+    "lon": 85.1043663
+  },
+  "tags": {
+    "building": "hospital",
+    "name": "Apex Hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 1102645494,
+  "center": {
+    "lat": 25.6364036,
+    "lon": 85.1073612
+  },
+  "tags": {
+    "amenity": "events_venue",
+    "building": "yes",
+    "name": "Ghar Angan"
+  }
+},
+{
+  "type": "way",
+  "id": 1102645497,
+  "center": {
+    "lat": 25.6340273,
+    "lon": 85.1062479
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "Patna",
+    "addr:postcode": "800013",
+    "addr:street": "Mall Road",
+    "air_conditioning": "yes",
+    "building": "yes",
+    "name": "P & M Mall",
+    "shop": "mall",
+    "website": "https://pandmmall.com/",
+    "wikipedia": "en:https://www.wikiwand.com/en/articles/P%26M_Mall"
+  }
+},
+{
+  "type": "way",
+  "id": 1102659552,
+  "center": {
+    "lat": 25.6296197,
+    "lon": 85.1037420
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "way",
+  "id": 1102659553,
+  "center": {
+    "lat": 25.6099572,
+    "lon": 85.1170772
+  },
+  "tags": {
+    "amenity": "prep_school",
+    "building": "yes",
+    "name": "Vidya Mandir Coaching"
+  }
+},
+{
+  "type": "way",
+  "id": 1102659554,
+  "center": {
+    "lat": 25.6097137,
+    "lon": 85.1176243
+  },
+  "tags": {
+    "amenity": "prep_school",
+    "building": "yes",
+    "name": "Iconic Classes"
+  }
+},
+{
+  "type": "way",
+  "id": 1102659557,
+  "center": {
+    "lat": 25.6120930,
+    "lon": 85.1169518
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Santushti",
+    "payment:apple_pay": "yes",
+    "payment:cards": "yes",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:contactless": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:google_pay": "yes",
+    "payment:mastercard": "yes",
+    "payment:notes": "yes",
+    "payment:visa": "yes",
+    "shop": "confectionery"
+  }
+},
+{
+  "type": "way",
+  "id": 1102803827,
+  "center": {
+    "lat": 25.6292914,
+    "lon": 85.1057553
+  },
+  "tags": {
+    "brand": "Airtel",
+    "brand:wikidata": "Q854867",
+    "building": "yes",
+    "name": "Airtel",
+    "shop": "mobile_phone"
+  }
+},
+{
+  "type": "way",
+  "id": 1102803830,
+  "center": {
+    "lat": 25.6282691,
+    "lon": 85.1107293
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "check_date": "2026-02-05",
+    "name": "Panchmukhi Hanuman Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "way",
+  "id": 1102803840,
+  "center": {
+    "lat": 25.6217272,
+    "lon": 85.1070922
+  },
+  "tags": {
+    "building": "yes",
+    "content": "water",
+    "man_made": "water_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 1103032560,
+  "center": {
+    "lat": 25.6249239,
+    "lon": 85.1104560
+  },
+  "tags": {
+    "building": "yes",
+    "club": "yes",
+    "name": "Country Club"
+  }
+},
+{
+  "type": "way",
+  "id": 1103134803,
+  "center": {
+    "lat": 25.6289166,
+    "lon": 85.1058873
+  },
+  "tags": {
+    "amenity": "post_office",
+    "building": "yes",
+    "name": "Patliputra Branch",
+    "operator": "India Post",
+    "operator:wikidata": "Q3519720"
+  }
+},
+{
+  "type": "way",
+  "id": 1103137300,
+  "center": {
+    "lat": 25.6295791,
+    "lon": 85.1016156
+  },
+  "tags": {
+    "amenity": "police",
+    "building": "yes",
+    "contact:mobile": "+91-0612-2262234",
+    "name": "Patliputra Colony Thana"
+  }
+},
+{
+  "type": "way",
+  "id": 1103729333,
+  "center": {
+    "lat": 25.6279563,
+    "lon": 85.1097588
+  },
+  "tags": {
+    "amenity": "events_venue",
+    "building": "yes",
+    "name": "The Aurum"
+  }
+},
+{
+  "type": "way",
+  "id": 1107287380,
+  "center": {
+    "lat": 25.6124297,
+    "lon": 85.1191948
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Quality Corner",
+    "shop": "bakery"
+  }
+},
+{
+  "type": "way",
+  "id": 1107287381,
+  "center": {
+    "lat": 25.6152281,
+    "lon": 85.1143152
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Patna Muncipal Coporation",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 1107287383,
+  "center": {
+    "lat": 25.6115438,
+    "lon": 85.1164595
+  },
+  "tags": {
+    "amenity": "restaurant",
+    "building": "yes",
+    "cuisine": "rolls",
+    "name": "Dangerously Rolls"
+  }
+},
+{
+  "type": "way",
+  "id": 1107287384,
+  "center": {
+    "lat": 25.6113466,
+    "lon": 85.1169695
+  },
+  "tags": {
+    "amenity": "bank",
+    "atm": "yes",
+    "brand": "State Bank of India",
+    "brand:wikidata": "Q1340361",
+    "building": "yes",
+    "name": "State Bank of India",
+    "short_name": "SBI"
+  }
+},
+{
+  "type": "way",
+  "id": 1107287388,
+  "center": {
+    "lat": 25.5814583,
+    "lon": 85.0685046
+  },
+  "tags": {
+    "access": "private",
+    "building": "yes",
+    "historic": "manor",
+    "name": "Aparna Mansion"
+  }
+},
+{
+  "type": "way",
+  "id": 1107287401,
+  "center": {
+    "lat": 25.5955453,
+    "lon": 85.0879965
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Girls' hostel",
+    "operator": "Bit patna",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "way",
+  "id": 1107287402,
+  "center": {
+    "lat": 25.5969867,
+    "lon": 85.0875874
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Boy's hostel",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "way",
+  "id": 1107290155,
+  "center": {
+    "lat": 25.5906628,
+    "lon": 85.0933656
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower",
+    "tower:type": "aircraft_control"
+  }
+},
+{
+  "type": "way",
+  "id": 1133126769,
+  "center": {
+    "lat": 25.6048007,
+    "lon": 85.1747292
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "800016",
+    "addr:street": "Saketpuri, Near Bazaar Samiti",
+    "building": "apartments",
+    "building:levels": "4",
+    "name": "Friends Ravindra Girija Appartment"
+  }
+},
+{
+  "type": "way",
+  "id": 1133127018,
+  "center": {
+    "lat": 25.6060272,
+    "lon": 85.1740101
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "800016",
+    "addr:street": "Bazaar Samiti main gate",
+    "building": "commercial",
+    "name": "Gol Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1133371005,
+  "center": {
+    "lat": 25.6213481,
+    "lon": 85.0564224
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "Patna",
+    "addr:postcode": "801503",
+    "addr:street": "Gola Road, Danapur",
+    "building": "school",
+    "building:levels": "5",
+    "name": "St. Karen's High School",
+    "website": "https://www.stkarenshighschool.com"
+  }
+},
+{
+  "type": "way",
+  "id": 1147120303,
+  "center": {
+    "lat": 25.6166977,
+    "lon": 85.1936472
+  },
+  "tags": {
+    "building": "yes",
+    "name": "safdar"
+  }
+},
+{
+  "type": "way",
+  "id": 1147120304,
+  "center": {
+    "lat": 25.6165797,
+    "lon": 85.1936021
+  },
+  "tags": {
+    "building": "yes",
+    "name": "#safdar"
+  }
+},
+{
+  "type": "way",
+  "id": 1147120305,
+  "center": {
+    "lat": 25.6166100,
+    "lon": 85.1934744
+  },
+  "tags": {
+    "building": "yes",
+    "name": "safdar"
+  }
+},
+{
+  "type": "way",
+  "id": 1147120306,
+  "center": {
+    "lat": 25.6165975,
+    "lon": 85.1935257
+  },
+  "tags": {
+    "building": "yes",
+    "name": "#safdar"
+  }
+},
+{
+  "type": "way",
+  "id": 1147120307,
+  "center": {
+    "lat": 25.6165877,
+    "lon": 85.1935672
+  },
+  "tags": {
+    "building": "yes",
+    "name": "#safdar"
+  }
+},
+{
+  "type": "way",
+  "id": 1147120308,
+  "center": {
+    "lat": 25.6166674,
+    "lon": 85.1938410
+  },
+  "tags": {
+    "building": "yes",
+    "name": "safdar"
+  }
+},
+{
+  "type": "way",
+  "id": 1147120309,
+  "center": {
+    "lat": 25.6165843,
+    "lon": 85.1937169
+  },
+  "tags": {
+    "building": "yes",
+    "name": "#safdar"
+  }
+},
+{
+  "type": "way",
+  "id": 1147120310,
+  "center": {
+    "lat": 25.6165326,
+    "lon": 85.1937053
+  },
+  "tags": {
+    "building": "yes",
+    "name": "#safdar"
+  }
+},
+{
+  "type": "way",
+  "id": 1153404331,
+  "center": {
+    "lat": 25.5966918,
+    "lon": 85.1601075
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:housenumber": "V/492,",
+    "addr:postcode": "800020",
+    "addr:street": "Vidhyapuri Kankarbagh",
+    "amenity": "hospital",
+    "building": "hospital",
+    "healthcare": "hospital",
+    "healthcare:speciality": "child_psychiatry",
+    "name": "Saroj Hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 1153404623,
+  "center": {
+    "lat": 25.5982902,
+    "lon": 85.1599461
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:housenumber": "2, KV Road",
+    "addr:postcode": "800020",
+    "addr:street": "Opp. Kendriya Vidyalaya, Jogipur",
+    "building": "commercial",
+    "building:levels": "4",
+    "education": "facultative_school",
+    "name": "Vision Classes"
+  }
+},
+{
+  "type": "way",
+  "id": 1173084585,
+  "center": {
+    "lat": 25.5858058,
+    "lon": 85.0960489
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:postcode": "800002",
+    "addr:street": "PC Bypass Road",
+    "building": "hotel",
+    "building:levels": "5",
+    "name": "Hotel Patliputra Continental"
+  }
+},
+{
+  "type": "way",
+  "id": 1173097589,
+  "center": {
+    "lat": 25.5861370,
+    "lon": 85.0958541
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:housenumber": "H3PW+C8W, Near Anisabad Chauraha, Mariam Manzil, Ali Nagar Colony, Anisabad, Patna, Bihar",
+    "addr:postcode": "800002",
+    "addr:street": "Anisabad Postoffice Road",
+    "building": "yes",
+    "name": "Maulana Azad College of Engineering and Technology (MACET)"
+  }
+},
+{
+  "type": "way",
+  "id": 1173099229,
+  "center": {
+    "lat": 25.5854730,
+    "lon": 85.0955620
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:housenumber": "Near Anisabad Golambar, Main Rd, opposite Manikchand Talab, Anisabad, Patna, Bihar",
+    "addr:postcode": "800002",
+    "addr:street": "Khagaul Aisabad Road",
+    "building": "commercial",
+    "name": "Chemist Box"
+  }
+},
+{
+  "type": "way",
+  "id": 1173102343,
+  "center": {
+    "lat": 25.5855295,
+    "lon": 85.0956445
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:housenumber": "Alinagar Main Road A.J Complex, near Golamber, Anisabad, Patna, Bihar",
+    "addr:postcode": "800002",
+    "addr:street": "Anisabad Khagaul Road",
+    "building": "commercial",
+    "name": "Great Eastern Trading Co. Patna"
+  }
+},
+{
+  "type": "way",
+  "id": 1173103376,
+  "center": {
+    "lat": 25.5830706,
+    "lon": 85.0962871
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:housenumber": "H3MW+6GP, Near RLSY College, New Bypass Rd, Anisabad, Patna, Bihar",
+    "addr:postcode": "800002",
+    "addr:street": "New Bypass Road",
+    "building": "commercial",
+    "name": "BSNL Customer Service Center"
+  }
+},
+{
+  "type": "way",
+  "id": 1173105051,
+  "center": {
+    "lat": 25.5835695,
+    "lon": 85.0964789
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:housenumber": "HDFC Bank ATM, Phulwari Khagaul Rd, Anisabad, Patna, Bihar 801505",
+    "addr:postcode": "801505",
+    "addr:street": "Phulwari Khagaul Road",
+    "building": "commercial",
+    "name": "HDFC Bank ATM"
+  }
+},
+{
+  "type": "way",
+  "id": 1173106000,
+  "center": {
+    "lat": 25.5834361,
+    "lon": 85.0963625
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:housenumber": "H3MW+9G, Patna, Bihar",
+    "addr:postcode": "800002",
+    "addr:street": "Phatua Marg",
+    "building": "yes",
+    "name": "IITian Makers Coaching Center"
+  }
+},
+{
+  "type": "way",
+  "id": 1173113514,
+  "center": {
+    "lat": 25.5859525,
+    "lon": 85.0949901
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:housenumber": "B-39, Ali Nagar Colony, Anisabad, Patna, Bihar",
+    "addr:postcode": "800002",
+    "building": "apartments",
+    "name": "Ahmed Enclave"
+  }
+},
+{
+  "type": "way",
+  "id": 1173114239,
+  "center": {
+    "lat": 25.5866693,
+    "lon": 85.0941258
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:housenumber": "A/12, Ali Nagar Colony, Police Colony, Anisabad, Patna, Bihar",
+    "addr:postcode": "800002",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Ali Nagar Jama Masjid",
+    "religion": "muslim",
+    "service_times": "Open 24 hours"
+  }
+},
+{
+  "type": "way",
+  "id": 1173115068,
+  "center": {
+    "lat": 25.5865459,
+    "lon": 85.0951660
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:housenumber": "H3PW+H2M, Alinagar Badi Masjid Rd, Ali Nagar Colony, Anisabad, Patna, Bihar",
+    "addr:postcode": "800002",
+    "building": "apartments",
+    "name": "Jameela Apartment"
+  }
+},
+{
+  "type": "way",
+  "id": 1173115928,
+  "center": {
+    "lat": 25.5868355,
+    "lon": 85.0951017
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:housenumber": "House No. A96, A12, Road, Ali Nagar Colony, Anisabad, Patna, Bihar 800002",
+    "addr:postcode": "800002",
+    "building": "yes",
+    "name": "Elina Kinder Garten"
+  }
+},
+{
+  "type": "way",
+  "id": 1173117821,
+  "center": {
+    "lat": 25.5870533,
+    "lon": 85.0957652
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:housenumber": "H3PW+R7F, Ali Nagar Colony, Chitkohra, Patna, Bihar",
+    "addr:postcode": "800002",
+    "building": "apartments",
+    "name": "Gulshan Plaza Apartment"
+  }
+},
+{
+  "type": "way",
+  "id": 1173118466,
+  "center": {
+    "lat": 25.5845881,
+    "lon": 85.0954051
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:housenumber": "North east corner, Manick Chand Talab Road, Golamber, Anisabad, Patna, Bihar",
+    "addr:postcode": "800002",
+    "building": "yes",
+    "name": "Radhe Krishna library"
+  }
+},
+{
+  "type": "way",
+  "id": 1173269181,
+  "center": {
+    "lat": 25.5858896,
+    "lon": 85.0979080
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:housenumber": "H3PX+956, Bypass Road, Dhira Chak, Anisabad, Patna, Bihar",
+    "addr:postcode": "800002",
+    "addr:street": "Khagaul Road",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Lal Mandir",
+    "religion": "hindu",
+    "service_times": "5:30 am - 10:15 pm"
+  }
+},
+{
+  "type": "way",
+  "id": 1173272450,
+  "center": {
+    "lat": 25.5867551,
+    "lon": 85.0993432
+  },
+  "tags": {
+    "addr:city": "patna",
+    "addr:housenumber": "H3PX+QP5, Dhira Chak Main Rd, Near Lal Mandir, Dhira Chak, Anisabad, Patna, Bihar",
+    "addr:postcode": "800002",
+    "addr:street": "Khagaul Road",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Hanuman Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "way",
+  "id": 1173274136,
+  "center": {
+    "lat": 25.5859687,
+    "lon": 85.0973936
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:housenumber": "H3PW+9XP, Anisabad Post Office Road, Chowk, near Anisabad, Patna, Bihar",
+    "addr:postcode": "800002",
+    "addr:street": "Post Office Gali , Khagaul Road",
+    "amenity": "post_office",
+    "building": "yes",
+    "name": "Anisabad Post Office",
+    "opening_hours": "Tuesday 10 am-3 pm  Wednesday 10 am-3 pm  Thursday 10 am-3 pm  Friday 10 am-3 pm  Saturday 10 am-1 pm  Sunday Closed  Monday 10 am-3 pm",
+    "phone": "1800112011",
+    "website": "http://www.indiapost.gov.in/"
+  }
+},
+{
+  "type": "way",
+  "id": 1173346561,
+  "center": {
+    "lat": 25.5858852,
+    "lon": 85.0966791
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:housenumber": "UFO Mall, Chowraha, near Anisabad, Ali Nagar Colony, Anisabad, Patna, Bihar",
+    "addr:postcode": "800002",
+    "addr:street": "Khagaul Road",
+    "building": "commercial",
+    "name": "Kamini UFO Mall"
+  }
+},
+{
+  "type": "way",
+  "id": 1173347799,
+  "center": {
+    "lat": 25.5858037,
+    "lon": 85.0966526
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:housenumber": "UFO Mall, Chowraha, near Anisabad, Ali Nagar Colony, Anisabad, Patna, Bihar",
+    "addr:postcode": "800002",
+    "addr:street": "Khagaul Road",
+    "amenity": "bank",
+    "atm": "yes",
+    "brand": "Axis Bank",
+    "brand:wikidata": "Q2003549",
+    "building": "yes",
+    "layer": "-1",
+    "name": "Axis Bank",
+    "opening_hours": "24/7",
+    "phone": "18605005555",
+    "website": "https://branch.axisbank.com"
+  }
+},
+{
+  "type": "way",
+  "id": 1173349547,
+  "center": {
+    "lat": 25.5860144,
+    "lon": 85.0968937
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:housenumber": "H3PW+9Q7, Ali Nagar Colony, Anisabad, Patna, Bihar",
+    "addr:postcode": "800002",
+    "addr:street": "Khagaul Road",
+    "building": "commercial",
+    "description": "It has parking area",
+    "name": "Shahid Rajendra Singh Complex"
+  }
+},
+{
+  "type": "way",
+  "id": 1173351640,
+  "center": {
+    "lat": 25.5859293,
+    "lon": 85.0970904
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:housenumber": "Ali Nagar Colony, Police Colony, Anisabad, Patna, Bihar",
+    "addr:postcode": "800002",
+    "addr:street": "Khagaul Road",
+    "amenity": "bank",
+    "brand": "Central Bank of India",
+    "brand:wikidata": "Q2007090",
+    "building": "yes",
+    "name": "Central Bank of India",
+    "opening_hours": "Tuesday 10:30 am-4 pm  Wednesday 10:30 am-4 pm  Thursday 10:30 am-4 pm  Friday 10:30 am-4 pm  Saturday 10:30 am-4 pm  Sunday Closed  Monday 10:30 am-4 pm",
+    "phone": "06122250238"
+  }
+},
+{
+  "type": "way",
+  "id": 1173352413,
+  "center": {
+    "lat": 25.5859581,
+    "lon": 85.0972275
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:housenumber": "Chanda Mama Near Post Office Anisabad Patna, Anisabad Near Post Office, Patna, Bihar",
+    "addr:postcode": "800002",
+    "addr:street": "Khagaul Road",
+    "building": "commercial",
+    "name": "Chanda Mama",
+    "website": "https://chanda-mama.business.site/"
+  }
+},
+{
+  "type": "way",
+  "id": 1173354339,
+  "center": {
+    "lat": 25.5861053,
+    "lon": 85.0987056
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:housenumber": "Lal Mandir, Khagaul Rd, Anisabad, Patna, Bihar",
+    "addr:postcode": "800002",
+    "addr:street": "Khagaul Road",
+    "building": "hospital",
+    "name": "SS Hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 1173354698,
+  "center": {
+    "lat": 25.5861580,
+    "lon": 85.0988364
+  },
+  "tags": {
+    "building": "yes",
+    "name": "9 to 9 Super Market",
+    "shop": "mall"
+  }
+},
+{
+  "type": "way",
+  "id": 1173356049,
+  "center": {
+    "lat": 25.5863778,
+    "lon": 85.0984658
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:housenumber": "H3PX+H9F, Dhir Chowk ,Near Lal Temple, Dhir Chowk Main Rd, Anisabad, Patna, Bihar",
+    "addr:postcode": "800002",
+    "addr:street": "Khagaul road",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Sarvjanik Durga Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "way",
+  "id": 1173369693,
+  "center": {
+    "lat": 25.5851108,
+    "lon": 85.0961513
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:housenumber": "NH139, Golamber, Anisabad, Patna, Bihar",
+    "addr:postcode": "800002",
+    "addr:street": "Anisabad Post Office Road",
+    "building": "commercial",
+    "name": "Sangam Cake Palace"
+  }
+},
+{
+  "type": "way",
+  "id": 1173370723,
+  "center": {
+    "lat": 25.5859549,
+    "lon": 85.0966209
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:housenumber": "UFO Mall, chowraha, Anisabad, Patna, Bihar",
+    "addr:postcode": "800002",
+    "addr:street": "Khagaul Road",
+    "building": "commercial",
+    "name": "UFO Celebration Party Lounge",
+    "phone": "09006652441"
+  }
+},
+{
+  "type": "way",
+  "id": 1173372538,
+  "center": {
+    "lat": 25.5867502,
+    "lon": 85.0970818
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:housenumber": "A1/1, Ali Nagar Colony, Anisha Bagh, Patna, Bihar",
+    "addr:postcode": "800002",
+    "addr:street": "Road No. A1",
+    "building": "school",
+    "name": "Kids International High School"
+  }
+},
+{
+  "type": "way",
+  "id": 1173375171,
+  "center": {
+    "lat": 25.5827964,
+    "lon": 85.0978386
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:housenumber": "H3MX+45C, Fatuha Marg, Shivpuri, Chitkohra, Patna, Bihar",
+    "addr:postcode": "800002",
+    "addr:street": "Fatuha Marg",
+    "building": "yes",
+    "government": "dstrict_government_office",
+    "name": "Irrigation Head Office,Bihar, Patna",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 1181496820,
+  "center": {
+    "lat": 25.5984626,
+    "lon": 85.1993857
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "Flyover",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1196340655,
+  "center": {
+    "lat": 25.5985878,
+    "lon": 85.1266258
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "layer": "1",
+    "name": "Flyover",
+    "ref": "NH139",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1198565248,
+  "center": {
+    "lat": 25.6058088,
+    "lon": 85.1206701
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "Serpentine Road Flyover",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1202019387,
+  "center": {
+    "lat": 25.6051659,
+    "lon": 85.1741822
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "Patna",
+    "addr:postcode": "800016",
+    "addr:street": "Saketpuri",
+    "building": "school",
+    "building:levels": "3",
+    "name": "Kaushiki School"
+  }
+},
+{
+  "type": "way",
+  "id": 1206596721,
+  "center": {
+    "lat": 25.6218531,
+    "lon": 85.1409113
+  },
+  "tags": {
+    "layer": "1",
+    "man_made": "bridge"
+  }
+},
+{
+  "type": "way",
+  "id": 1206596730,
+  "center": {
+    "lat": 25.6241818,
+    "lon": 85.1387833
+  },
+  "tags": {
+    "layer": "1",
+    "man_made": "bridge"
+  }
+},
+{
+  "type": "way",
+  "id": 1206596736,
+  "center": {
+    "lat": 25.6249754,
+    "lon": 85.1347870
+  },
+  "tags": {
+    "layer": "1",
+    "man_made": "bridge"
+  }
+},
+{
+  "type": "way",
+  "id": 1206596771,
+  "center": {
+    "lat": 25.6329596,
+    "lon": 85.1199000
+  },
+  "tags": {
+    "layer": "1",
+    "man_made": "bridge"
+  }
+},
+{
+  "type": "way",
+  "id": 1206596782,
+  "center": {
+    "lat": 25.6317650,
+    "lon": 85.1185305
+  },
+  "tags": {
+    "bridge:structure": "truss",
+    "layer": "1",
+    "man_made": "bridge"
+  }
+},
+{
+  "type": "way",
+  "id": 1206596793,
+  "center": {
+    "lat": 25.6397367,
+    "lon": 85.1120215
+  },
+  "tags": {
+    "layer": "1",
+    "man_made": "bridge"
+  }
+},
+{
+  "type": "way",
+  "id": 1206596794,
+  "center": {
+    "lat": 25.6398858,
+    "lon": 85.1120774
+  },
+  "tags": {
+    "layer": "1",
+    "man_made": "bridge"
+  }
+},
+{
+  "type": "way",
+  "id": 1208113384,
+  "center": {
+    "lat": 25.6213608,
+    "lon": 85.0550497
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "Patna",
+    "addr:postcode": "801503",
+    "addr:street": "J3C3+FR9, वीर सावरकर पथ, S. K. Puram, Danapur Nizamat, Danapur, Patna, Bihar",
+    "building": "apartments",
+    "building:flats": "1",
+    "building:levels": "8",
+    "name": "Shanti Niketan Apartment"
+  }
+},
+{
+  "type": "way",
+  "id": 1208113387,
+  "center": {
+    "lat": 25.6015155,
+    "lon": 85.1739839
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "Patna",
+    "addr:street": "Kumhrar Road",
+    "building": "apartments",
+    "name": "Railway Staff Quarter"
+  }
+},
+{
+  "type": "way",
+  "id": 1208116058,
+  "center": {
+    "lat": 25.6177076,
+    "lon": 85.1351044
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "Patna",
+    "addr:postcode": "800001",
+    "addr:street": "Christian Colony, Lodipur",
+    "building": "commercial",
+    "layer": "1",
+    "name": "City Centre Mall",
+    "shop": "mall"
+  }
+},
+{
+  "type": "way",
+  "id": 1218497250,
+  "center": {
+    "lat": 25.6053067,
+    "lon": 85.0782509
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "Patna",
+    "addr:housenumber": "Bailey road khajpura",
+    "addr:postcode": "800014",
+    "addr:street": "khajpura",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Khajpura Shiv Mandir",
+    "religion": "hindu",
+    "service_times": "24hr",
+    "temple": "shiva temple"
+  }
+},
+{
+  "type": "way",
+  "id": 1257428263,
+  "center": {
+    "lat": 25.5945160,
+    "lon": 85.1295449
+  },
+  "tags": {
+    "building": "house",
+    "building:levels": "3",
+    "name": "Ram Janak Kuti"
+  }
+},
+{
+  "type": "way",
+  "id": 1257428264,
+  "center": {
+    "lat": 25.5944638,
+    "lon": 85.1294507
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Hanuman Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "way",
+  "id": 1257562618,
+  "center": {
+    "lat": 25.5856160,
+    "lon": 85.1499812
+  },
+  "tags": {
+    "building": "school",
+    "name": "st.mary school"
+  }
+},
+{
+  "type": "way",
+  "id": 1258265178,
+  "center": {
+    "lat": 25.5970429,
+    "lon": 85.1299532
+  },
+  "tags": {
+    "amenity": "library",
+    "building": "yes",
+    "name": "Safal library"
+  }
+},
+{
+  "type": "way",
+  "id": 1258271329,
+  "center": {
+    "lat": 25.5983265,
+    "lon": 85.1299987
+  },
+  "tags": {
+    "building": "yes",
+    "leisure": "sports_hall",
+    "name": "Indian's the gym"
+  }
+},
+{
+  "type": "way",
+  "id": 1258272390,
+  "center": {
+    "lat": 25.5983862,
+    "lon": 85.1304413
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Irrigation mechanichal circle",
+    "office": "company"
+  }
+},
+{
+  "type": "way",
+  "id": 1258305213,
+  "center": {
+    "lat": 25.6052449,
+    "lon": 85.1424709
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Durga temple",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "way",
+  "id": 1258308921,
+  "center": {
+    "lat": 25.6062518,
+    "lon": 85.1424421
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Shiv's temple",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "way",
+  "id": 1258309409,
+  "center": {
+    "lat": 25.6063529,
+    "lon": 85.1424180
+  },
+  "tags": {
+    "amenity": "restaurant",
+    "building": "yes",
+    "name": "mess"
+  }
+},
+{
+  "type": "way",
+  "id": 1258339946,
+  "center": {
+    "lat": 25.6060480,
+    "lon": 85.1422137
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Railway's office",
+    "office": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1258340076,
+  "center": {
+    "lat": 25.6062228,
+    "lon": 85.1421775
+  },
+  "tags": {
+    "amenity": "community_centre",
+    "building": "yes",
+    "name": "community hall"
+  }
+},
+{
+  "type": "way",
+  "id": 1258340117,
+  "center": {
+    "lat": 25.6061292,
+    "lon": 85.1418109
+  },
+  "tags": {
+    "building": "hospital",
+    "name": "homeopatheic hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 1258340415,
+  "center": {
+    "lat": 25.6060422,
+    "lon": 85.1418230
+  },
+  "tags": {
+    "building": "hospital",
+    "name": "allopatheic hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 1258342122,
+  "center": {
+    "lat": 25.6068435,
+    "lon": 85.1436912
+  },
+  "tags": {
+    "building": "yes",
+    "name": "CDA building"
+  }
+},
+{
+  "type": "way",
+  "id": 1258365169,
+  "center": {
+    "lat": 25.6070227,
+    "lon": 85.1410096
+  },
+  "tags": {
+    "building": "hotel",
+    "name": "Hotel inn"
+  }
+},
+{
+  "type": "way",
+  "id": 1262461759,
+  "center": {
+    "lat": 25.6385231,
+    "lon": 85.0502467
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "801503",
+    "addr:street": "Machhuatili Danapur Cantt",
+    "building": "house",
+    "building:levels": "2",
+    "name": "Dr Manik Chand Clinic"
+  }
+},
+{
+  "type": "way",
+  "id": 1268442275,
+  "center": {
+    "lat": 25.6086406,
+    "lon": 85.0795751
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "Patna",
+    "addr:postcode": "800013",
+    "addr:street": "Akashwani Road",
+    "building": "apartments",
+    "building:levels": "4",
+    "name": "Baran Vihar"
+  }
+},
+{
+  "type": "way",
+  "id": 1268565527,
+  "center": {
+    "lat": 25.6138296,
+    "lon": 85.1017102
+  },
+  "tags": {
+    "addr:street": "Board Colony",
+    "building": "yes",
+    "name": "SCADA Bhawan"
+  }
+},
+{
+  "type": "way",
+  "id": 1272593830,
+  "center": {
+    "lat": 25.6050547,
+    "lon": 85.1182501
+  },
+  "tags": {
+    "layer": "1",
+    "man_made": "bridge"
+  }
+},
+{
+  "type": "way",
+  "id": 1272593831,
+  "center": {
+    "lat": 25.6069506,
+    "lon": 85.1173340
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "0",
+    "layer": "2",
+    "name": "Bailey Road Flyover",
+    "name:etymology:wikidata": "Q15196141",
+    "oneway": "yes",
+    "ref": "NH922"
+  }
+},
+{
+  "type": "way",
+  "id": 1272593832,
+  "center": {
+    "lat": 25.6073544,
+    "lon": 85.1177966
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "layer": "2",
+    "name": "Bailey Road Flyover",
+    "name:etymology:wikidata": "Q15196141",
+    "oneway": "yes",
+    "ref": "NH922"
+  }
+},
+{
+  "type": "way",
+  "id": 1272593833,
+  "center": {
+    "lat": 25.6075427,
+    "lon": 85.1185776
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "layer": "1",
+    "name": "Bailey Road Flyover",
+    "name:etymology:wikidata": "Q15196141",
+    "oneway": "yes",
+    "ref": "NH922",
+    "source": "Esri World imagery (retreived 04/2024)"
+  }
+},
+{
+  "type": "way",
+  "id": 1272593842,
+  "center": {
+    "lat": 25.6067248,
+    "lon": 85.1169890
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Atal Path",
+    "name:etymology:wikidata": "Q233289",
+    "oneway": "yes",
+    "source:lanes": "Esri World imagery (retreived 04/2024)",
+    "source:surface": "Esri World imagery (retreived 04/2024)",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1272593843,
+  "center": {
+    "lat": 25.6067556,
+    "lon": 85.1170762
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Atal Path",
+    "name:etymology:wikidata": "Q233289",
+    "oneway": "yes",
+    "source:lanes": "Esri World imagery (retreived 04/2024)",
+    "source:surface": "Esri World imagery (retreived 04/2024)",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1272593856,
+  "center": {
+    "lat": 25.6165779,
+    "lon": 85.1100167
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Atal Path Flyover",
+    "oneway": "yes",
+    "source:bridge": "Esri World imagery (retreived 04/2024)",
+    "source:lanes": "Esri World imagery (retreived 04/2024)",
+    "source:surface": "Esri World imagery (retreived 04/2024)",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1272593857,
+  "center": {
+    "lat": 25.6166296,
+    "lon": 85.1100865
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Atal Path Flyover",
+    "oneway": "yes",
+    "source:bridge": "Esri World imagery (retreived 04/2024)",
+    "source:lanes": "Esri World imagery (retreived 04/2024)",
+    "source:surface": "Esri World imagery (retreived 04/2024)",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1272593863,
+  "center": {
+    "lat": 25.6302456,
+    "lon": 85.1004990
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Atal Path Flyover",
+    "oneway": "yes",
+    "source:lanes": "Esri World imagery (retreived 04/2024)",
+    "source:surface": "Esri World imagery (retreived 04/2024)",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1272608086,
+  "center": {
+    "lat": 25.6242361,
+    "lon": 85.1387950
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "layer": "1",
+    "name": "JP Ganga Path",
+    "name:en": "Patna Marine Drive",
+    "name:etymology:wikidata": "Q734509; Q5089",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1272608087,
+  "center": {
+    "lat": 25.6241257,
+    "lon": 85.1387712
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "JP Ganga Path",
+    "name:en": "Patna Marine Drive",
+    "name:etymology:wikidata": "Q734509;Q5089",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1272608088,
+  "center": {
+    "lat": 25.6241668,
+    "lon": 85.1388522
+  },
+  "tags": {
+    "layer": "1",
+    "man_made": "bridge"
+  }
+},
+{
+  "type": "way",
+  "id": 1272608090,
+  "center": {
+    "lat": 25.6226999,
+    "lon": 85.1579724
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "tertiary",
+    "layer": "1",
+    "name": "JP Ganga Path",
+    "name:en": "Patna Marine Drive",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1276776629,
+  "center": {
+    "lat": 25.5780264,
+    "lon": 85.0693043
+  },
+  "tags": {
+    "building": "house",
+    "name": "S.A.MANZIL"
+  }
+},
+{
+  "type": "way",
+  "id": 1279304991,
+  "center": {
+    "lat": 25.6053877,
+    "lon": 85.1415865
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "Chiriya Taar overbridge",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1279310918,
+  "center": {
+    "lat": 25.6002749,
+    "lon": 85.1356514
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Flyover",
+    "oneway": "yes",
+    "ref": "NH139"
+  }
+},
+{
+  "type": "way",
+  "id": 1280496996,
+  "center": {
+    "lat": 25.6025991,
+    "lon": 85.1426146
+  },
+  "tags": {
+    "bicycle": "yes",
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Chiriya Taar overbridge",
+    "oneway": "yes",
+    "ref": "NH922"
+  }
+},
+{
+  "type": "way",
+  "id": 1280544950,
+  "center": {
+    "lat": 25.5980866,
+    "lon": 85.1243854
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "layer": "1",
+    "name": "Flyover",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1289106847,
+  "center": {
+    "lat": 25.5994150,
+    "lon": 85.1341925
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "layer": "1",
+    "name": "Mithapur karbigahiya flyover",
+    "oneway": "yes",
+    "ref": "NH139"
+  }
+},
+{
+  "type": "way",
+  "id": 1289106851,
+  "center": {
+    "lat": 25.5993993,
+    "lon": 85.1340411
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "layer": "1",
+    "name": "Mithapur karbigahiya flyover",
+    "oneway": "yes",
+    "ref": "NH139",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1289812387,
+  "center": {
+    "lat": 25.6169759,
+    "lon": 85.1892036
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "JP Ganga Path",
+    "name:en": "Patna Marine Drive",
+    "name:etymology:wikidata": "Q734509;Q5089",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1289812388,
+  "center": {
+    "lat": 25.6168931,
+    "lon": 85.1891811
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "JP Ganga Path",
+    "name:en": "Patna Marine Drive",
+    "name:etymology:wikidata": "Q734509;Q5089",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1296009426,
+  "center": {
+    "lat": 25.5811796,
+    "lon": 85.0732687
+  },
+  "tags": {
+    "addr:district": "Patna",
+    "addr:housenumber": "C22",
+    "addr:street": "Road No 3, New Millat Colony, Sector 2",
+    "building": "house",
+    "name": "Safi Manzil"
+  }
+},
+{
+  "type": "way",
+  "id": 1303822673,
+  "center": {
+    "lat": 25.5857787,
+    "lon": 85.1727003
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "tertiary",
+    "layer": "1",
+    "name": "Bhootnath Road"
+  }
+},
+{
+  "type": "way",
+  "id": 1303823881,
+  "center": {
+    "lat": 25.5914461,
+    "lon": 85.1734801
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "tertiary",
+    "layer": "1",
+    "name": "Bhootnath Road"
+  }
+},
+{
+  "type": "way",
+  "id": 1304376077,
+  "center": {
+    "lat": 25.5969788,
+    "lon": 85.1220172
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "layer": "1",
+    "name": "Flyover",
+    "ref": "NH139"
+  }
+},
+{
+  "type": "way",
+  "id": 1304392326,
+  "center": {
+    "lat": 25.6091756,
+    "lon": 85.1172752
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "West Boring Canal Road Flyover",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1304402058,
+  "center": {
+    "lat": 25.5984106,
+    "lon": 85.1242501
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "GauriyaMath Flyover",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1316072626,
+  "center": {
+    "lat": 25.5845549,
+    "lon": 85.1309387
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Flyover",
+    "oneway": "yes",
+    "ref": "NH22",
+    "ref:old": "NH83",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1316133461,
+  "center": {
+    "lat": 25.5988852,
+    "lon": 85.1238812
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "GauriyaMath Flyover",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1353366840,
+  "center": {
+    "lat": 25.6230876,
+    "lon": 85.1532545
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "JP Ganga Path",
+    "name:en": "Patna Marine Drive",
+    "name:etymology:wikidata": "Q734509;Q5089",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1353366841,
+  "center": {
+    "lat": 25.6230070,
+    "lon": 85.1532360
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "JP Ganga Path",
+    "name:en": "Patna Marine Drive",
+    "name:etymology:wikidata": "Q734509;Q5089",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1353366842,
+  "center": {
+    "lat": 25.6223916,
+    "lon": 85.1684351
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "layer": "2",
+    "name": "JP Ganga Path",
+    "name:en": "Patna Marine Drive",
+    "name:etymology:wikidata": "Q734509;Q5089",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1353366843,
+  "center": {
+    "lat": 25.6223056,
+    "lon": 85.1684275
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "layer": "2",
+    "name": "JP Ganga Path",
+    "name:en": "Patna Marine Drive",
+    "name:etymology:wikidata": "Q734509;Q5089",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1360404861,
+  "center": {
+    "lat": 25.6124249,
+    "lon": 85.0564371
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "Patna",
+    "addr:postcode": "801503",
+    "addr:street": "J364+XH4, Gola Road Bailey Road - Gola Road More, Bailey Rd, Patna, Bihar",
+    "building": "commercial",
+    "building:levels": "5",
+    "name": "Bhavya Iconic Tower"
+  }
+},
+{
+  "type": "way",
+  "id": 1360490998,
+  "center": {
+    "lat": 25.6196707,
+    "lon": 85.0556542
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Sri Krishna Design Store",
+    "shop": "interior_decoration"
+  }
+},
+{
+  "type": "way",
+  "id": 1360491111,
+  "center": {
+    "lat": 25.6198878,
+    "lon": 85.0563279
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Deepak Studio",
+    "shop": "photo"
+  }
+},
+{
+  "type": "way",
+  "id": 1360491383,
+  "center": {
+    "lat": 25.6202172,
+    "lon": 85.0556313
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Mamta Solar Exide Dealer",
+    "office": "energy_supplier"
+  }
+},
+{
+  "type": "way",
+  "id": 1360492371,
+  "center": {
+    "lat": 25.6207872,
+    "lon": 85.0556805
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Pahal's Coaching centre",
+    "office": "educational_institution"
+  }
+},
+{
+  "type": "way",
+  "id": 1360492529,
+  "center": {
+    "lat": 25.6202162,
+    "lon": 85.0550971
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Gola Institute",
+    "office": "educational_institution"
+  }
+},
+{
+  "type": "way",
+  "id": 1360495253,
+  "center": {
+    "lat": 25.6219173,
+    "lon": 85.0593616
+  },
+  "tags": {
+    "amenity": "community_centre",
+    "building": "yes",
+    "community_centre": "community_hall",
+    "name": "Shubham Friends Marriage Hall And Garden"
+  }
+},
+{
+  "type": "way",
+  "id": 1360495990,
+  "center": {
+    "lat": 25.6282821,
+    "lon": 85.0555377
+  },
+  "tags": {
+    "amenity": "community_centre",
+    "building": "yes",
+    "community_centre": "community_hall",
+    "name": "T-Point Resort"
+  }
+},
+{
+  "type": "way",
+  "id": 1360620226,
+  "center": {
+    "lat": 25.6149169,
+    "lon": 85.0535371
+  },
+  "tags": {
+    "amenity": "community_centre",
+    "building": "yes",
+    "community_centre": "community_hall",
+    "name": "S.K.PALACE"
+  }
+},
+{
+  "type": "way",
+  "id": 1360620386,
+  "center": {
+    "lat": 25.6141662,
+    "lon": 85.0543158
+  },
+  "tags": {
+    "building": "yes",
+    "name": "TS Mahindra Point",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "way",
+  "id": 1360620745,
+  "center": {
+    "lat": 25.6152483,
+    "lon": 85.0527414
+  },
+  "tags": {
+    "amenity": "community_centre",
+    "building": "yes",
+    "community_centre": "community_hall",
+    "email": "mandapweddings@gmail.com",
+    "name": "Mandap",
+    "phone": "+91 7992376627",
+    "website": "https://www.mandapwedding.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 1360680477,
+  "center": {
+    "lat": 25.6403141,
+    "lon": 85.1012099
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Dhobi Ghat"
+  }
+},
+{
+  "type": "way",
+  "id": 1360681504,
+  "center": {
+    "lat": 25.6408783,
+    "lon": 85.1019932
+  },
+  "tags": {
+    "building": "yes",
+    "name": "ABR Exam Centre"
+  }
+},
+{
+  "type": "way",
+  "id": 1360681592,
+  "center": {
+    "lat": 25.6399182,
+    "lon": 85.0534385
+  },
+  "tags": {
+    "addr:city": "danapur",
+    "addr:district": "patna",
+    "addr:postcode": "801503",
+    "addr:street": "janakdhari lal road",
+    "building": "yes",
+    "name": "Kanti Utsav Bhavan"
+  }
+},
+{
+  "type": "way",
+  "id": 1360681617,
+  "center": {
+    "lat": 25.6245354,
+    "lon": 85.0554014
+  },
+  "tags": {
+    "amenity": "community_centre",
+    "building": "yes",
+    "community_centre": "community_hall",
+    "name": "YELLOWVINE (BANQUET HALL & HOTEL)"
+  }
+},
+{
+  "type": "way",
+  "id": 1360681660,
+  "center": {
+    "lat": 25.6407821,
+    "lon": 85.1013693
+  },
+  "tags": {
+    "building": "house",
+    "name": "Gangster Paradise"
+  }
+},
+{
+  "type": "way",
+  "id": 1360681899,
+  "center": {
+    "lat": 25.6395201,
+    "lon": 85.1005006
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Gas Godam"
+  }
+},
+{
+  "type": "way",
+  "id": 1360682349,
+  "center": {
+    "lat": 25.6397682,
+    "lon": 85.1015314
+  },
+  "tags": {
+    "building": "house",
+    "name": "Don House"
+  }
+},
+{
+  "type": "way",
+  "id": 1360683325,
+  "center": {
+    "lat": 25.6433767,
+    "lon": 85.1006168
+  },
+  "tags": {
+    "building": "house",
+    "name": "Aparna Complex"
+  }
+},
+{
+  "type": "way",
+  "id": 1360683691,
+  "center": {
+    "lat": 25.6443052,
+    "lon": 85.1029285
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Area 51(Landing of Iconic Six)"
+  }
+},
+{
+  "type": "way",
+  "id": 1360684720,
+  "center": {
+    "lat": 25.6436968,
+    "lon": 85.0999683
+  },
+  "tags": {
+    "building": "house",
+    "name": "Prabhat Prakashan"
+  }
+},
+{
+  "type": "way",
+  "id": 1360684790,
+  "center": {
+    "lat": 25.6449935,
+    "lon": 85.1013614
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Auditorium"
+  }
+},
+{
+  "type": "way",
+  "id": 1360685283,
+  "center": {
+    "lat": 25.6436359,
+    "lon": 85.1020052
+  },
+  "tags": {
+    "building": "house",
+    "name": "Bus Stop Area"
+  }
+},
+{
+  "type": "way",
+  "id": 1360685549,
+  "center": {
+    "lat": 25.5908032,
+    "lon": 85.1663413
+  },
+  "tags": {
+    "building": "apartments",
+    "name": "prasad apartment"
+  }
+},
+{
+  "type": "way",
+  "id": 1360686277,
+  "center": {
+    "lat": 25.5909380,
+    "lon": 85.1631772
+  },
+  "tags": {
+    "building": "school",
+    "name": "S.V.D school"
+  }
+},
+{
+  "type": "way",
+  "id": 1360686399,
+  "center": {
+    "lat": 25.6418553,
+    "lon": 85.1008150
+  },
+  "tags": {
+    "building": "house",
+    "name": "Nirala House"
+  }
+},
+{
+  "type": "way",
+  "id": 1360686477,
+  "center": {
+    "lat": 25.6419599,
+    "lon": 85.1016942
+  },
+  "tags": {
+    "building": "house",
+    "name": "Dispensary"
+  }
+},
+{
+  "type": "way",
+  "id": 1360686719,
+  "center": {
+    "lat": 25.6423227,
+    "lon": 85.1015685
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Hartmann School Main Building"
+  }
+},
+{
+  "type": "way",
+  "id": 1360688326,
+  "center": {
+    "lat": 25.6431153,
+    "lon": 85.1034934
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Kurji Mosque"
+  }
+},
+{
+  "type": "way",
+  "id": 1360688720,
+  "center": {
+    "lat": 25.6420933,
+    "lon": 85.1034528
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "ChristChurch"
+  }
+},
+{
+  "type": "way",
+  "id": 1360690698,
+  "center": {
+    "lat": 25.5988880,
+    "lon": 85.1528955
+  },
+  "tags": {
+    "building": "hospital",
+    "name": "medanta"
+  }
+},
+{
+  "type": "way",
+  "id": 1360705533,
+  "center": {
+    "lat": 25.6179813,
+    "lon": 85.0579138
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Iss yoga appt"
+  }
+},
+{
+  "type": "way",
+  "id": 1360709279,
+  "center": {
+    "lat": 25.6205104,
+    "lon": 85.0507047
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Open minds  a birla school",
+    "office": "educational_institution"
+  }
+},
+{
+  "type": "way",
+  "id": 1370579642,
+  "center": {
+    "lat": 25.6023313,
+    "lon": 85.1344119
+  },
+  "tags": {
+    "man_made": "water_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 1377742246,
+  "center": {
+    "lat": 25.5772721,
+    "lon": 85.1168384
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "Patna",
+    "addr:postcode": "800002",
+    "addr:street": "70 Feet Road",
+    "building": "yes",
+    "building:levels": "5",
+    "building:levels:underground": "1",
+    "name": "Kailash Enclave Apartment"
+  }
+},
+{
+  "type": "way",
+  "id": 1377742945,
+  "center": {
+    "lat": 25.5775638,
+    "lon": 85.1164799
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "Patna",
+    "addr:postcode": "800002",
+    "addr:street": "70 Feet Road",
+    "building": "apartments",
+    "building:levels": "5",
+    "name": "Kailash Enclave Apartment Block B"
+  }
+},
+{
+  "type": "way",
+  "id": 1377744144,
+  "center": {
+    "lat": 25.5800697,
+    "lon": 85.1163435
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Yati Yamaha Service Center",
+    "shop": "motorcycle_repair"
+  }
+},
+{
+  "type": "way",
+  "id": 1377751998,
+  "center": {
+    "lat": 25.5728465,
+    "lon": 85.0976811
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "800002",
+    "addr:street": "Beur",
+    "amenity": "police",
+    "building": "yes",
+    "name": "Police Station,Beur"
+  }
+},
+{
+  "type": "way",
+  "id": 1377752318,
+  "center": {
+    "lat": 25.5713356,
+    "lon": 85.0990461
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "Patna",
+    "addr:postcode": "800002",
+    "addr:street": "Beur",
+    "building": "school",
+    "name": "B.D Public School, Beur"
+  }
+},
+{
+  "type": "way",
+  "id": 1377753727,
+  "center": {
+    "lat": 25.5808168,
+    "lon": 85.1173734
+  },
+  "tags": {
+    "building": "hospital",
+    "name": "Himalaya Hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 1377762047,
+  "center": {
+    "lat": 25.5781732,
+    "lon": 85.1166415
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "Patna",
+    "addr:postcode": "800002",
+    "addr:street": "70 Feet Road",
+    "building": "yes",
+    "name": "Ceramic Junction",
+    "shop": "tiles"
+  }
+},
+{
+  "type": "way",
+  "id": 1377775412,
+  "center": {
+    "lat": 25.5966031,
+    "lon": 85.1350432
+  },
+  "tags": {
+    "building": "yes",
+    "government": "public_service",
+    "layer": "1",
+    "name": "Bihar State Seed and Organic Certification Agency",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 1391749711,
+  "center": {
+    "lat": 25.5696021,
+    "lon": 85.1128993
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "4",
+    "layer": "1",
+    "name": "NH22",
+    "smoothness": "excellent",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1416089072,
+  "center": {
+    "lat": 25.5603192,
+    "lon": 85.1788998
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "Patna",
+    "addr:postcode": "800007",
+    "addr:street": "Bairia",
+    "building": "yes",
+    "name": "Bharat Gas LPG Godown",
+    "shop": "gas"
+  }
+},
+{
+  "type": "way",
+  "id": 1442330706,
+  "center": {
+    "lat": 25.5845244,
+    "lon": 85.1531368
+  },
+  "tags": {
+    "bridge": "yes",
+    "construction": "subway",
+    "construction:railway": "subway",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1435",
+    "layer": "3",
+    "name": "Red Line: Danapur Cantonment – Mithapur Bypass Chowk (16.94 km)",
+    "railway": "construction",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1442330707,
+  "center": {
+    "lat": 25.5844785,
+    "lon": 85.1531337
+  },
+  "tags": {
+    "bridge": "yes",
+    "construction": "subway",
+    "construction:railway": "subway",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1435",
+    "layer": "3",
+    "name": "Red Line: Danapur Cantonment – Mithapur Bypass Chowk (16.94 km)",
+    "railway": "construction",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1442551250,
+  "center": {
+    "lat": 25.5730216,
+    "lon": 85.1965124
+  },
+  "tags": {
+    "building": "office",
+    "name": "Administrative Building Patna Metro",
+    "name:hi": "अड्मिनिस्ट्रेटिव बिल्डिंग पटना मेट्रो"
+  }
+},
+{
+  "type": "way",
+  "id": 1451315126,
+  "center": {
+    "lat": 25.6062717,
+    "lon": 85.1414623
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "Chiriya Taar overbridge",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1453269129,
+  "center": {
+    "lat": 25.6220362,
+    "lon": 85.1484077
+  },
+  "tags": {
+    "building": "yes",
+    "government": "administrative",
+    "layer": "1",
+    "name": "District Collectorate, Patna",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 1465384689,
+  "center": {
+    "lat": 25.5839321,
+    "lon": 85.1259128
+  },
+  "tags": {
+    "building": "commercial",
+    "name": "Magadh Green Homes"
+  }
+},
+{
+  "type": "way",
+  "id": 1465394259,
+  "center": {
+    "lat": 25.5783591,
+    "lon": 85.1172895
+  },
+  "tags": {
+    "building": "apartments",
+    "building:levels": "4",
+    "name": "Ajay Bhawan"
+  }
+},
+{
+  "type": "way",
+  "id": 1465394260,
+  "center": {
+    "lat": 25.5824041,
+    "lon": 85.1176661
+  },
+  "tags": {
+    "building": "apartments",
+    "building:levels": "6",
+    "name": "Savitri Apartment"
+  }
+},
+{
+  "type": "way",
+  "id": 1465394261,
+  "center": {
+    "lat": 25.5797120,
+    "lon": 85.1047748
+  },
+  "tags": {
+    "building": "commercial",
+    "level": "6",
+    "name": "Shakti Tower"
+  }
+},
+{
+  "type": "way",
+  "id": 1465834768,
+  "center": {
+    "lat": 25.5779373,
+    "lon": 85.0985467
+  },
+  "tags": {
+    "building": "commercial",
+    "building:levels": "7",
+    "name": "Kohinoor Plaza"
+  }
+},
+{
+  "type": "way",
+  "id": 1465834770,
+  "center": {
+    "lat": 25.5778356,
+    "lon": 85.1179431
+  },
+  "tags": {
+    "amenity": "events_venue",
+    "building": "yes",
+    "name": "Jai Maa Utsav Hall"
+  }
+},
+{
+  "type": "way",
+  "id": 1475451998,
+  "center": {
+    "lat": 25.6299124,
+    "lon": 85.1012057
+  },
+  "tags": {
+    "building": "commercial",
+    "name": "Panna lal Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1480569562,
+  "center": {
+    "lat": 25.6219611,
+    "lon": 85.1072007
+  },
+  "tags": {
+    "man_made": "water_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 1481039319,
+  "center": {
+    "lat": 25.6018103,
+    "lon": 85.1230212
+  },
+  "tags": {
+    "building": "apartments",
+    "building:levels": "3",
+    "name": "type 2"
+  }
+},
+{
+  "type": "way",
+  "id": 1484040765,
+  "center": {
+    "lat": 25.6191197,
+    "lon": 85.0867765
+  },
+  "tags": {
+    "building": "residential",
+    "name": "Sri Babu Niwas"
+  }
+},
+{
+  "type": "way",
+  "id": 1484040767,
+  "center": {
+    "lat": 25.6187285,
+    "lon": 85.0866984
+  },
+  "tags": {
+    "building": "residential",
+    "name": "Shiv Sadan",
+    "owner": "Balram Singh"
+  }
+},
+{
+  "type": "way",
+  "id": 1484040769,
+  "center": {
+    "lat": 25.6188151,
+    "lon": 85.0865328
+  },
+  "tags": {
+    "building": "apartments",
+    "name": "Gayatri Complex"
+  }
+},
+{
+  "type": "way",
+  "id": 1484040770,
+  "center": {
+    "lat": 25.6188736,
+    "lon": 85.0863691
+  },
+  "tags": {
+    "building": "apartments",
+    "name": "Kalawari Enclave"
+  }
+},
+{
+  "type": "way",
+  "id": 1484040771,
+  "center": {
+    "lat": 25.6182219,
+    "lon": 85.0860227
+  },
+  "tags": {
+    "building": "apartments",
+    "name": "Hai Tower"
+  }
+},
+{
+  "type": "way",
+  "id": 1484040779,
+  "center": {
+    "lat": 25.6189136,
+    "lon": 85.0862172
+  },
+  "tags": {
+    "building": "apartments",
+    "name": "Jamuna Complex 1"
+  }
+},
+{
+  "type": "way",
+  "id": 1486529218,
+  "center": {
+    "lat": 25.6200155,
+    "lon": 85.1161649
+  },
+  "tags": {
+    "building": "residential",
+    "name": "Kamlavila Apartment",
+    "residential": "apartments"
+  }
+},
+{
+  "type": "way",
+  "id": 1486529219,
+  "center": {
+    "lat": 25.6192746,
+    "lon": 85.1157941
+  },
+  "tags": {
+    "building": "residential",
+    "name": "Shivani Apartment",
+    "residential": "apartments"
+  }
+},
+{
+  "type": "way",
+  "id": 1486529220,
+  "center": {
+    "lat": 25.6201435,
+    "lon": 85.1155258
+  },
+  "tags": {
+    "building": "residential",
+    "name": "Kaushalya Enclave",
+    "residential": "apartments"
+  }
+},
+{
+  "type": "way",
+  "id": 1486529221,
+  "center": {
+    "lat": 25.6197282,
+    "lon": 85.1154778
+  },
+  "tags": {
+    "building": "residential",
+    "name": "Minikunj Apartment",
+    "residential": "apartments"
+  }
+},
+{
+  "type": "way",
+  "id": 1486529222,
+  "center": {
+    "lat": 25.6195912,
+    "lon": 85.1153870
+  },
+  "tags": {
+    "building": "residential",
+    "name": "Jankimuni Apartment",
+    "residential": "apartments"
+  }
+},
+{
+  "type": "way",
+  "id": 1486529223,
+  "center": {
+    "lat": 25.6192700,
+    "lon": 85.1153561
+  },
+  "tags": {
+    "building": "residential",
+    "name": "Sai Prateema",
+    "residential": "apartments"
+  }
+},
+{
+  "type": "way",
+  "id": 1497672516,
+  "center": {
+    "lat": 25.5981088,
+    "lon": 85.1974255
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "Flyover",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1497672517,
+  "center": {
+    "lat": 25.5980763,
+    "lon": 85.1974469
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "Flyover",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1497917714,
+  "center": {
+    "lat": 25.6189856,
+    "lon": 85.1628996
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "motorroad": "no",
+    "name": "Ashok Raj Path",
+    "name:en": "Ashok Raj Path",
+    "name:etymology:wikidata": "Q8589",
+    "name:hi": "अशोक राज पथ",
+    "oneway": "yes",
+    "ref:old": "NH30",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 1557620684,
+  "center": {
+    "lat": 25.6127228,
+    "lon": 85.1373586
+  },
+  "tags": {
+    "addr:postcode": "800001",
+    "building": "apartments",
+    "building:flats": "16",
+    "building:levels": "4",
+    "height": "16",
+    "name": "Satyam apartment"
+  }
+},
+{
+  "type": "way",
+  "id": 1557620685,
+  "center": {
+    "lat": 25.6133047,
+    "lon": 85.1374858
+  },
+  "tags": {
+    "building": "apartments",
+    "building:flats": "16",
+    "building:levels": "4",
+    "height": "16",
+    "name": "Sundaram"
+  }
+},
+{
+  "type": "way",
+  "id": 1557620687,
+  "center": {
+    "lat": 25.6130190,
+    "lon": 85.1374880
+  },
+  "tags": {
+    "building": "apartments",
+    "building:flats": "16",
+    "building:levels": "4",
+    "height": "16",
+    "name": "Shivam"
+  }
+},
+{
+  "type": "way",
+  "id": 1569314984,
+  "center": {
+    "lat": 25.6086011,
+    "lon": 85.0780211
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "Patna",
+    "addr:housenumber": "515/1",
+    "addr:postcode": "800014",
+    "addr:street": "Akashwani Road, Ashokpuri, Jyotipuram Colony, Khajpura",
+    "building": "residential",
+    "building:levels": "2",
+    "house": "detached",
+    "name": "Shanti sadan, 515/1"
+  }
+},
+{
+  "type": "way",
+  "id": 1573698883,
+  "center": {
+    "lat": 25.5652190,
+    "lon": 85.1130675
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "bihar",
+    "addr:housenumber": "Janki Vihar Colony",
+    "addr:postcode": "804453",
+    "addr:street": "NH22",
+    "building": "house",
+    "building:levels": "1",
+    "name": "Sita kunj"
+  }
+},
+{
+  "type": "way",
+  "id": 1573700113,
+  "center": {
+    "lat": 25.5652586,
+    "lon": 85.1129337
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "bihar",
+    "addr:housenumber": "Janki Vihar Colony",
+    "addr:postcode": "804453",
+    "addr:street": "NH22",
+    "building": "house",
+    "building:levels": "2",
+    "name": "Aashirwad"
+  }
+},
+{
+  "type": "way",
+  "id": 1573720938,
+  "center": {
+    "lat": 25.5691797,
+    "lon": 85.1151829
+  },
+  "tags": {
+    "building": "commercial",
+    "name": "Singhania Banquet Hall"
+  }
+},
+{
+  "type": "way",
+  "id": 1573722034,
+  "center": {
+    "lat": 25.5688718,
+    "lon": 85.1151708
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "Bihar",
+    "addr:housenumber": "Shivam Colony",
+    "addr:postcode": "804453",
+    "addr:street": "NH22, near Badsahi Pan",
+    "building": "yes",
+    "building:levels": "5",
+    "name": "Malti IT Centre"
+  }
+},
+{
+  "type": "way",
+  "id": 1573722996,
+  "center": {
+    "lat": 25.5652312,
+    "lon": 85.1150698
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Patel Bhawan"
+  }
+},
+{
+  "type": "way",
+  "id": 1573723083,
+  "center": {
+    "lat": 25.5651536,
+    "lon": 85.1150609
+  },
+  "tags": {
+    "addr:street": "Shiv Colony Rd",
+    "building": "yes",
+    "building:levels": "1",
+    "name": "Anuj reseidence"
+  }
+},
+{
+  "type": "way",
+  "id": 1573724446,
+  "center": {
+    "lat": 25.5650913,
+    "lon": 85.1150383
+  },
+  "tags": {
+    "addr:street": "Shiv Colony Rd",
+    "building": "house",
+    "building:levels": "1",
+    "house": "detached",
+    "name": "Shiv niwas"
+  }
+},
+{
+  "type": "way",
+  "id": 1574354019,
+  "center": {
+    "lat": 25.5672016,
+    "lon": 85.1142832
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:district": "Bihar",
+    "addr:housenumber": "Ramlakhan Yadav Chowk",
+    "addr:postcode": "804453",
+    "addr:street": "Shiv Colony Rd",
+    "building": "house",
+    "house": "detached",
+    "name": "Ramlakhan Yadav Bhawan"
+  }
+},
+{
+  "type": "way",
+  "id": 1577627401,
+  "center": {
+    "lat": 25.5869794,
+    "lon": 85.1068318
+  },
+  "tags": {
+    "building": "apartments",
+    "building:levels": "10",
+    "description": "in Ofiicers' Enclave",
+    "name": "C1"
+  }
+},
+{
+  "type": "way",
+  "id": 1580071588,
+  "center": {
+    "lat": 25.6132731,
+    "lon": 85.0577494
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "addr:postcode": "801503",
+    "addr:street": "3,Infront Of Manju Vatika Apartment Gola Road, Street Number 4, Bailey Rd, Ramjaipal Nagar",
+    "building": "yes",
+    "building:levels": "6",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "levels": "6",
+    "name": "Pranjal Inn",
+    "phone": "+911246201185",
+    "tourism": "hotel",
+    "website": "https://www.oyorooms.com/104531/"
+  }
+},
+{
+  "type": "relation",
+  "id": 4504833,
+  "center": {
+    "lat": 25.6126528,
+    "lon": 85.1334004
+  },
+  "tags": {
+    "addr:city": "Patna",
+    "building": "yes",
+    "building:levels": "2",
+    "name": "पटना संग्रहालय",
+    "name:en": "Patna Museum",
+    "name:hi": "पटना संग्रहालय",
+    "tourism": "museum",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 10177531,
+  "center": {
+    "lat": 25.6057687,
+    "lon": 85.0826841
+  },
+  "tags": {
+    "building": "yes",
+    "building:levels": "5",
+    "name": "Paras Hospital Patna",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 18882436,
+  "center": {
+    "lat": 25.6078052,
+    "lon": 85.1203876
+  },
+  "tags": {
+    "addr:postcode": "800028",
+    "addr:street": "Bailey Road",
+    "building": "yes",
+    "name": "Bihar Museum",
+    "name:en": "Bihar Museum",
+    "name:hi": "बिहार संग्रहालय",
+    "tourism": "museum",
+    "type": "multipolygon",
+    "wikidata": "Q15961638"
+  }
+}
+
+  ]
+}

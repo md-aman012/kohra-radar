@@ -1,0 +1,17 @@
+/** Safe localStorage access: private browsing or disabled storage must never crash the app. */
+
+export function readStorage(key: string): string | null {
+  try {
+    return typeof window === "undefined" ? null : window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+export function writeStorage(key: string, value: string): void {
+  try {
+    if (typeof window !== "undefined") window.localStorage.setItem(key, value);
+  } catch {
+    // Storage unavailable (private mode, quota, disabled cookies): keep working in memory.
+  }
+}

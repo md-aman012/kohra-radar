@@ -1,0 +1,1626 @@
+[
+  {
+    "id": "node-7944687362",
+    "name": "Bhootnath",
+    "type": "railway_station",
+    "lat": 25.585475,
+    "lon": 85.173576,
+    "prominence": 1
+  },
+  {
+    "id": "node-7944666582",
+    "name": "Khemnichak",
+    "type": "railway_station",
+    "lat": 25.584746,
+    "lon": 85.163595,
+    "prominence": 1
+  },
+  {
+    "id": "node-13234324383",
+    "name": "Malahi Pakri",
+    "type": "railway_station",
+    "lat": 25.593508,
+    "lon": 85.157117,
+    "prominence": 1
+  },
+  {
+    "id": "node-1133738533",
+    "name": "Patliputra",
+    "type": "railway_station",
+    "lat": 25.62162,
+    "lon": 85.06887,
+    "prominence": 1
+  },
+  {
+    "id": "node-7572390828",
+    "name": "Patna Junction",
+    "type": "railway_station",
+    "lat": 25.603211,
+    "lon": 85.137686,
+    "prominence": 1
+  },
+  {
+    "id": "node-12162968290",
+    "name": "Phulwari Sharif",
+    "type": "railway_station",
+    "lat": 25.586607,
+    "lon": 85.08028,
+    "prominence": 1
+  },
+  {
+    "id": "node-8026641158",
+    "name": "Rajendra Nagar Terminal (Patna)",
+    "type": "railway_station",
+    "lat": 25.603007,
+    "lon": 85.162345,
+    "prominence": 1
+  },
+  {
+    "id": "node-5768199586",
+    "name": "Sachiwalaya",
+    "type": "railway_station",
+    "lat": 25.595993,
+    "lon": 85.11746,
+    "prominence": 1
+  },
+  {
+    "id": "node-7944685821",
+    "name": "Zero Mile",
+    "type": "railway_station",
+    "lat": 25.585671,
+    "lon": 85.186752,
+    "prominence": 1
+  },
+  {
+    "id": "node-8150347780",
+    "name": "Mahatma Gandhi",
+    "type": "other",
+    "lat": 25.618767,
+    "lon": 85.142529,
+    "prominence": 0.946
+  },
+  {
+    "id": "node-6265753042",
+    "name": "Digha Bridge Halt",
+    "type": "railway_station",
+    "lat": 25.644905,
+    "lon": 85.079594,
+    "prominence": 0.82
+  },
+  {
+    "id": "node-13234324356",
+    "name": "Patliputra Bus Terminal",
+    "type": "railway_station",
+    "lat": 25.576322,
+    "lon": 85.189753,
+    "prominence": 0.82
+  },
+  {
+    "id": "way-206486197",
+    "name": "गोलघर",
+    "type": "building",
+    "lat": 25.620293,
+    "lon": 85.13947,
+    "prominence": 0.82
+  },
+  {
+    "id": "relation-18882436",
+    "name": "Bihar Museum",
+    "type": "building",
+    "lat": 25.607805,
+    "lon": 85.120388,
+    "prominence": 0.78
+  },
+  {
+    "id": "way-133729056",
+    "name": "Moin-ul-Haq Stadium",
+    "type": "other",
+    "lat": 25.60789,
+    "lon": 85.167445,
+    "prominence": 0.74
+  },
+  {
+    "id": "way-1107290155",
+    "name": "Unnamed aircraft control tower",
+    "type": "tower",
+    "lat": 25.590663,
+    "lon": 85.093366,
+    "prominence": 0.72
+  },
+  {
+    "id": "node-10053499915",
+    "name": "Unnamed communications tower",
+    "type": "tower",
+    "lat": 25.628365,
+    "lon": 85.104222,
+    "prominence": 0.72
+  },
+  {
+    "id": "node-10090013609",
+    "name": "Unnamed communications tower",
+    "type": "tower",
+    "lat": 25.634812,
+    "lon": 85.10653,
+    "prominence": 0.72
+  },
+  {
+    "id": "node-10090095609",
+    "name": "Unnamed communications tower",
+    "type": "tower",
+    "lat": 25.629505,
+    "lon": 85.10472,
+    "prominence": 0.72
+  },
+  {
+    "id": "way-333587651",
+    "name": "Unnamed communications tower",
+    "type": "tower",
+    "lat": 25.600169,
+    "lon": 85.135083,
+    "prominence": 0.72
+  },
+  {
+    "id": "way-630003540",
+    "name": "Unnamed TV tower",
+    "type": "tower",
+    "lat": 25.593582,
+    "lon": 85.171075,
+    "prominence": 0.72
+  },
+  {
+    "id": "way-461574598",
+    "name": "Agam Kuan Flyover",
+    "type": "bridge",
+    "lat": 25.600447,
+    "lon": 85.198952,
+    "prominence": 0.7
+  },
+  {
+    "id": "way-693345493",
+    "name": "AIIMS- Digha elevated road",
+    "type": "bridge",
+    "lat": 25.594883,
+    "lon": 85.058174,
+    "prominence": 0.7
+  },
+  {
+    "id": "way-1096118477",
+    "name": "Atal Path Flyover",
+    "type": "bridge",
+    "lat": 25.614663,
+    "lon": 85.111466,
+    "prominence": 0.7
+  },
+  {
+    "id": "way-1272593831",
+    "name": "Bailey Road Flyover",
+    "type": "bridge",
+    "lat": 25.606488,
+    "lon": 85.10421,
+    "prominence": 0.7
+  },
+  {
+    "id": "way-828991327",
+    "name": "Birchand Patel Path Flyover (Gardner Road Flyover)",
+    "type": "bridge",
+    "lat": 25.602243,
+    "lon": 85.12683,
+    "prominence": 0.7
+  },
+  {
+    "id": "way-1011988457",
+    "name": "Buddha Marg Flyover",
+    "type": "bridge",
+    "lat": 25.604571,
+    "lon": 85.133127,
+    "prominence": 0.7
+  },
+  {
+    "id": "way-747166812",
+    "name": "Chiraiyatand Flyover",
+    "type": "bridge",
+    "lat": 25.60568,
+    "lon": 85.140359,
+    "prominence": 0.7
+  },
+  {
+    "id": "way-1279304991",
+    "name": "Chiriya Taar overbridge",
+    "type": "bridge",
+    "lat": 25.604087,
+    "lon": 85.142362,
+    "prominence": 0.7
+  },
+  {
+    "id": "way-315435196",
+    "name": "Chitkohara Flyover",
+    "type": "bridge",
+    "lat": 25.590837,
+    "lon": 85.102043,
+    "prominence": 0.7
+  },
+  {
+    "id": "way-193368538",
+    "name": "Dhanush Setu Flyover",
+    "type": "bridge",
+    "lat": 25.603193,
+    "lon": 85.166205,
+    "prominence": 0.7
+  },
+  {
+    "id": "way-1304402058",
+    "name": "GauriyaMath Flyover",
+    "type": "bridge",
+    "lat": 25.598724,
+    "lon": 85.124092,
+    "prominence": 0.7
+  },
+  {
+    "id": "way-1272608086",
+    "name": "JP Ganga Path",
+    "type": "bridge",
+    "lat": 25.621747,
+    "lon": 85.16192,
+    "prominence": 0.7
+  },
+  {
+    "id": "way-697755730",
+    "name": "Kumrahar Flyover",
+    "type": "bridge",
+    "lat": 25.600629,
+    "lon": 85.189018,
+    "prominence": 0.7
+  },
+  {
+    "id": "way-1076254100",
+    "name": "Mithapur karbigahiya flyover",
+    "type": "bridge",
+    "lat": 25.599463,
+    "lon": 85.134195,
+    "prominence": 0.7
+  },
+  {
+    "id": "node-3475444908",
+    "name": "Nalanda Open University",
+    "type": "building",
+    "lat": 25.617103,
+    "lon": 85.141377,
+    "prominence": 0.7
+  },
+  {
+    "id": "way-140117325",
+    "name": "R Block Road Flyover",
+    "type": "bridge",
+    "lat": 25.600456,
+    "lon": 85.127176,
+    "prominence": 0.7
+  },
+  {
+    "id": "way-771020926",
+    "name": "Rajapur Pul",
+    "type": "bridge",
+    "lat": 25.623674,
+    "lon": 85.124581,
+    "prominence": 0.7
+  },
+  {
+    "id": "way-146351042",
+    "name": "Rajendra Nagar Flyover",
+    "type": "bridge",
+    "lat": 25.601818,
+    "lon": 85.158247,
+    "prominence": 0.7
+  },
+  {
+    "id": "way-1198565248",
+    "name": "Serpentine Road Flyover",
+    "type": "bridge",
+    "lat": 25.605809,
+    "lon": 85.12067,
+    "prominence": 0.7
+  },
+  {
+    "id": "way-129092341",
+    "name": "Station Road Flyover",
+    "type": "bridge",
+    "lat": 25.604689,
+    "lon": 85.138581,
+    "prominence": 0.7
+  },
+  {
+    "id": "way-1304392326",
+    "name": "West Boring Canal Road Flyover",
+    "type": "bridge",
+    "lat": 25.609176,
+    "lon": 85.117275,
+    "prominence": 0.7
+  },
+  {
+    "id": "way-1557620684",
+    "name": "Satyam apartment",
+    "type": "building",
+    "lat": 25.612723,
+    "lon": 85.137359,
+    "prominence": 0.671
+  },
+  {
+    "id": "way-1557620687",
+    "name": "Shivam",
+    "type": "building",
+    "lat": 25.613019,
+    "lon": 85.137488,
+    "prominence": 0.671
+  },
+  {
+    "id": "way-1557620685",
+    "name": "Sundaram",
+    "type": "building",
+    "lat": 25.613305,
+    "lon": 85.137486,
+    "prominence": 0.671
+  },
+  {
+    "id": "way-1097869474",
+    "name": "B Block",
+    "type": "building",
+    "lat": 25.627376,
+    "lon": 85.103645,
+    "prominence": 0.66
+  },
+  {
+    "id": "way-1577627401",
+    "name": "C1",
+    "type": "building",
+    "lat": 25.586979,
+    "lon": 85.106832,
+    "prominence": 0.66
+  },
+  {
+    "id": "way-1208113384",
+    "name": "Shanti Niketan Apartment",
+    "type": "building",
+    "lat": 25.621361,
+    "lon": 85.05505,
+    "prominence": 0.66
+  },
+  {
+    "id": "way-1097869476",
+    "name": "A Block",
+    "type": "building",
+    "lat": 25.627029,
+    "lon": 85.103823,
+    "prominence": 0.65
+  },
+  {
+    "id": "way-1097869475",
+    "name": "B2 Block",
+    "type": "building",
+    "lat": 25.62701,
+    "lon": 85.103532,
+    "prominence": 0.65
+  },
+  {
+    "id": "way-1465834768",
+    "name": "Kohinoor Plaza",
+    "type": "building",
+    "lat": 25.577937,
+    "lon": 85.098547,
+    "prominence": 0.65
+  },
+  {
+    "id": "way-1173114239",
+    "name": "Ali Nagar Jama Masjid",
+    "type": "place_of_worship",
+    "lat": 25.586669,
+    "lon": 85.094126,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-870839734",
+    "name": "Bhramsthani Mandir",
+    "type": "place_of_worship",
+    "lat": 25.647514,
+    "lon": 85.076912,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-292266040",
+    "name": "durga mandir",
+    "type": "place_of_worship",
+    "lat": 25.580324,
+    "lon": 85.050851,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-955130300",
+    "name": "Durga Mandir",
+    "type": "place_of_worship",
+    "lat": 25.585239,
+    "lon": 85.10104,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-1258305213",
+    "name": "Durga temple",
+    "type": "place_of_worship",
+    "lat": 25.605245,
+    "lon": 85.142471,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-955130301",
+    "name": "Gurudwara",
+    "type": "place_of_worship",
+    "lat": 25.585828,
+    "lon": 85.101383,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-1173272450",
+    "name": "Hanuman Mandir",
+    "type": "place_of_worship",
+    "lat": 25.586755,
+    "lon": 85.099343,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-1257428264",
+    "name": "Hanuman Mandir",
+    "type": "place_of_worship",
+    "lat": 25.594464,
+    "lon": 85.129451,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-739875544",
+    "name": "Hanuman Mandir",
+    "type": "place_of_worship",
+    "lat": 25.588068,
+    "lon": 85.177282,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-871638045",
+    "name": "Hanuman Mandir",
+    "type": "place_of_worship",
+    "lat": 25.647365,
+    "lon": 85.07398,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-960045451",
+    "name": "Hanuman Temple",
+    "type": "place_of_worship",
+    "lat": 25.589253,
+    "lon": 85.105463,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-744256988",
+    "name": "kali mandir",
+    "type": "place_of_worship",
+    "lat": 25.590446,
+    "lon": 85.162623,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-1218497250",
+    "name": "Khajpura Shiv Mandir",
+    "type": "place_of_worship",
+    "lat": 25.605307,
+    "lon": 85.078251,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-1173269181",
+    "name": "Lal Mandir",
+    "type": "place_of_worship",
+    "lat": 25.58589,
+    "lon": 85.097908,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-292261987",
+    "name": "mahavir & shiv mandir",
+    "type": "place_of_worship",
+    "lat": 25.580615,
+    "lon": 85.050835,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-388210933",
+    "name": "Mahavir Sthan",
+    "type": "place_of_worship",
+    "lat": 25.604032,
+    "lon": 85.13661,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-1102803830",
+    "name": "Panchmukhi Hanuman Mandir",
+    "type": "place_of_worship",
+    "lat": 25.628269,
+    "lon": 85.110729,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-603097604",
+    "name": "Prachin Devi Mandir",
+    "type": "place_of_worship",
+    "lat": 25.636964,
+    "lon": 85.050928,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-1097956495",
+    "name": "Sacred Heart Church",
+    "type": "place_of_worship",
+    "lat": 25.627036,
+    "lon": 85.104939,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-1096167637",
+    "name": "Sai Baba Temple",
+    "type": "place_of_worship",
+    "lat": 25.629573,
+    "lon": 85.103898,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-1173356049",
+    "name": "Sarvjanik Durga Mandir",
+    "type": "place_of_worship",
+    "lat": 25.586378,
+    "lon": 85.098466,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-1088208587",
+    "name": "Shiv mandir AG",
+    "type": "place_of_worship",
+    "lat": 25.603192,
+    "lon": 85.122326,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-1258308921",
+    "name": "Shiv's temple",
+    "type": "place_of_worship",
+    "lat": 25.606252,
+    "lon": 85.142442,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-1094728691",
+    "name": "Shiva Temple",
+    "type": "place_of_worship",
+    "lat": 25.606072,
+    "lon": 85.183364,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-315604588",
+    "name": "Stupa",
+    "type": "place_of_worship",
+    "lat": 25.606678,
+    "lon": 85.135991,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-1097956496",
+    "name": "Urusline Convent",
+    "type": "place_of_worship",
+    "lat": 25.627249,
+    "lon": 85.104988,
+    "prominence": 0.64
+  },
+  {
+    "id": "way-1360688720",
+    "name": "ChristChurch",
+    "type": "place_of_worship",
+    "lat": 25.642093,
+    "lon": 85.103453,
+    "prominence": 0.62
+  },
+  {
+    "id": "way-1360688326",
+    "name": "Kurji Mosque",
+    "type": "place_of_worship",
+    "lat": 25.643115,
+    "lon": 85.103493,
+    "prominence": 0.62
+  },
+  {
+    "id": "way-736832961",
+    "name": "NMCH",
+    "type": "building",
+    "lat": 25.600847,
+    "lon": 85.198105,
+    "prominence": 0.62
+  },
+  {
+    "id": "node-5594793671",
+    "name": "Unnamed water tower",
+    "type": "water_tower",
+    "lat": 25.603217,
+    "lon": 85.140679,
+    "prominence": 0.62
+  },
+  {
+    "id": "way-1102803840",
+    "name": "Unnamed water tower",
+    "type": "water_tower",
+    "lat": 25.621727,
+    "lon": 85.107092,
+    "prominence": 0.62
+  },
+  {
+    "id": "way-1370579642",
+    "name": "Unnamed water tower",
+    "type": "water_tower",
+    "lat": 25.602331,
+    "lon": 85.134412,
+    "prominence": 0.62
+  },
+  {
+    "id": "way-623063414",
+    "name": "Unnamed water tower",
+    "type": "water_tower",
+    "lat": 25.602307,
+    "lon": 85.104136,
+    "prominence": 0.62
+  },
+  {
+    "id": "node-12613400113",
+    "name": "Bapu Tower",
+    "type": "other",
+    "lat": 25.592232,
+    "lon": 85.113895,
+    "prominence": 0.6
+  },
+  {
+    "id": "node-11194431138",
+    "name": "Bihar Museum of Wax",
+    "type": "other",
+    "lat": 25.617329,
+    "lon": 85.135546,
+    "prominence": 0.6
+  },
+  {
+    "id": "node-14455144702",
+    "name": "Buddha Smirti Museum",
+    "type": "other",
+    "lat": 25.605673,
+    "lon": 85.136587,
+    "prominence": 0.6
+  },
+  {
+    "id": "node-14495498726",
+    "name": "Hall of the 80 pillars",
+    "type": "other",
+    "lat": 25.599823,
+    "lon": 85.185969,
+    "prominence": 0.6
+  },
+  {
+    "id": "node-5845700486",
+    "name": "Maurya Lok Complex",
+    "type": "other",
+    "lat": 25.609527,
+    "lon": 85.134355,
+    "prominence": 0.6
+  },
+  {
+    "id": "way-1102645497",
+    "name": "P & M Mall",
+    "type": "building",
+    "lat": 25.634027,
+    "lon": 85.106248,
+    "prominence": 0.6
+  },
+  {
+    "id": "node-7418881886",
+    "name": "Sadaquat Gandhi Ashram",
+    "type": "other",
+    "lat": 25.632536,
+    "lon": 85.115223,
+    "prominence": 0.6
+  },
+  {
+    "id": "way-133727151",
+    "name": "Sahid Kargil Chowk",
+    "type": "other",
+    "lat": 25.618618,
+    "lon": 85.148276,
+    "prominence": 0.6
+  },
+  {
+    "id": "node-1358028150",
+    "name": "Srikrishna Science Museum",
+    "type": "other",
+    "lat": 25.616307,
+    "lon": 85.141085,
+    "prominence": 0.6
+  },
+  {
+    "id": "node-11241263837",
+    "name": "अरविंद रेसीडेंसी",
+    "type": "other",
+    "lat": 25.587688,
+    "lon": 85.157965,
+    "prominence": 0.6
+  },
+  {
+    "id": "node-11252725839",
+    "name": "अशोक रेजीडेंसी",
+    "type": "other",
+    "lat": 25.587745,
+    "lon": 85.158244,
+    "prominence": 0.6
+  },
+  {
+    "id": "node-3674628465",
+    "name": "गांधी संग्रहालय पटना",
+    "type": "other",
+    "lat": 25.620891,
+    "lon": 85.142433,
+    "prominence": 0.6
+  },
+  {
+    "id": "node-11698546452",
+    "name": "Unnamed communications mast",
+    "type": "mast",
+    "lat": 25.595837,
+    "lon": 85.170634,
+    "prominence": 0.58
+  },
+  {
+    "id": "node-12596167304",
+    "name": "Unnamed communications mast",
+    "type": "mast",
+    "lat": 25.640014,
+    "lon": 85.053607,
+    "prominence": 0.58
+  },
+  {
+    "id": "node-13236162083",
+    "name": "Unnamed communications mast",
+    "type": "mast",
+    "lat": 25.57257,
+    "lon": 85.196126,
+    "prominence": 0.58
+  },
+  {
+    "id": "node-6552844787",
+    "name": "Unnamed communications mast",
+    "type": "mast",
+    "lat": 25.557558,
+    "lon": 85.185789,
+    "prominence": 0.58
+  },
+  {
+    "id": "node-6557338771",
+    "name": "Unnamed communications mast",
+    "type": "mast",
+    "lat": 25.55801,
+    "lon": 85.185143,
+    "prominence": 0.58
+  },
+  {
+    "id": "node-11180992502",
+    "name": "Unnamed lighting mast",
+    "type": "mast",
+    "lat": 25.651414,
+    "lon": 85.096844,
+    "prominence": 0.58
+  },
+  {
+    "id": "relation-4504833",
+    "name": "पटना संग्रहालय",
+    "type": "building",
+    "lat": 25.612653,
+    "lon": 85.1334,
+    "prominence": 0.58
+  },
+  {
+    "id": "way-960726693",
+    "name": "Baapu Sabha ghar",
+    "type": "building",
+    "lat": 25.620368,
+    "lon": 85.143001,
+    "prominence": 0.56
+  },
+  {
+    "id": "way-1360404861",
+    "name": "Bhavya Iconic Tower",
+    "type": "building",
+    "lat": 25.612425,
+    "lon": 85.056437,
+    "prominence": 0.53
+  },
+  {
+    "id": "node-5314316922",
+    "name": "Ashoka Pillar",
+    "type": "other",
+    "lat": 25.599946,
+    "lon": 85.18554,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-12596345551",
+    "name": "Bajrangbali mandir",
+    "type": "place_of_worship",
+    "lat": 25.640489,
+    "lon": 85.056928,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-13607660741",
+    "name": "Balaji Vishnu mandir",
+    "type": "place_of_worship",
+    "lat": 25.621978,
+    "lon": 85.09482,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-10593346473",
+    "name": "Baptist Church Patna",
+    "type": "place_of_worship",
+    "lat": 25.618485,
+    "lon": 85.135067,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-10593368425",
+    "name": "Baptist Union Church",
+    "type": "place_of_worship",
+    "lat": 25.615049,
+    "lon": 85.153646,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-12595833417",
+    "name": "Bhootnath Shiv Mandir",
+    "type": "place_of_worship",
+    "lat": 25.597315,
+    "lon": 85.174917,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-7478460558",
+    "name": "Chauhatta Mosque",
+    "type": "place_of_worship",
+    "lat": 25.618695,
+    "lon": 85.16404,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-11698666962",
+    "name": "Cricket Academy of Bihar",
+    "type": "other",
+    "lat": 25.606509,
+    "lon": 85.167866,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-5618184395",
+    "name": "Devi Maa Mandir",
+    "type": "place_of_worship",
+    "lat": 25.578647,
+    "lon": 85.093238,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-11697581172",
+    "name": "Devi sthan",
+    "type": "place_of_worship",
+    "lat": 25.595436,
+    "lon": 85.130017,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-12596380679",
+    "name": "Devi sthan, Tarkariya bazzar",
+    "type": "place_of_worship",
+    "lat": 25.641932,
+    "lon": 85.057073,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-8917218747",
+    "name": "Durga mandir",
+    "type": "place_of_worship",
+    "lat": 25.58331,
+    "lon": 85.071086,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-13440411529",
+    "name": "Durga Mandir",
+    "type": "place_of_worship",
+    "lat": 25.583121,
+    "lon": 85.118415,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-5289865354",
+    "name": "Durga Mandir",
+    "type": "place_of_worship",
+    "lat": 25.601216,
+    "lon": 85.18699,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-5261505923",
+    "name": "GANGA-GANDAK SAMGHAM",
+    "type": "place_of_worship",
+    "lat": 25.65432,
+    "lon": 85.181127,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-8117973769",
+    "name": "Gyatri Mandir",
+    "type": "place_of_worship",
+    "lat": 25.597913,
+    "lon": 85.154454,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-2287131127",
+    "name": "hanuman mandir",
+    "type": "place_of_worship",
+    "lat": 25.604077,
+    "lon": 85.105167,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-11691681883",
+    "name": "Hanuman Mandir",
+    "type": "place_of_worship",
+    "lat": 25.591476,
+    "lon": 85.14947,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-12596236995",
+    "name": "Hanuman Mandir",
+    "type": "place_of_worship",
+    "lat": 25.640213,
+    "lon": 85.050733,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-11697811492",
+    "name": "hanuman mandir,mithapur",
+    "type": "place_of_worship",
+    "lat": 25.600052,
+    "lon": 85.130675,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-11698706814",
+    "name": "Hanuman temple",
+    "type": "place_of_worship",
+    "lat": 25.612783,
+    "lon": 85.118736,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-2652331683",
+    "name": "ISKCON Temple",
+    "type": "place_of_worship",
+    "lat": 25.606971,
+    "lon": 85.133488,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-12595859362",
+    "name": "Issyoga MSMB Bhawan",
+    "type": "place_of_worship",
+    "lat": 25.618075,
+    "lon": 85.057672,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-12596242728",
+    "name": "Jai Maa Kali Mandir",
+    "type": "place_of_worship",
+    "lat": 25.639387,
+    "lon": 85.05015,
+    "prominence": 0.52
+  },
+  {
+    "id": "way-333587655",
+    "name": "Jain Ruins",
+    "type": "other",
+    "lat": 25.605651,
+    "lon": 85.135501,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-8117852830",
+    "name": "Jaleshwar Mandir",
+    "type": "place_of_worship",
+    "lat": 25.596033,
+    "lon": 85.161597,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-5289865353",
+    "name": "Kali Mandir",
+    "type": "place_of_worship",
+    "lat": 25.60064,
+    "lon": 85.191331,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-13680806801",
+    "name": "Khatu Shyam Mandir",
+    "type": "place_of_worship",
+    "lat": 25.629601,
+    "lon": 85.103914,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-4462257489",
+    "name": "Khoja Imli Mazar",
+    "type": "other",
+    "lat": 25.580457,
+    "lon": 85.084227,
+    "prominence": 0.52
+  },
+  {
+    "id": "way-387137623",
+    "name": "Kumhrar Excavation Park",
+    "type": "other",
+    "lat": 25.599121,
+    "lon": 85.18496,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-8882521806",
+    "name": "Maa Sidheshwari Dhaam",
+    "type": "place_of_worship",
+    "lat": 25.587296,
+    "lon": 85.101039,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-12595930696",
+    "name": "Mahaveer Mandir Bhootanth Mata Rani",
+    "type": "place_of_worship",
+    "lat": 25.591628,
+    "lon": 85.173591,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-10903081534",
+    "name": "Manas Mandir",
+    "type": "place_of_worship",
+    "lat": 25.58638,
+    "lon": 85.165442,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-11698518074",
+    "name": "Mandir",
+    "type": "place_of_worship",
+    "lat": 25.618999,
+    "lon": 85.116063,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-10593345947",
+    "name": "Naulakha Durga Mandir",
+    "type": "place_of_worship",
+    "lat": 25.603998,
+    "lon": 85.116266,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-4286414000",
+    "name": "Panchmukhi Hanuman Mandir",
+    "type": "place_of_worship",
+    "lat": 25.618171,
+    "lon": 85.121769,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-8917218744",
+    "name": "Purani Shiv Mandir",
+    "type": "place_of_worship",
+    "lat": 25.584853,
+    "lon": 85.071608,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-12757439126",
+    "name": "Radha Krishna Mandir",
+    "type": "place_of_worship",
+    "lat": 25.57536,
+    "lon": 85.118138,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-10593395681",
+    "name": "Roman Catholic Church",
+    "type": "place_of_worship",
+    "lat": 25.579687,
+    "lon": 85.072473,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-8117851170",
+    "name": "Sankat Mochan Mandir",
+    "type": "place_of_worship",
+    "lat": 25.600513,
+    "lon": 85.165039,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-8118416349",
+    "name": "Sankat Mochan Shiv Shakti Mandir",
+    "type": "place_of_worship",
+    "lat": 25.596544,
+    "lon": 85.171712,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-8122556346",
+    "name": "shiv mandir",
+    "type": "place_of_worship",
+    "lat": 25.594832,
+    "lon": 85.163118,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-8118832686",
+    "name": "Shiv Mandir nahar ghat",
+    "type": "place_of_worship",
+    "lat": 25.651053,
+    "lon": 85.080087,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-8119898367",
+    "name": "Shiv Shakti Mandir",
+    "type": "place_of_worship",
+    "lat": 25.589325,
+    "lon": 85.159419,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-11698439497",
+    "name": "Shiva's temple",
+    "type": "place_of_worship",
+    "lat": 25.606746,
+    "lon": 85.142862,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-13440411528",
+    "name": "Shree Hanuman Mandir",
+    "type": "place_of_worship",
+    "lat": 25.583032,
+    "lon": 85.118305,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-1358037038",
+    "name": "Shree Premnidhi Roopkala Smarak Panch Mandir",
+    "type": "place_of_worship",
+    "lat": 25.605875,
+    "lon": 85.119934,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-12596313090",
+    "name": "Shree Ram Janki Mandir",
+    "type": "place_of_worship",
+    "lat": 25.639276,
+    "lon": 85.054564,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-11698586049",
+    "name": "Shree Shani Dev Mandir",
+    "type": "place_of_worship",
+    "lat": 25.596167,
+    "lon": 85.174541,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-11698575177",
+    "name": "shubham palace",
+    "type": "other",
+    "lat": 25.595519,
+    "lon": 85.175713,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-12596306948",
+    "name": "Sree Shree Choti Devi Ji Mandir",
+    "type": "place_of_worship",
+    "lat": 25.641503,
+    "lon": 85.054608,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-12596386095",
+    "name": "Sri Sri Thakurbaari Mandir",
+    "type": "place_of_worship",
+    "lat": 25.642353,
+    "lon": 85.059119,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-12597673767",
+    "name": "Sri Surya Mandir",
+    "type": "place_of_worship",
+    "lat": 25.646577,
+    "lon": 85.063139,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-1356134786",
+    "name": "SriKrishna Memorial Hall",
+    "type": "other",
+    "lat": 25.620114,
+    "lon": 85.14686,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-10593346637",
+    "name": "St. Mary's Church",
+    "type": "place_of_worship",
+    "lat": 25.620035,
+    "lon": 85.127818,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-12596378942",
+    "name": "Teliya Mahadev Temple",
+    "type": "place_of_worship",
+    "lat": 25.642586,
+    "lon": 85.057581,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-11149287405",
+    "name": "दिनकर चौक",
+    "type": "other",
+    "lat": 25.610899,
+    "lon": 85.159565,
+    "prominence": 0.52
+  },
+  {
+    "id": "node-5845682091",
+    "name": "पाटलीपुत्र करुणा स्तूप",
+    "type": "place_of_worship",
+    "lat": 25.606674,
+    "lon": 85.135996,
+    "prominence": 0.52
+  },
+  {
+    "id": "way-614450143",
+    "name": "पाटलीपुत्र स्टेडियम",
+    "type": "other",
+    "lat": 25.594821,
+    "lon": 85.153487,
+    "prominence": 0.52
+  },
+  {
+    "id": "way-771817579",
+    "name": "Khadi Mall",
+    "type": "building",
+    "lat": 25.617273,
+    "lon": 85.148771,
+    "prominence": 0.51
+  },
+  {
+    "id": "node-13683743202",
+    "name": "Devisthan Murlichak",
+    "type": "place_of_worship",
+    "lat": 25.602261,
+    "lon": 85.075032,
+    "prominence": 0.5
+  },
+  {
+    "id": "node-12596382820",
+    "name": "durga mandir",
+    "type": "place_of_worship",
+    "lat": 25.593343,
+    "lon": 85.16007,
+    "prominence": 0.5
+  },
+  {
+    "id": "node-12596502034",
+    "name": "hanuman mandir",
+    "type": "place_of_worship",
+    "lat": 25.625796,
+    "lon": 85.053931,
+    "prominence": 0.5
+  },
+  {
+    "id": "node-12596140058",
+    "name": "Hanuman Mandir",
+    "type": "place_of_worship",
+    "lat": 25.641635,
+    "lon": 85.101057,
+    "prominence": 0.5
+  },
+  {
+    "id": "node-12596397753",
+    "name": "mandir",
+    "type": "place_of_worship",
+    "lat": 25.588307,
+    "lon": 85.162025,
+    "prominence": 0.5
+  },
+  {
+    "id": "node-12596409566",
+    "name": "mandir",
+    "type": "place_of_worship",
+    "lat": 25.589789,
+    "lon": 85.168382,
+    "prominence": 0.5
+  },
+  {
+    "id": "node-12596111108",
+    "name": "Saamudayik Bhavan",
+    "type": "place_of_worship",
+    "lat": 25.642566,
+    "lon": 85.102641,
+    "prominence": 0.5
+  },
+  {
+    "id": "node-12596105898",
+    "name": "Saraswati Mandir",
+    "type": "place_of_worship",
+    "lat": 25.642141,
+    "lon": 85.102446,
+    "prominence": 0.5
+  },
+  {
+    "id": "node-12596135681",
+    "name": "Shiv mandir",
+    "type": "place_of_worship",
+    "lat": 25.641013,
+    "lon": 85.101021,
+    "prominence": 0.5
+  },
+  {
+    "id": "node-11697847751",
+    "name": "Sri digamber Jain mandir",
+    "type": "place_of_worship",
+    "lat": 25.600191,
+    "lon": 85.130816,
+    "prominence": 0.5
+  },
+  {
+    "id": "way-1258340415",
+    "name": "allopatheic hospital",
+    "type": "building",
+    "lat": 25.606042,
+    "lon": 85.141823,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-1107287388",
+    "name": "Aparna Mansion",
+    "type": "building",
+    "lat": 25.581458,
+    "lon": 85.068505,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-1101601665",
+    "name": "Apex Hospital",
+    "type": "building",
+    "lat": 25.628678,
+    "lon": 85.104366,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-650082093",
+    "name": "Ashtha lok hospital",
+    "type": "building",
+    "lat": 25.599176,
+    "lon": 85.163164,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-1377775412",
+    "name": "Bihar State Seed and Organic Certification Agency",
+    "type": "building",
+    "lat": 25.596603,
+    "lon": 85.135043,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-323806664",
+    "name": "Biscomaun Towers",
+    "type": "building",
+    "lat": 25.617243,
+    "lon": 85.140816,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-258106041",
+    "name": "Central Library",
+    "type": "building",
+    "lat": 25.618708,
+    "lon": 85.109058,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-1208116058",
+    "name": "City Centre Mall",
+    "type": "building",
+    "lat": 25.617708,
+    "lon": 85.135104,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-1453269129",
+    "name": "District Collectorate, Patna",
+    "type": "building",
+    "lat": 25.622036,
+    "lon": 85.148408,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-955130302",
+    "name": "G.A.I.T. Public Library",
+    "type": "building",
+    "lat": 25.592643,
+    "lon": 85.112397,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-742759705",
+    "name": "Heart hospital",
+    "type": "building",
+    "lat": 25.600064,
+    "lon": 85.1596,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-1377753727",
+    "name": "Himalaya Hospital",
+    "type": "building",
+    "lat": 25.580817,
+    "lon": 85.117373,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-1258340117",
+    "name": "homeopatheic hospital",
+    "type": "building",
+    "lat": 25.606129,
+    "lon": 85.141811,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-1173375171",
+    "name": "Irrigation Head Office,Bihar, Patna",
+    "type": "building",
+    "lat": 25.582796,
+    "lon": 85.097839,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-1173346561",
+    "name": "Kamini UFO Mall",
+    "type": "building",
+    "lat": 25.585885,
+    "lon": 85.096679,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-1360690698",
+    "name": "medanta",
+    "type": "building",
+    "lat": 25.598888,
+    "lon": 85.152896,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-297117122",
+    "name": "Nalanda medical College",
+    "type": "building",
+    "lat": 25.600246,
+    "lon": 85.174,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-1107287381",
+    "name": "Patna Muncipal Coporation",
+    "type": "building",
+    "lat": 25.615228,
+    "lon": 85.114315,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-771870399",
+    "name": "Patna One Mall",
+    "type": "building",
+    "lat": 25.609799,
+    "lon": 85.136705,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-1258265178",
+    "name": "Safal library",
+    "type": "building",
+    "lat": 25.597043,
+    "lon": 85.129953,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-1153404331",
+    "name": "Saroj Hospital",
+    "type": "building",
+    "lat": 25.596692,
+    "lon": 85.160108,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-1465394261",
+    "name": "Shakti Tower",
+    "type": "building",
+    "lat": 25.579712,
+    "lon": 85.104775,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-660579253",
+    "name": "Shibu Tower",
+    "type": "building",
+    "lat": 25.618226,
+    "lon": 85.124892,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-1173354339",
+    "name": "SS Hospital",
+    "type": "building",
+    "lat": 25.586105,
+    "lon": 85.098706,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-412898805",
+    "name": "Susil Plaza",
+    "type": "building",
+    "lat": 25.578586,
+    "lon": 85.078348,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-729516310",
+    "name": "Visvesvaraya Bhavan",
+    "type": "building",
+    "lat": 25.607069,
+    "lon": 85.115573,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-657135099",
+    "name": "इन्दिरा गाँधी आकस्मिक सेन्टर",
+    "type": "building",
+    "lat": 25.620607,
+    "lon": 85.157616,
+    "prominence": 0.48
+  },
+  {
+    "id": "way-640602142",
+    "name": "दरभंगा हाउस",
+    "type": "building",
+    "lat": 25.621619,
+    "lon": 85.164411,
+    "prominence": 0.48
+  }
+]

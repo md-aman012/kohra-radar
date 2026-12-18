@@ -1,0 +1,260 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >-
+  Kohra Radar backend: HTTP API + arm64 Lambdas + DynamoDB (TTL) + EventBridge
+  forecast refresh + Amazon Location map/API key for Patna fog visibility.
+
+Parameters:
+  AllowedOrigins:
+    Type: CommaDelimitedList
+    Default: http://localhost:5173
+    Description: >-
+      Browser origins allowed by API Gateway CORS (comma-separated). After Amplify Hosting
+      is live, deploy with "<Amplify URL>,http://localhost:5173".
+  DeviceHashSalt:
+    Type: String
+    NoEcho: true
+    MinLength: 16
+    Description: >-
+      Secret salt used for SHA-256 hashing of client device IDs. Supply at deploy time
+      (for example DeviceHashSalt="$(openssl rand -hex 32)") and never commit it.
+
+Globals:
+  Function:
+    Runtime: nodejs24.x
+    Architectures:
+      - arm64
+    MemorySize: 512
+    Timeout: 10
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref KohraTable
+
+Resources:
+  KohraTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+        - AttributeName: sk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+        - AttributeName: sk
+          KeyType: RANGE
+      TimeToLiveSpecification:
+        AttributeName: ttl
+        Enabled: true
+
+  KohraHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      Name: !Sub "${AWS::StackName}-api"
+      StageName: "$default"
+      CorsConfiguration:
+        AllowOrigins: !Ref AllowedOrigins
+        AllowHeaders:
+          - content-type
+        AllowMethods:
+          - GET
+          - POST
+          - OPTIONS
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 50
+        ThrottlingRateLimit: 20
+
+  KohraMap:
+    Type: AWS::Location::Map
+    Properties:
+      MapName: !Sub "${AWS::StackName}-map"
+      Description: Patna basemap for the Kohra Radar visibility overlay
+      Configuration:
+        Style: VectorEsriLightGrayCanvas
+
+  KohraMapApiKey:
+    Type: AWS::Location::APIKey
+    Properties:
+      KeyName: !Sub "${AWS::StackName}-map-key"
+      Description: Browser map-tiles key restricted to the Kohra Radar map resource
+      NoExpiry: true
+      Restrictions:
+        AllowActions:
+          - geo:GetMap*
+        AllowResources:
+          - !Sub "arn:aws:geo:${AWS::Region}:${AWS::AccountId}:map/${KohraMap}*"
+
+  GetFogFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-get-fog"
+      Description: GET /v1/fog - fuse reports with forecast prior for the 24x24 grid
+      CodeUri: services/api/src/
+      Handler: get-fog.handler
+      Timeout: 15
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:Query
+                - dynamodb:GetItem
+              Resource: !GetAtt KohraTable.Arn
+      Events:
+        GetFog:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref KohraHttpApi
+            Path: /v1/fog
+            Method: GET
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Sourcemap: false
+        Target: es2022
+        EntryPoints:
+          - handlers/get-fog.ts
+
+  SubmitReportFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-submit-report"
+      Description: POST /v1/reports - validate and store a one-tap interval report
+      CodeUri: services/api/src/
+      Handler: submit-report.handler
+      Environment:
+        Variables:
+          DEVICE_HASH_SALT: !Ref DeviceHashSalt
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:PutItem
+              Resource: !GetAtt KohraTable.Arn
+      Events:
+        SubmitReport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref KohraHttpApi
+            Path: /v1/reports
+            Method: POST
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Sourcemap: false
+        Target: es2022
+        EntryPoints:
+          - handlers/submit-report.ts
+
+  ListLandmarksFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-list-landmarks"
+      Description: GET /v1/landmarks - static Patna landmark list for the ladder
+      CodeUri: services/api/src/
+      Handler: list-landmarks.handler
+      Events:
+        ListLandmarks:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref KohraHttpApi
+            Path: /v1/landmarks
+            Method: GET
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Sourcemap: false
+        Target: es2022
+        EntryPoints:
+          - handlers/list-landmarks.ts
+
+  RefreshForecastFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-refresh-forecast"
+      Description: EventBridge schedule - refresh Open-Meteo visibility forecast
+      CodeUri: services/api/src/
+      Handler: refresh-forecast.handler
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:PutItem
+              Resource: !GetAtt KohraTable.Arn
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Sourcemap: false
+        Target: es2022
+        EntryPoints:
+          - handlers/refresh-forecast.ts
+
+  ForecastRefreshRule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: !Sub "${AWS::StackName}-forecast-refresh"
+      Description: Refresh the Patna visibility forecast every 30 minutes
+      ScheduleExpression: rate(30 minutes)
+      State: ENABLED
+      Targets:
+        - Id: RefreshForecast
+          Arn: !GetAtt RefreshForecastFunction.Arn
+          RetryPolicy:
+            MaximumRetryAttempts: 2
+            MaximumEventAgeInSeconds: 3600
+
+  ForecastRefreshPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref RefreshForecastFunction
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt ForecastRefreshRule.Arn
+
+  GetFogLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-get-fog"
+      RetentionInDays: 14
+
+  SubmitReportLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-submit-report"
+      RetentionInDays: 14
+
+  ListLandmarksLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-list-landmarks"
+      RetentionInDays: 14
+
+  RefreshForecastLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-refresh-forecast"
+      RetentionInDays: 14
+
+Outputs:
+  ApiUrl:
+    Description: Base URL of the Kohra Radar HTTP API
+    Value: !GetAtt KohraHttpApi.ApiEndpoint
+  TableName:
+    Description: DynamoDB table holding reports and the latest forecast
+    Value: !Ref KohraTable
+  MapName:
+    Description: Amazon Location map resource name
+    Value: !Ref KohraMap
+  MapApiKeyName:
+    Description: >-
+      Amazon Location API key name; retrieve the key value with
+      aws location describe-key --key-name <value> --query Key --output text
+    Value: !Ref KohraMapApiKey
+  ForecastRefreshRuleName:
+    Description: EventBridge rule that triggers the 30-minute forecast refresh
+    Value: !Ref ForecastRefreshRule

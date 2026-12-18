@@ -1,0 +1,19 @@
+{
+  "name": "@kohra/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1193.0",
+    "@aws-sdk/lib-dynamodb": "^3.1193.0",
+    "@kohra/core": "*"
+  },
+  "devDependencies": {
+    "vitest": "^3.0.5"
+  }
+}
