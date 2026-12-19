@@ -2,9 +2,9 @@
 
 Live fog-visibility map built from tiny crowd reports, for Patna, Bihar.
 
-> In development: shared core, Patna landmarks, the AWS backend and the offline
-> simulation/evaluation harness are implemented and verified locally. Web app, cloud
-> deployment and demo docs land in later phases.
+> In development: shared core, Patna landmarks, the AWS backend, the offline
+> simulation/evaluation harness and the web app are implemented and verified locally. Cloud
+> deployment, real Amazon Location tiles and the demo docs land in Phase 6.
 
 ## Status
 
@@ -15,7 +15,9 @@ Live fog-visibility map built from tiny crowd reports, for Patna, Bihar.
       AWS credentials)
 - [x] Phase 4 - simulation + evaluation (offline synthetic evaluation and SIM seeding
       scripts verified locally; cloud seeding pending AWS credentials)
-- [ ] Phase 5 - web app
+- [x] Phase 5 - web app (map, report flow, drawer, EN/HI, verified locally against a
+      temporary mock API and the dev basemap; deployed API, Amazon Location tiles and
+      real-device GPS pending)
 - [ ] Phase 6 - ship
 
 ## Shared core (`packages/core`)
@@ -96,7 +98,7 @@ Map data (c) OpenStreetMap contributors, available under the Open Database Licen
 
 The AWS backend lives in `services/api` and is defined by `template.yaml` (AWS SAM) plus
 `samconfig.toml` (stack `kohra-radar`, region `ap-south-1`, S3-managed deployment). All
-fusion math is imported from `@kohra/core`, so the API and the future web app share the same
+fusion math is imported from `@kohra/core`, so the API and the web app share the same
 pure implementation.
 
 ### Endpoints
@@ -264,13 +266,132 @@ SAM build were verified. After Phase 6 creates the Amplify Hosting URL, redeploy
 `AllowedOrigins="https://<amplify-domain>,http://localhost:5173"` to lock CORS to the real
 origins.
 
+## Web app (`web/`)
+
+Vite + React 18 + TypeScript + MapLibre GL JS with plain CSS (no Tailwind). The app imports
+`@kohra/core` for the grid, fog categories, landmark ladder and the same
+`computeReportInterval` the API uses, so the interval previewed in the report flow cannot
+drift from the one stored server-side. It is mobile-first: bottom-sheet drawer and report
+flow at phone widths, a right-side panel at >= 860 px, and large tap targets (every
+interactive control is at least 44 px high). Layout was measured at 360x640 and 360x740 in
+English and Hindi, and at 1000x700 on desktop.
+
+### Map screen
+
+- 24x24 cell grid coloured by posterior median visibility with a viridis-like, colour-blind-
+  safe palette and the six legend categories from the shared core (very dense fog ... clear).
+- Confidence is shown as fill opacity (high 0.9, medium 0.62, low 0.32) plus a diagonal
+  hatch on low-confidence cells; the legend explains both.
+- "Updated X min ago" from `generatedAtMs`, refreshed every 15 s; manual refresh button;
+  automatic refresh every 60 s while the tab is visible. API requests use `cache: "no-store"`
+  so a refresh always reaches the network.
+- Live / Simulated toggle. SIM is never mixed with LIVE: switching clears the previous
+  cells. Whenever SIM data is shown the status bar carries a "Simulated demo data" badge, a
+  full-width banner explains that the reports are synthetic, and each report in the drawer
+  gets a "Simulated" tag. No mock or fabricated data is built into the app.
+- LIVE with zero reports shows the forecast prior with a banner asking for the first report;
+  if the forecast is also unavailable, a variant says a neutral prior is being shown.
+- Loading skeleton, error card with retry, offline banner, stale-refresh warning with retry,
+  MapLibre error notice with retry, and a dev-basemap notice when the local fallback style
+  is in use.
+- Attribution in the footer: "Weather data by Open-Meteo.com (CC BY 4.0) · Map data (c)
+  OpenStreetMap contributors, ODbL 1.0". The MapLibre attribution control is kept for
+  basemap attribution.
+
+### Cell detail drawer
+
+Tapping a cell opens a bottom sheet (right panel on desktop) with the 80% interval in plain
+words ("About 450 m, probably between 95 m and 1.7 km"), category and confidence chips,
+report count, freshest and nearest report distances, forecast availability/fetch age, and a
+small inline-SVG chart overlaying the forecast PRIOR with the POSTERIOR after reports (the
+"fusion working" moment). It lists the top contributing reports with source tag and weight.
+Closes with the close button, Escape, or a source change.
+
+### Report flow
+
+One tap on "Report visibility" asks for a single GPS fix and then shows the landmark ladder:
+up to five landmarks sorted by distance, each with a type icon, name and distance, plus
+"None visible" and "All visible". The user taps the farthest landmark they can clearly see,
+sees the interval that will be recorded, and confirms. If fewer than three landmarks are in
+range, the flow falls back to seven generic distance bands. GPS unsupported, denied,
+unavailable, timed-out and outside-Patna cases each get their own message and retry path.
+
+Submission uses a random device ID stored in `localStorage` (invalid values are replaced;
+if storage is blocked an in-memory ID is used for the session). Only the salted hash is
+stored by the API. Server errors are mapped to specific messages (outside service area,
+landmark out of range, network, generic) and the sheet stays open for retry. The thank-you
+screen shows the interval the server recorded. Reporting from LIVE refreshes LIVE; reporting
+from SIM notes that the report goes to the Live map and switches to LIVE on success.
+
+### Languages
+
+English and Hindi, toggled from the header. A flat English dictionary defines `MessageKey`;
+the Hindi dictionary must implement every key (enforced by a compile-time check and test).
+Units and intervals are localised (e.g. "मी", "किमी"). The choice persists in
+`localStorage` (`kohra.lang.v1`), sets `<html lang>`, and defaults to Hindi when the browser
+prefers `hi`, otherwise English.
+
+### Environment variables
+
+Both are build-time Vite variables (see `web/.env.example`). Copy it to `web/.env` (ignored
+by git) or `web/.env.local`, or pass them in the environment before starting Vite.
+
+| Variable             | Required         | Meaning                                                                                                                                                                                                                                           |
+| -------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `VITE_API_URL`       | Yes              | Base URL of the API Gateway HTTP API (trailing slash optional), e.g. the stack output `ApiUrl` or a local mock such as `http://localhost:8787`. If unset, the app shows a configuration error with no retry and disables the report button.       |
+| `VITE_MAP_STYLE_URL` | Yes (production) | Full Amazon Location Service style descriptor URL **including the API key**. Unset in local dev falls back to the public MapLibre demo style with a visible notice; unset in a production build renders a plain background with a visible notice. |
+
+Amazon Location style URL for the map created by `template.yaml` (Maps V1; get the key
+value with `aws location describe-key --key-name kohra-radar-map-key --region ap-south-1 --query Key --output text`):
+
+```text
+VITE_MAP_STYLE_URL=https://maps.geo.ap-south-1.amazonaws.com/maps/v0/maps/kohra-radar-map/style-descriptor?key=<API_KEY>
+```
+
+`web/.env.example` also lists the Maps V2 URL form for reference. The final deployed build
+must use Amazon Location; the MapLibre demo style is only a local-dev fallback and always
+shows a notice.
+
+`VITE_*` values are embedded in the browser bundle. The Amazon Location API key is meant to
+be public client-side and is restricted by `template.yaml` to `geo:GetMap*` on that map
+only. Never put AWS credentials, `DEVICE_HASH_SALT` or any backend secret in `web/.env`.
+
+### Local development and tests
+
+```bash
+# from repo root; create web/.env with the two variables first
+npm run dev -w @kohra/web      # http://localhost:5173
+npm test -w @kohra/web         # 102 unit tests (vitest, node environment)
+npm run build -w @kohra/web    # tsc --noEmit && vite build -> web/dist
+```
+
+```dotenv
+# web/.env.local for local work without AWS
+VITE_API_URL=http://localhost:8787
+VITE_MAP_STYLE_URL=https://demotiles.maplibre.org/style.json
+```
+
+Phase 5 browser verification ran against a temporary out-of-repo mock server (not
+committed) that imports the real handlers from `services/api` with an in-memory repository
+and generates SIM data with `@kohra/core` simulation, plus the MapLibre demo basemap. The
+web tests cover env normalisation, API parsing and `no-store`, report submission building,
+map-data/cell hit-testing, chart geometry, geolocation errors, device IDs, formatting and
+English/Hindi key parity.
+
+**Not exercised in Phase 5:** the deployed API Gateway/Lambda/DynamoDB stack (no AWS
+credentials), real Amazon Location tiles, and a real phone GPS sensor. Browser checks used
+stubbed geolocation and the local mock; the report flow, drawer, toggles, error/offline
+states and both languages were verified at 360 px and desktop widths. `web/dist` is about
+1.27 MB JavaScript (353 kB gzip) because of MapLibre GL JS; Vite prints its chunk-size
+warning.
+
 ## Simulation and evaluation (`scripts/`)
 
 **SIMULATED data only.** The simulator builds a deterministic Patna fog field, generates
 synthetic reports from it, and evaluates the fusion engine against that known truth. It
 never calls Open-Meteo, never creates real weather observations and never writes LIVE
 reports. Seeded reports always have `source: "SIM"` and live only in `pk=REPORT#SIM`; the
-UI will label them "Simulated demo data" (Phase 5).
+UI labels them "Simulated demo data".
 
 ### Commands
 
