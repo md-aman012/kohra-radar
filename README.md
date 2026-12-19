@@ -2,9 +2,13 @@
 
 Live fog-visibility map built from tiny crowd reports, for Patna, Bihar.
 
-> In development: shared core, Patna landmarks, the AWS backend, the offline
-> simulation/evaluation harness and the web app are implemented and verified locally. Cloud
-> deployment, real Amazon Location tiles and the demo docs land in Phase 6.
+> Implementation status: shared core, Patna landmarks, the AWS backend, the offline
+> simulation/evaluation harness, the web app and the deployment/demo docs are written.
+> Everything except the AWS deployment was verified locally. **The cloud stack has not been
+> deployed yet**: the development workspace had no AWS credentials, so the deployed API,
+> real Amazon Location tiles, seeded SIM data, the Amplify Hosting URL and the phone test
+> are still pending. See [DEPLOY.md](DEPLOY.md) for the exact commands and
+> [DEMO.md](DEMO.md) for the 3-minute video script.
 
 ## Status
 
@@ -18,7 +22,97 @@ Live fog-visibility map built from tiny crowd reports, for Patna, Bihar.
 - [x] Phase 5 - web app (map, report flow, drawer, EN/HI, verified locally against a
       temporary mock API and the dev basemap; deployed API, Amazon Location tiles and
       real-device GPS pending)
-- [ ] Phase 6 - ship
+- [ ] Phase 6 - ship (DEPLOY.md, DEMO.md, architecture diagram and limitations written;
+      cloud deployment, CORS lock, budget alert, SIM seeding and phone E2E pending AWS
+      credentials)
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Client["Browser: phone or desktop"]
+    UI["Kohra Radar web app<br/>React 18 + MapLibre GL JS<br/>imports @kohra/core"]
+  end
+
+  subgraph AWS["AWS, ap-south-1 Mumbai"]
+    AMP["AWS Amplify Hosting<br/>serves static web/dist"]
+    APIGW["Amazon API Gateway HTTP API<br/>CORS + throttling 50 burst / 20 req/s"]
+    POST["AWS Lambda submit-report<br/>arm64, 512 MB, 10 s<br/>validates + recomputes interval"]
+    FOG["AWS Lambda get-fog<br/>arm64, 512 MB, 15 s<br/>Bayesian fusion on 24x24 grid"]
+    LAND["AWS Lambda list-landmarks<br/>arm64, 512 MB, 10 s<br/>static Patna landmarks"]
+    REFRESH["AWS Lambda refresh-forecast<br/>arm64, 512 MB, 10 s"]
+    EB["Amazon EventBridge rule<br/>rate 30 minutes"]
+    DDB[("Amazon DynamoDB<br/>on-demand, TTL<br/>REPORT#LIVE, REPORT#SIM, FORECAST")]
+    LOC["Amazon Location Service<br/>map kohra-radar-map + API key<br/>geo:GetMap* only"]
+    CW["Amazon CloudWatch Logs<br/>14-day retention"]
+  end
+
+  OM["Open-Meteo forecast API"]
+  SEED["Operator scripts<br/>seed-sim / simulate-live"]
+
+  AMP -->|"serves app"| UI
+  UI -->|"GET /v1/fog?source=LIVE or SIM"| APIGW
+  UI -->|"POST /v1/reports"| APIGW
+  UI -->|"GET /v1/landmarks"| APIGW
+  APIGW --> POST
+  APIGW --> FOG
+  APIGW --> LAND
+  POST -->|"PutItem REPORT#LIVE"| DDB
+  FOG -->|"Query reports, GetItem forecast"| DDB
+  EB --> REFRESH
+  REFRESH -->|"GET 3x3 visibility forecast"| OM
+  REFRESH -->|"PutItem FORECAST"| DDB
+  UI -->|"style descriptor + tiles"| LOC
+  SEED -.->|"PutItem REPORT#SIM with source SIM"| DDB
+  POST -.-> CW
+  FOG -.-> CW
+  LAND -.-> CW
+  REFRESH -.-> CW
+```
+
+### AWS services used and why
+
+| Service                               | In this repository                                                                           | Role and reason                                                                                                                                                                                                       |
+| ------------------------------------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AWS Lambda (4 functions)              | `GetFogFunction`, `SubmitReportFunction`, `ListLandmarksFunction`, `RefreshForecastFunction` | Run the API handlers and the scheduled forecast refresh. arm64, `nodejs24.x`, 512 MB, `get-fog` 15 s timeout, others 10 s. Serverless so idle cost is zero and each function gets its own least-privilege IAM policy. |
+| Amazon API Gateway (HTTP API)         | `KohraHttpApi`                                                                               | Single HTTPS endpoint for `GET /v1/fog`, `POST /v1/reports`, `GET /v1/landmarks`; CORS restricted to `AllowedOrigins`; default throttling burst 50 / rate 20 req/s.                                                   |
+| Amazon DynamoDB                       | `KohraTable`                                                                                 | One on-demand table with TTL: reports (`REPORT#LIVE`, `REPORT#SIM`) expire 3 hours after observation, and the latest forecast lives at `FORECAST` / `LATEST`. No capacity planning, no cost when idle.                |
+| Amazon EventBridge                    | `ForecastRefreshRule`                                                                        | `rate(30 minutes)` schedule that invokes `refresh-forecast`, with 2 retries and a 1-hour max event age.                                                                                                               |
+| Amazon Location Service               | `KohraMap` (`VectorEsriLightGrayCanvas`), `KohraMapApiKey`                                   | Vector basemap tiles rendered by MapLibre GL JS. The API key is public client-side but restricted to `geo:GetMap*` on that one map resource.                                                                          |
+| AWS Amplify Hosting                   | deployed in [DEPLOY.md](DEPLOY.md) step 6 (not in `template.yaml`)                           | Serves `web/dist` as a static HTTPS app at a public URL. Manual prebuilt zip deploy needs no Git connection or build minutes.                                                                                         |
+| Amazon CloudWatch Logs                | four `AWS::Logs::LogGroup` resources                                                         | Structured JSON logs from each Lambda with 14-day retention.                                                                                                                                                          |
+| AWS SAM                               | `template.yaml`, `samconfig.toml`                                                            | Declarative infrastructure as code for every backend resource, esbuild bundling, `sam build` / `sam deploy`.                                                                                                          |
+| AWS Budgets (optional, account-level) | [DEPLOY.md](DEPLOY.md) step 10                                                               | Spend alert email; kept outside the stack so deleting the stack does not remove the guardrail.                                                                                                                        |
+| _External:_ Open-Meteo                | called by `refresh-forecast`                                                                 | Hourly visibility forecast at nine points (3x3) across Patna, used as the Bayesian prior. Attribution: "Weather data by Open-Meteo.com (CC BY 4.0)".                                                                  |
+| _External:_ OpenStreetMap / Esri      | `data/landmarks/patna.json`; basemap style                                                   | Landmark ladder data (via one cached Overpass query, ODbL 1.0) and the Esri Light Gray Canvas map style served through Amazon Location Service.                                                                       |
+
+**Why a single table and a single city partition is enough here.** Kohra Radar covers one
+city (Patna, about 40 km across). Every report for a source is an item under
+`pk=REPORT#LIVE` or `pk=REPORT#SIM`, sorted by `observedAtMs`, and a fog request reads at
+most the reports observed in the last 3 hours. That is a single DynamoDB partition per
+source, which is simple and cheap for a demo and a single-city pilot; the on-demand table
+also absorbs bursts by splitting items across partitions once data grows. For a wider
+rollout, shard the report partition by geohash prefix (for example `REPORT#LIVE#<geohash5>`)
+and have `get-fog` query only the shards within 5 km of the grid, so velocity is not capped
+by one partition's write throughput. That change is deliberately not implemented: the spec
+is one city.
+
+**Implementation notes versus the original brief.** The following choices differ from the
+first draft of the spec; they are listed here so nothing is implied that the code does not
+do:
+
+- Cell explainability comes from `GET /v1/fog`: every cell carries `prior[]`, `posterior[]`
+  and `topReports[]`, so the drawer needs no separate `GET /v1/fog/cell` endpoint and Lambda.
+  The trade-off is a larger `/v1/fog` payload.
+- Per-device rate limiting (the brief's `RateLimit` items: 1 report per 3 minutes, 12 per
+  hour) is **not implemented**. `POST /v1/reports` only enforces the API Gateway throttle
+  (burst 50 / rate 20 req/s), schema and bbox validation, and the 3-hour window on
+  `observedAtMs`. The salted `deviceHash` is stored for future limits but is not used to
+  reject reports.
+- The forecast is stored as a single `FORECAST` / `LATEST` item overwritten every 30
+  minutes, so it has no 6-hour TTL of its own. Only report items carry a TTL (3 hours after
+  `observedAtMs`).
+- There is intentionally no health endpoint.
 
 ## Shared core (`packages/core`)
 
@@ -216,55 +310,20 @@ PATH="$PWD/node_modules/.bin:$PATH" sam build --template-file template.yaml
 The build output is ignored by git (`.aws-sam/`). Lambda function bundles are self-contained
 CommonJS files with the shared core and landmark JSON inlined.
 
-### Deploy and smoke-test
+### Deploy
 
-Requires AWS credentials for the target account (region `ap-south-1`). Generate a random
-salt at deploy time and never commit it; keep `AllowedOrigins` restricted to real frontend
-origins (comma-separated, no spaces):
+The backend is deployed with `sam build` and `sam deploy` (stack `kohra-radar`, region
+`ap-south-1`). [DEPLOY.md](DEPLOY.md) is the canonical, step-by-step runbook: SAM deploy
+parameters (`DeviceHashSalt`, `AllowedOrigins`), reading the stack outputs and the Amazon
+Location key, smoke-testing all three endpoints, building the web app with `VITE_API_URL` and
+`VITE_MAP_STYLE_URL`, deploying to Amplify Hosting, locking CORS to the Amplify origin,
+seeding SIM data, the AWS Budget alert and troubleshooting.
 
-```bash
-# bash example
-PATH="$PWD/node_modules/.bin:$PATH" sam build
-sam deploy \
-  --parameter-overrides \
-    DeviceHashSalt="$(openssl rand -hex 32)" \
-    AllowedOrigins="http://localhost:5173"
-```
-
-On PowerShell generate a salt with
-`node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` and pass it the
-same way. `samconfig.toml` supplies the stack name, region, `resolve_s3` and
-`CAPABILITY_IAM`; the first deploy creates the S3 staging bucket if needed.
-
-After deployment:
-
-```bash
-AWS_REGION=ap-south-1
-STACK=kohra-radar
-aws cloudformation describe-stacks --stack-name "$STACK" --region "$AWS_REGION" \
-  --query "Stacks[0].Outputs" --output table
-API_URL=$(aws cloudformation describe-stacks --stack-name "$STACK" --region "$AWS_REGION" \
-  --query "Stacks[0].Outputs[?OutputKey=='ApiUrl'].OutputValue" --output text)
-MAP_NAME=$(aws cloudformation describe-stacks --stack-name "$STACK" --region "$AWS_REGION" \
-  --query "Stacks[0].Outputs[?OutputKey=='MapName'].OutputValue" --output text)
-MAP_KEY=$(aws location describe-key --key-name "$STACK-map-key" --region "$AWS_REGION" \
-  --query Key --output text)
-
-curl -s "$API_URL/v1/landmarks" | head -c 300
-curl -s "$API_URL/v1/fog?source=LIVE" | head -c 300
-curl -s -X POST "$API_URL/v1/reports" \
-  -H "content-type: application/json" \
-  -d '{"deviceId":"demo-device-001","lat":25.615,"lon":85.14,"accuracyM":12,"mode":"generic","genericBand":2}'
-```
-
-Expected: landmarks `count` 203; fog has 576 cells (prior-only until reports exist or the
-first scheduled refresh runs — manually invoke `refresh-forecast` or wait up to 30 minutes);
-the POST returns `201` with a recomputed `interval` (`genericBand: 2` gives 100–200 m) and
-never echoes `deviceId`. Cloud deployment and live `curl` checks were not run in this
-workspace because no AWS credentials were configured; only local tests, SAM validate and
-SAM build were verified. After Phase 6 creates the Amplify Hosting URL, redeploy with
-`AllowedOrigins="https://<amplify-domain>,http://localhost:5173"` to lock CORS to the real
-origins.
+None of the AWS commands were run in this workspace because no AWS credentials were
+configured; only the local tests, `sam validate --lint` and `sam build` were verified here.
+In particular, the SAM template, the deployed API Gateway/Lambda/DynamoDB behavior, the real
+Open-Meteo request from Lambda and the real Amazon Location map/API key have not been
+exercised against AWS yet.
 
 ## Web app (`web/`)
 
@@ -510,11 +569,95 @@ npm run simulate-live -- --write --scenario=river_fog --batch-size=3 `
   `simulate-live --write` and live DynamoDB reads were not exercised. Dry-run previews,
   typecheck, unit tests, `npm run eval` and the local SAM build were verified.
 
+## Honest limitations
+
+Kohra Radar is a hackathon prototype built around one honest idea: show uncertainty instead
+of hiding it. These are the limits you should know before trusting anything on the map.
+
+- **Crowd cold-start.** LIVE starts empty. With zero live reports the map is only the
+  Open-Meteo forecast prior (or a cautious flat prior with low confidence if no forecast has
+  been fetched yet), and the UI banner says so. A live map becomes useful only when enough
+  people report within the 3-hour eligibility window; early on it will be sparse and faded,
+  and cells with no nearby reports stay at the prior. Simulated demo data never fills this
+  gap: it lives in a separate partition and is always labelled "Simulated demo data". The
+  3-hour TTL is eventual, so expired items may briefly remain in the table but are ignored by
+  the API.
+- **Line-of-sight and reporting errors.** A report is one glance in the dark: darkness,
+  glare, rain, an obstructed view, an unfamiliar landmark or a mis-tap can produce a wrong
+  interval. The model limits the damage rather than eliminating it: every report keeps a 5%
+  floor (`eps = 0.05`) so one outlier cannot veto the posterior, generic-band reports get
+  weight 0.6, a landmark report is still only an interval between two selected landmarks,
+  and weights decay with distance (Gaussian, L = 1500 m) and age (exponential, tau = 45 min).
+  A crowd that is systematically biased (for example everyone overestimates on one road) is
+  not detected. Landmark coordinates come from OpenStreetMap and are approximate: flyovers
+  and large buildings are represented by a centre point, unnamed towers get tag-derived
+  labels, and visibility to that point is not the same as visibility to the whole structure.
+  Only 33.5% of grid cells have a ladder of 3+ landmarks; the other 66.5% fall back to seven
+  coarse generic bands (0-50, 50-100, 100-200, 200-500, 500-1000, 1000-2000, 2000+ m). A
+  report may be backdated up to 180 minutes through `observedAtMs` (with 5 minutes of future
+  skew allowed), so a report's age is not proof of when it was sent.
+- **GPS accuracy.** Landmark intervals are computed from the phone's reported position to
+  OSM landmarks, so GPS error (typically metres to tens of metres in a city, worse in
+  urban canyons) shifts both ends of the interval; a report taken with poor accuracy can
+  describe a different spot than the user thinks. Stored coordinates are rounded to 4
+  decimals (about 11 m). Reports with `accuracyM > 100` are downweighted by 0.7, but
+  `accuracyM` is client-reported, has no upper cap, and a broken or dishonest client can
+  understate it. There is no spoofing defence. Locations outside the Patna bounding box are
+  rejected, which includes GPS drift just outside the edge. The app asks for a single fix;
+  a fix from an indoor desk is still accepted if it falls inside the city.
+- **Simulated evaluation.** The evaluation table above (and `npm run eval`) is synthetic
+  from start to finish: a hand-built truth field, a deliberately noisy 3x3 forecast prior
+  (lognormal, `sigma_ln = 0.45`) and synthetic reports with assumed error behaviour. It
+  shows how the fusion engine behaves and whether its 80% intervals are roughly calibrated
+  under those assumptions; it is **not** a measurement of real-world accuracy in Patna. No
+  field data, real fog observation or official station record has been compared against the
+  model. Coverage already falls below 80% in the sharp-gradient scenarios (73-78%), so
+  intervals can be overconfident where fog edges are sharp; real forecast error, human error
+  and GPS error are not in that table.
+- **Single-city scope.** The app covers Patna only (one bounding box, one landmark list, one
+  table, one partition per source). There are no accounts, no authentication and no push
+  notifications. The device identity is a random ID in `localStorage`, so clearing the
+  browser resets it. Per-device rate limiting is not implemented (see the implementation
+  notes above); the only abuse control is API Gateway throttling at 50 burst / 20 req/s. The
+  constant-size 24x24 grid, fixed city bounds and fixed configuration in `packages/core` are
+  deliberate demo choices; a real deployment would need geohash-sharded partitions, more
+  landmarks and more cities.
+- **Forecast model coarseness.** The prior is the Open-Meteo hourly visibility forecast at
+  nine points (3x3) across Patna, fetched every 30 minutes and sampled at the current UTC hour
+  (the nearest hourly value within one hour). Weather-model visibility is coarse compared
+  with a single road, misses
+  hyperlocal radiation fog and river-bank patches, and is interpolated across the city with
+  a simple inverse-distance weighting. The prior hedges this with 90% lognormal mass
+  (`sigma_ln = 1.0`) and a 10% uniform component, and the model trusts the forecasts only as
+  a starting point. If Open-Meteo fails, the previous forecast is kept (there is no 6-hour
+  expiry on the stored forecast) and the drawer shows how many minutes ago it was fetched;
+  with no forecast at all the prior is uniform and confidence stays low.
+
+### Deployment and verification status
+
+- **Not yet executed against AWS:** `sam deploy`, the live API Gateway/Lambda/DynamoDB
+  behavior, a real Lambda call to Open-Meteo, the real Amazon Location map and tiles,
+  Amplify Hosting deployment, CORS lock to the Amplify origin, seeded SIM data in the real
+  table, the AWS Budget alert and the real-phone E2E test. The workspace had no AWS
+  credentials, so those steps exist only as commands in [DEPLOY.md](DEPLOY.md), written
+  from current AWS documentation and CLI help. The phone report flow was verified in a
+  desktop browser with stubbed geolocation against a local mock server, not on a handset.
+- **Verified locally:** 243 unit tests (core 92, API 49, web 102), typecheck, ESLint,
+  Prettier, production Vite build, `sam validate --lint`, `sam build`, `npm run eval`, and
+  dry-run outputs of the seeding scripts. The web UI was exercised in a browser at 360 px
+  and desktop widths in English and Hindi with stubbed GPS and the public MapLibre demo
+  basemap as the dev fallback.
+- **Smaller limits:** `web/dist` is about 1.27 MB of JavaScript (353 kB gzip), mostly
+  MapLibre GL JS; map tiles need a network connection and there is no offline tile cache
+  (the app only shows an offline notice). "Updated just now" comes from when the API built
+  the response; the drawer shows the actual freshest-report age. This was built for the
+  WeMakeDevs x AWS Winter Challenge and is not a safety-critical or navigation product.
+
 ## Prerequisites
 
 - Node.js >= 22 (developed on Node 24)
 - npm 11
-- AWS CLI v2 and AWS SAM CLI (needed from Phase 3)
+- AWS CLI v2 and AWS SAM CLI (needed to deploy; see [DEPLOY.md](DEPLOY.md))
 
 ## Quick start
 
@@ -523,5 +666,9 @@ npm install
 npm test
 npm run eval
 npm run build
-npm run dev -w @kohra/web
+npm run dev -w @kohra/web   # needs web/.env with VITE_API_URL and VITE_MAP_STYLE_URL
 ```
+
+- [DEPLOY.md](DEPLOY.md) - deploy the backend, Amplify Hosting and SIM demo data; budget
+  alert; troubleshooting.
+- [DEMO.md](DEMO.md) - 3-minute video shot list, exact narration and recording checklist.
