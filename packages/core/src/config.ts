@@ -21,8 +21,8 @@ export const CITY: CityConfig = {
   id: "patna",
   name: "Patna",
   nameHi: "पटना",
-  // Urban Patna bounding box; ~12 km north-south x ~15 km east-west.
-  bbox: { south: 25.55, west: 85.05, north: 25.66, east: 85.2 },
+  // Greater Patna service area, including surrounding areas.
+  bbox: { south: 25.45, west: 84.9, north: 25.75, east: 85.35 },
   center: { lat: 25.5941, lon: 85.1376 },
   timezone: "Asia/Kolkata",
 };

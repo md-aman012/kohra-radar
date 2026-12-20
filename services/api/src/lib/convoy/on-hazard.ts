@@ -55,9 +55,9 @@ export function createOnHazardHandler(deps: HazardWsDeps) {
 
       await deps.repo.putHazard(hazard);
 
-      const vehicles = await deps.repo.listVehicles();
+      const vehicles = await deps.repo.listVehicles(hazard, 2000);
       const pushTargets = vehicles.filter((v) => {
-        if (v.expiresAt <= nowEpochS) return false;
+        if (v.source !== hazard.source || v.expiresAt <= nowEpochS) return false;
         if (startMs - v.tsMs > CONVOY_MAX_VEHICLE_AGE_MS) return false;
         return evaluateHazardRelevance(v, hazard).relevant;
       });

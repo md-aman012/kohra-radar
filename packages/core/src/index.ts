@@ -3,6 +3,7 @@ export * from "./types.js";
 export * from "./api-types.js";
 export * from "./errors.js";
 export * from "./geo.js";
+export * from "./tiles.js";
 export * from "./ladder.js";
 export * from "./fusion.js";
 export * from "./simulation.js";

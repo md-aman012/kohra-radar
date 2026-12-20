@@ -7,7 +7,7 @@ import maplibregl, {
   type GeoJSONSource,
   type StyleSpecification,
 } from "maplibre-gl";
-import { CITY, GRID_COLS, GRID_ROWS, type FogCell, type FogResponse } from "@kohra/core";
+import { CITY, GRID_COLS, GRID_ROWS, INDIA_COVERAGE, inIndiaCoverage, type FogCell, type FogResponse, type LatLon } from "@kohra/core";
 import {
   CATEGORY_FILL_COLORS,
   CONFIDENCE_FILL_OPACITY,
@@ -93,6 +93,9 @@ export interface MapViewProps {
   ariaLabel: string;
   onSelectCell: (index: number) => void;
   onMapError: () => void;
+  onPositionChange: (point: LatLon) => void;
+  focusPosition: LatLon | null;
+  initialPosition: LatLon;
 }
 
 export function MapView({
@@ -102,6 +105,9 @@ export function MapView({
   ariaLabel,
   onSelectCell,
   onMapError,
+  onPositionChange,
+  focusPosition,
+  initialPosition,
 }: MapViewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
@@ -110,11 +116,20 @@ export function MapView({
   const selectedRef = useRef(selectedCell);
   const onSelectRef = useRef(onSelectCell);
   const onErrorRef = useRef(onMapError);
+  const onPositionRef = useRef(onPositionChange);
+  const initialPositionRef = useRef(initialPosition);
 
   useEffect(() => {
     onSelectRef.current = onSelectCell;
     onErrorRef.current = onMapError;
+    onPositionRef.current = onPositionChange;
   });
+
+  useEffect(() => {
+    if (focusPosition !== null) {
+      mapRef.current?.flyTo({ center: [focusPosition.lon, focusPosition.lat], zoom: 11 });
+    }
+  }, [focusPosition]);
 
   useEffect(() => {
     fogRef.current = fog;
@@ -138,13 +153,13 @@ export function MapView({
     const map = new maplibregl.Map({
       container,
       style: styleUrl ?? EMPTY_STYLE,
-      center: [CITY.center.lon, CITY.center.lat],
+      center: [initialPositionRef.current.lon, initialPositionRef.current.lat],
       zoom: 11,
-      minZoom: 10,
+      minZoom: 4,
       maxZoom: 17,
       maxBounds: [
-        [CITY.bbox.west - 0.08, CITY.bbox.south - 0.06],
-        [CITY.bbox.east + 0.08, CITY.bbox.north + 0.06],
+        [INDIA_COVERAGE.west - 1, INDIA_COVERAGE.south - 1],
+        [INDIA_COVERAGE.east + 1, INDIA_COVERAGE.north + 1],
       ],
       attributionControl: { compact: true },
       dragRotate: false,
@@ -154,6 +169,9 @@ export function MapView({
     mapRef.current = map;
     map.touchZoomRotate.disableRotation();
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    map.addControl(new maplibregl.GeolocateControl({
+      positionOptions: { enableHighAccuracy: true }, trackUserLocation: false,
+    }), "top-right");
 
     const addFogLayers = () => {
       if (map.getSource(CELLS_SOURCE) !== undefined) return;
@@ -203,14 +221,13 @@ export function MapView({
     };
 
     map.on("load", () => {
-      map.fitBounds(
-        [
-          [CITY.bbox.west, CITY.bbox.south],
-          [CITY.bbox.east, CITY.bbox.north],
-        ],
-        { padding: 14, duration: 0 },
-      );
       addFogLayers();
+    });
+
+    map.on("moveend", () => {
+      const center = map.getCenter();
+      const point = { lat: center.lat, lon: center.lng };
+      if (inIndiaCoverage(point)) onPositionRef.current(point);
     });
 
     map.on("error", () => {

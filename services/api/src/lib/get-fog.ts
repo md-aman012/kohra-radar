@@ -5,8 +5,9 @@ import {
   FUSION_BIN_EDGES,
   GRID_COLS,
   GRID_ROWS,
-  MS_PER_MINUTE,
-  REPORT_MAX_AGE_MIN,
+  inIndiaCoverage,
+  tileForPoint,
+  type GeoTile,
   buildGrid,
   fuseCell,
   interpolateForecastVisibility,
@@ -18,6 +19,7 @@ import {
   type Source,
 } from "@kohra/core";
 import { CITY_SUMMARY } from "./city.js";
+import { getLocalForecast, listLocalReports, type TileForecastFetcher } from "./local-fog.js";
 import {
   ApiError,
   errorToResponse,
@@ -30,6 +32,7 @@ import type { FogRepository, StoredForecast } from "./repository.js";
 export interface GetFogDeps {
   repo: FogRepository;
   now: () => number;
+  fetchForecast?: TileForecastFetcher;
 }
 
 function round(value: number, decimals: number): number {
@@ -58,6 +61,7 @@ export function buildFogResponse(input: {
   source: Source;
   reports: readonly FusionReport[];
   forecast: StoredForecast | null;
+  tile?: GeoTile;
 }): FogResponse {
   const { nowMs, source } = input;
   // Defensive dataset isolation: never mix LIVE and SIM reports in one view.
@@ -75,7 +79,8 @@ export function buildFogResponse(input: {
         }
       : { available: false, fetchedAtMs: null, provider: null, sampleCount: 0 };
 
-  const cells: FogCell[] = buildGrid(CITY.bbox).map((gridCell) => {
+  const bbox = input.tile?.bbox ?? CITY.bbox;
+  const cells: FogCell[] = buildGrid(bbox).map((gridCell) => {
     const forecastVisibilityM =
       forecast !== null ? interpolateForecastVisibility(forecast.samples, gridCell.center) : null;
     const result = fuseCell({
@@ -113,7 +118,10 @@ export function buildFogResponse(input: {
   return {
     generatedAtMs: nowMs,
     source,
-    city: CITY_SUMMARY,
+    city: input.tile === undefined ? CITY_SUMMARY : {
+      id: input.tile.id, name: "India", nameHi: "भारत", center: input.tile.center,
+      bbox: input.tile.bbox, timezone: "Asia/Kolkata",
+    },
     grid: { rows: GRID_ROWS, cols: GRID_COLS },
     binEdgesM: [...FUSION_BIN_EDGES],
     forecast: forecastSummary,
@@ -126,12 +134,19 @@ export function createGetFogHandler(deps: GetFogDeps) {
     try {
       const source = parseFogSource(event);
       const nowMs = deps.now();
-      const sinceMs = nowMs - REPORT_MAX_AGE_MIN * MS_PER_MINUTE - 1000;
+      const latRaw = event.queryStringParameters?.lat;
+      const lonRaw = event.queryStringParameters?.lon;
+      const point = latRaw === undefined && lonRaw === undefined
+        ? CITY.center
+        : { lat: latRaw === undefined || latRaw.trim() === "" ? NaN : Number(latRaw),
+            lon: lonRaw === undefined || lonRaw.trim() === "" ? NaN : Number(lonRaw) };
+      if (!inIndiaCoverage(point)) throw new ApiError(400, "INVALID_COORD", "Coordinates outside coverage");
+      const tile = tileForPoint(point);
       const [reports, forecast] = await Promise.all([
-        deps.repo.listReportsSince(source, sinceMs),
-        deps.repo.getForecast(),
+        listLocalReports(deps.repo, tile, source, nowMs),
+        getLocalForecast(deps.repo, tile, nowMs, deps.fetchForecast),
       ]);
-      const payload = buildFogResponse({ nowMs, source, reports, forecast });
+      const payload = buildFogResponse({ nowMs, source, reports, forecast, tile });
       return jsonResponse(200, payload, { "cache-control": "no-store" });
     } catch (error) {
       return errorToResponse(error, "get-fog");

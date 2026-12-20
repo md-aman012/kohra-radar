@@ -7,7 +7,7 @@ import {
   PutCommand,
   QueryCommand,
 } from "@aws-sdk/lib-dynamodb";
-import type { ForecastSample, FusionReport, ReportMode, Source } from "@kohra/core";
+import { tileForPoint, type ForecastSample, type FusionReport, type ReportMode, type Source } from "@kohra/core";
 
 /** A stored report adds only operational metadata to the pure fusion record. */
 export interface StoredReport extends FusionReport {
@@ -25,9 +25,9 @@ export interface StoredForecast {
 export interface FogRepository {
   putReport(report: StoredReport, ttlEpochSeconds: number): Promise<void>;
   /** Reports for one dataset with observedAtMs >= sinceObservedAtMs, oldest first. */
-  listReportsSince(source: Source, sinceObservedAtMs: number): Promise<FusionReport[]>;
-  getForecast(): Promise<StoredForecast | null>;
-  putForecast(forecast: StoredForecast): Promise<void>;
+  listReportsSince(source: Source, sinceObservedAtMs: number, tileId?: string): Promise<FusionReport[]>;
+  getForecast(tileId?: string): Promise<StoredForecast | null>;
+  putForecast(forecast: StoredForecast, tileId?: string): Promise<void>;
 }
 
 export const REPORT_PK_PREFIX = "REPORT#";
@@ -39,8 +39,8 @@ export function reportSortKey(observedAtMs: number, id: string): string {
   return `${String(Math.max(0, Math.trunc(observedAtMs))).padStart(13, "0")}#${id}`;
 }
 
-function reportPk(source: Source): string {
-  return `${REPORT_PK_PREFIX}${source}`;
+function reportPk(source: Source, tileId?: string): string {
+  return `${REPORT_PK_PREFIX}${source}${tileId === undefined ? "" : "#" + tileId}`;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -93,7 +93,7 @@ export class DynamoFogRepository implements FogRepository {
       new PutCommand({
         TableName: this.tableName,
         Item: {
-          pk: reportPk(report.source),
+          pk: reportPk(report.source, tileForPoint(report).id),
           sk: reportSortKey(report.observedAtMs, report.id),
           id: report.id,
           source: report.source,
@@ -112,7 +112,7 @@ export class DynamoFogRepository implements FogRepository {
     );
   }
 
-  async listReportsSince(source: Source, sinceObservedAtMs: number): Promise<FusionReport[]> {
+  async listReportsSince(source: Source, sinceObservedAtMs: number, tileId?: string): Promise<FusionReport[]> {
     const reports: FusionReport[] = [];
     let exclusiveStartKey: Record<string, unknown> | undefined;
 
@@ -122,7 +122,7 @@ export class DynamoFogRepository implements FogRepository {
           TableName: this.tableName,
           KeyConditionExpression: "pk = :pk AND sk >= :minSk",
           ExpressionAttributeValues: {
-            ":pk": reportPk(source),
+            ":pk": reportPk(source, tileId),
             ":minSk": reportSortKey(sinceObservedAtMs, ""),
           },
           ...(exclusiveStartKey !== undefined ? { ExclusiveStartKey: exclusiveStartKey } : {}),
@@ -137,11 +137,11 @@ export class DynamoFogRepository implements FogRepository {
     return reports;
   }
 
-  async getForecast(): Promise<StoredForecast | null> {
+  async getForecast(tileId?: string): Promise<StoredForecast | null> {
     const output = await this.doc.send(
       new GetCommand({
         TableName: this.tableName,
-        Key: { pk: FORECAST_PK, sk: FORECAST_SK },
+        Key: { pk: tileId === undefined ? FORECAST_PK : "FORECAST#" + tileId, sk: FORECAST_SK },
       }),
     );
     const item = output.Item;
@@ -158,16 +158,17 @@ export class DynamoFogRepository implements FogRepository {
     return { fetchedAtMs, provider: item.provider, samples };
   }
 
-  async putForecast(forecast: StoredForecast): Promise<void> {
+  async putForecast(forecast: StoredForecast, tileId?: string): Promise<void> {
     await this.doc.send(
       new PutCommand({
         TableName: this.tableName,
         Item: {
-          pk: FORECAST_PK,
+          pk: tileId === undefined ? FORECAST_PK : "FORECAST#" + tileId,
           sk: FORECAST_SK,
           fetchedAtMs: forecast.fetchedAtMs,
           provider: forecast.provider,
           samples: forecast.samples,
+          ...(tileId === undefined ? {} : { ttl: Math.floor(forecast.fetchedAtMs / 1000) + 86400 }),
         },
       }),
     );

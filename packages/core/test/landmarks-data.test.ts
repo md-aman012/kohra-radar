@@ -98,8 +98,9 @@ describe("committed Patna landmarks", () => {
     }
   });
 
-  it("covers roughly a third of the 24x24 grid with landmark ladders", () => {
-    const cells = buildGrid(CITY.bbox);
+  it("covers roughly a third of the original city grid with landmark ladders", () => {
+    const originalCityBbox = { south: 25.55, west: 85.05, north: 25.66, east: 85.2 };
+    const cells = buildGrid(originalCityBbox);
     expect(cells).toHaveLength(GRID_ROWS * GRID_COLS);
     const landmarkCells = cells.filter(
       (cell) => selectLandmarksForLadder(cell.center, LANDMARKS).mode === "landmark",
@@ -107,5 +108,6 @@ describe("committed Patna landmarks", () => {
     const percent = (100 * landmarkCells) / cells.length;
     expect(percent).toBeGreaterThan(25);
     expect(percent).toBeLessThan(50);
+    expect(selectLandmarksForLadder({ lat: 25.7, lon: 85.3 }, LANDMARKS).mode).toBe("generic");
   });
 });

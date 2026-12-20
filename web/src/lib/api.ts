@@ -4,6 +4,7 @@ import type {
   ApiErrorBody,
   FogResponse,
   LandmarksResponse,
+  LatLon,
   ReportCreatedResponse,
   ReportSubmission,
   Source,
@@ -42,6 +43,7 @@ export interface RequestOptions {
   signal?: AbortSignal;
   fetchFn?: typeof fetch;
   timeoutMs?: number;
+  point?: LatLon;
 }
 
 const DEFAULT_TIMEOUT_MS = 15_000;
@@ -192,8 +194,13 @@ export async function fetchFog(
   source: Source,
   options: RequestOptions = {},
 ): Promise<FogResponse> {
+  const query = new URLSearchParams({ source });
+  if (options.point !== undefined) {
+    query.set("lat", String(options.point.lat));
+    query.set("lon", String(options.point.lon));
+  }
   const body = await requestJson<unknown>(
-    `${apiUrl}/v1/fog?source=${source}`,
+    `${apiUrl}/v1/fog?${query.toString()}`,
     { method: "GET", cache: "no-store", headers: { accept: "application/json" } },
     options,
   );

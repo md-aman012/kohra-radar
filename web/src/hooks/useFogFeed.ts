@@ -1,7 +1,7 @@
 /** Fetch and auto-refresh GET /v1/fog for the selected source (LIVE or SIM). */
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { FogResponse, Source } from "@kohra/core";
+import type { FogResponse, GeoTile, Source } from "@kohra/core";
 import { ApiClientError, fetchFog, isAbortError, toApiClientError } from "../lib/api.js";
 
 export type FogStatus = "loading" | "ready" | "error";
@@ -17,7 +17,7 @@ export interface FogFeed {
   switchSource: (source: Source) => void;
 }
 
-export function useFogFeed(apiUrl: string | null, online: boolean, pollMs = 60_000): FogFeed {
+export function useFogFeed(apiUrl: string | null, online: boolean, tile: GeoTile, pollMs = 60_000): FogFeed {
   const [source, setSource] = useState<Source>("LIVE");
   const [fog, setFog] = useState<FogResponse | null>(null);
   const [status, setStatus] = useState<FogStatus>("loading");
@@ -40,7 +40,7 @@ export function useFogFeed(apiUrl: string | null, online: boolean, pollMs = 60_0
     setError(null);
     setRefreshError(null);
     setRefreshing(false);
-  }, [source]);
+  }, [source, tile.id]);
 
   useEffect(() => {
     if (apiUrl === null) {
@@ -54,7 +54,7 @@ export function useFogFeed(apiUrl: string | null, online: boolean, pollMs = 60_0
     }
 
     const current = fogRef.current;
-    const hasCurrent = current !== null && current.source === source;
+    const hasCurrent = current !== null && current.source === source && current.city.id === tile.id;
 
     if (!online) {
       if (!hasCurrent) {
@@ -76,7 +76,7 @@ export function useFogFeed(apiUrl: string | null, online: boolean, pollMs = 60_0
     setError(null);
     setRefreshError(null);
 
-    fetchFog(apiUrl, source, { signal: controller.signal })
+    fetchFog(apiUrl, source, { signal: controller.signal, point: tile.center })
       .then((response) => {
         if (disposed) return;
         fogRef.current = response;
@@ -86,7 +86,7 @@ export function useFogFeed(apiUrl: string | null, online: boolean, pollMs = 60_0
       .catch((cause: unknown) => {
         if (disposed || isAbortError(cause)) return;
         const apiError = toApiClientError(cause);
-        if (fogRef.current !== null && fogRef.current.source === source) {
+        if (fogRef.current !== null && fogRef.current.source === source && fogRef.current.city.id === tile.id) {
           setRefreshError(apiError);
         } else {
           fogRef.current = null;
@@ -103,7 +103,7 @@ export function useFogFeed(apiUrl: string | null, online: boolean, pollMs = 60_0
       disposed = true;
       controller.abort();
     };
-  }, [apiUrl, online, source, nonce]);
+  }, [apiUrl, online, source, tile, nonce]);
 
   useEffect(() => {
     if (apiUrl === null) return;

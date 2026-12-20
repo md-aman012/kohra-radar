@@ -5,13 +5,12 @@
 
 import {
   buildGrid,
-  CITY,
+  inIndiaCoverage,
+  tileForPoint,
   CONVOY_FOG_CACHE_TTL_MS,
   fuseCell,
   interpolateForecastVisibility,
   isInsideBbox,
-  MS_PER_MINUTE,
-  REPORT_MAX_AGE_MIN,
   type ConfidenceLevel,
   type FogContext,
   type LatLon,
@@ -19,6 +18,7 @@ import {
   type VisibilityCategory,
 } from "@kohra/core";
 import type { FogRepository } from "../repository.js";
+import { getLocalForecast, listLocalReports, type TileForecastFetcher } from "../local-fog.js";
 
 export interface ConvoyFogCellSummary extends FogContext {
   cellIndex: number | null;
@@ -39,11 +39,9 @@ interface CacheEntry {
   expiresAtMs: number;
 }
 
-const PATNA_GRID = buildGrid(CITY.bbox);
-
 export function findCityCell(point: LatLon) {
-  if (!isInsideBbox(point, CITY.bbox)) return null;
-  for (const cell of PATNA_GRID) {
+  if (!inIndiaCoverage(point)) return null;
+  for (const cell of buildGrid(tileForPoint(point).bbox)) {
     if (isInsideBbox(point, cell.bbox)) return cell;
   }
   return null;
@@ -55,6 +53,7 @@ export class ConvoyFogCache {
   constructor(
     private readonly fogRepo: FogRepository,
     private readonly ttlMs: number = CONVOY_FOG_CACHE_TTL_MS,
+    private readonly fetchForecast?: TileForecastFetcher,
   ) {}
 
   async getFogForPosition(
@@ -79,16 +78,16 @@ export class ConvoyFogCache {
       };
     }
 
-    const cacheKey = `${source}#${cell.index}`;
+    const tile = tileForPoint(point);
+    const cacheKey = `${source}#${tile.id}#${cell.index}`;
     const cached = this.cache.get(cacheKey);
     if (cached !== undefined && cached.expiresAtMs > nowMs) {
       return cached.summary;
     }
 
-    const sinceMs = nowMs - REPORT_MAX_AGE_MIN * MS_PER_MINUTE - 1000;
     const [reports, forecast] = await Promise.all([
-      this.fogRepo.listReportsSince(source, sinceMs),
-      this.fogRepo.getForecast(),
+      listLocalReports(this.fogRepo, tile, source, nowMs),
+      getLocalForecast(this.fogRepo, tile, nowMs, this.fetchForecast),
     ]);
 
     const isolatedReports = reports.filter((r) => r.source === source);

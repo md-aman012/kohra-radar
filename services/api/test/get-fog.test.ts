@@ -7,6 +7,7 @@ import {
   MS_PER_MINUTE,
   REPORT_MAX_AGE_MIN,
   buildGrid,
+  tileForPoint,
   fuseCell,
   type ApiErrorBody,
   type FogCell,
@@ -24,7 +25,7 @@ import {
   parseResponseBody,
 } from "./helpers.js";
 
-const GRID = buildGrid(CITY.bbox);
+const GRID = buildGrid(tileForPoint(CITY.center).bbox);
 const CENTER_CELL = GRID[300];
 const CORNER_CELL = GRID[0];
 if (CENTER_CELL === undefined || CORNER_CELL === undefined) {

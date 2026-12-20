@@ -2,9 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
-  CITY,
+  inIndiaCoverage,
   GENERIC_BANDS_M,
-  isInsideBbox,
   selectLandmarksForLadder,
   type Landmark,
   type ReportCreatedResponse,
@@ -80,7 +79,7 @@ export interface ReportFlowProps {
   landmarksStatus: LandmarksStatus;
   onReloadLandmarks: () => void;
   onClose: () => void;
-  onRecorded: (created: ReportCreatedResponse) => void;
+  onRecorded: (created: ReportCreatedResponse, fix: GeoFix) => void;
 }
 
 export function ReportFlow({
@@ -115,7 +114,7 @@ export function ReportFlow({
     requestCurrentPosition()
       .then((nextFix) => {
         if (cancelled) return;
-        if (isInsideBbox(nextFix, CITY.bbox)) setFix(nextFix);
+        if (inIndiaCoverage(nextFix)) setFix(nextFix);
         else setGeoProblem("outside");
       })
       .catch((error: unknown) => {
@@ -174,7 +173,7 @@ export function ReportFlow({
       });
       const response = await postReport(apiUrl, submission);
       setCreated(response);
-      onRecorded(response);
+      onRecorded(response, fix);
     } catch (error) {
       setSubmitError(toApiClientError(error));
     } finally {

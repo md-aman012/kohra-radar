@@ -3,20 +3,16 @@
  * Part 1 fog fusion constants remain untouched in ../config.ts.
  */
 
+import { INDIA_COVERAGE } from "../tiles.js";
 import type { BBox } from "../types.js";
 
 /* ------------------------------------------------------------------ */
 /* Region, storage & protocol limits                                   */
 /* ------------------------------------------------------------------ */
 
-/** Generous Patna-region bounding box (~33 km N-S x ~45 km E-W) for highway corridors. */
-export const CONVOY_REGION_ID = "patna";
-export const CONVOY_REGION_BBOX: BBox = {
-  south: 25.45,
-  west: 84.9,
-  north: 25.75,
-  east: 85.35,
-};
+/** Share the Greater Patna service area with the fog map. */
+export const CONVOY_REGION_ID = "india";
+export const CONVOY_REGION_BBOX: BBox = INDIA_COVERAGE;
 
 /** Lat/lon stored for vehicles rounded to 5 decimals (~1.1 m) for PII minimisation. */
 export const CONVOY_COORD_DECIMALS = 5;

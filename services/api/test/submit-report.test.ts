@@ -55,6 +55,15 @@ function expectError(
 }
 
 describe("POST /v1/reports - valid reports", () => {
+  it("accepts generic reports in other Indian cities", async () => {
+    const { repo, handler } = setup();
+    for (const point of [{ lat: 28.6139, lon: 77.209 }, { lat: 19.076, lon: 72.8777 },
+      { lat: 11.6234, lon: 92.7265 }]) {
+      const response = await handler(jsonEvent(genericReportBody(point)));
+      expect(response.statusCode).toBe(201);
+    }
+    expect(repo.entries()).toHaveLength(3);
+  });
   it("stores a generic report with server-recomputed interval, hashed device and TTL", async () => {
     const { repo, handler } = setup();
     const response = await handler(
@@ -311,14 +320,14 @@ describe("POST /v1/reports - validation", () => {
     }
   });
 
-  it("rejects reports outside the Patna bbox", async () => {
+  it("rejects reports outside the India coverage envelope", async () => {
     const { repo, handler } = setup();
     const cases = [
-      genericReportBody({ lat: 25.5499, lon: 85.14 }),
-      genericReportBody({ lat: 25.6601, lon: 85.14 }),
-      genericReportBody({ lat: 25.615, lon: 85.0499 }),
-      genericReportBody({ lat: 25.615, lon: 85.2001 }),
-      genericReportBody({ lat: 28.6139, lon: 77.209 }),
+      genericReportBody({ lat: 6.49, lon: 85.14 }),
+      genericReportBody({ lat: 37.51, lon: 85.14 }),
+      genericReportBody({ lat: 25.615, lon: 67.99 }),
+      genericReportBody({ lat: 25.615, lon: 97.51 }),
+      genericReportBody({ lat: 51.5, lon: -0.12 }),
     ];
     for (const body of cases) {
       expectError(await handler(jsonEvent(body)), 400, "OUTSIDE_SERVICE_AREA");

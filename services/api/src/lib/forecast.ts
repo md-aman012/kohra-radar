@@ -9,12 +9,13 @@ import {
   FORECAST_SAMPLE_GRID_SIZE,
   type BBox,
   type ForecastSample,
+  type GeoTile,
   type LatLon,
 } from "@kohra/core";
 import type { StoredForecast } from "./repository.js";
 
 const HOUR_MS = 3_600_000;
-const USER_AGENT = "KohraRadar/0.1 (WeMakeDevs x AWS Winter Challenge; forecast refresh for Patna)";
+const USER_AGENT = "KohraRadar/0.1 (visibility forecast)";
 
 export type FetchLike = (url: string, init?: RequestInit) => Promise<Response>;
 
@@ -124,17 +125,25 @@ export function parseOpenMeteoResponse(
 export async function fetchOpenMeteoForecast(
   nowMs: number,
   fetchImpl: FetchLike = fetch,
+  bbox: BBox = CITY.bbox,
+  gridSize = FORECAST_SAMPLE_GRID_SIZE,
+  timeoutMs = FORECAST_REQUEST_TIMEOUT_MS,
 ): Promise<StoredForecast> {
-  const points = buildForecastSamplePoints();
+  const points = buildForecastSamplePoints(bbox, gridSize);
   const url = buildOpenMeteoUrl(points);
   const response = await fetchImpl(url, {
     method: "GET",
     headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
-    signal: AbortSignal.timeout(FORECAST_REQUEST_TIMEOUT_MS),
+    signal: AbortSignal.timeout(timeoutMs),
   });
   if (!response.ok) {
     throw new Error(`Open-Meteo request failed with HTTP ${response.status}`);
   }
   const payload: unknown = await response.json();
   return parseOpenMeteoResponse(payload, points, nowMs);
+}
+
+/** Fetch one coarse forecast sample for the requested tile on demand. */
+export function fetchTileForecast(nowMs: number, tile: GeoTile): Promise<StoredForecast> {
+  return fetchOpenMeteoForecast(nowMs, fetch, tile.bbox, 1, 3000);
 }
