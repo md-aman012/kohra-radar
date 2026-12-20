@@ -63,7 +63,10 @@ export function createListHazardsHandler(deps: HazardsHttpDeps) {
         radiusM = parsed;
       }
 
-      const active = await deps.repo.listActiveHazards(nowEpochS);
+      if (filterCenter === null) {
+        throw new ApiError(400, "INVALID_COORD", "lat and lon are required for nearby hazards");
+      }
+      const active = await deps.repo.listActiveHazards(nowEpochS, filterCenter, radiusM);
       const filtered =
         filterCenter === null
           ? active

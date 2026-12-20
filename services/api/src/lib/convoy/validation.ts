@@ -134,7 +134,7 @@ function validateRegionCoord(lat: number, lon: number): { lat: number; lon: numb
   if (!isInsideBbox({ lat, lon }, CONVOY_REGION_BBOX)) {
     throw new ConvoyValidationError(
       "OUTSIDE_SERVICE_AREA",
-      "Position is outside the Patna convoy region",
+      "Position is outside the India coverage area",
     );
   }
   return roundConvoyCoord({ lat, lon });

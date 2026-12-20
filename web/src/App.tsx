@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
-import { FORECAST_ATTRIBUTION, LANDMARKS_ATTRIBUTION, type Source } from "@kohra/core";
+import { CITY, FORECAST_ATTRIBUTION, LANDMARKS_ATTRIBUTION, inIndiaCoverage, tileForPoint, type LatLon, type ReportCreatedResponse, type Source } from "@kohra/core";
 import { useI18n } from "./i18n-context.js";
 import { useFogFeed } from "./hooks/useFogFeed.js";
 import { useLandmarks } from "./hooks/useLandmarks.js";
@@ -64,7 +64,9 @@ export default function App() {
   const config = useMemo(() => readWebConfig(), []);
   const online = useOnline();
   const nowMs = useNow(15_000);
-  const feed = useFogFeed(config.apiUrl, online);
+  const [tile, setTile] = useState(() => tileForPoint(CITY.center));
+  const [focusPosition, setFocusPosition] = useState<LatLon | null>(null);
+  const feed = useFogFeed(config.apiUrl, online, tile);
   const landmarksState = useLandmarks(config.apiUrl, online);
 
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -124,10 +126,17 @@ export default function App() {
     },
     [setFogSource],
   );
-  const handleRecorded = useCallback(() => {
+  const handlePositionChange = useCallback((point: LatLon) => {
+    if (!inIndiaCoverage(point)) return;
+    const next = tileForPoint(point);
+    setTile((previous) => previous.id === next.id ? previous : next);
+  }, []);
+  const handleRecorded = useCallback((_created: ReportCreatedResponse, point: LatLon) => {
+    handlePositionChange(point);
+    setFocusPosition({ lat: point.lat, lon: point.lon });
     if (source === "LIVE") refreshFog();
     else setFogSource("LIVE");
-  }, [refreshFog, setFogSource, source]);
+  }, [handlePositionChange, refreshFog, setFogSource, source]);
 
   // A basemap error on the previous mount should not stick after a retry/remount.
   useEffect(() => {
@@ -265,6 +274,9 @@ export default function App() {
                   ariaLabel={t("mapAria")}
                   onSelectCell={handleSelectCell}
                   onMapError={handleMapError}
+                  onPositionChange={handlePositionChange}
+                  focusPosition={focusPosition}
+                  initialPosition={tile.center}
                 />
                 {showSkeleton ? (
                   <div className="map-skeleton" role="status" aria-label={t("loadingAria")}>
@@ -280,6 +292,7 @@ export default function App() {
               </>
             )}
           </section>
+          <p className="muted small">{t("tileHint")}</p>
 
           <footer className="app-footer">
             <Legend />

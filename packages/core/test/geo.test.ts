@@ -47,9 +47,10 @@ describe("geo: bounding box and rounding", () => {
     expect(isInsideBbox({ lat: bbox.north, lon: bbox.east }, bbox)).toBe(true);
   });
 
-  it("rejects points outside the city", () => {
-    expect(isInsideBbox({ lat: 25.5, lon: 85.14 }, bbox)).toBe(false);
-    expect(isInsideBbox({ lat: 25.61, lon: 85.26 }, bbox)).toBe(false);
+  it("accepts surrounding areas and rejects points outside the region", () => {
+    expect(isInsideBbox({ lat: 25.5, lon: 85.14 }, bbox)).toBe(true);
+    expect(isInsideBbox({ lat: 25.61, lon: 85.26 }, bbox)).toBe(true);
+    expect(isInsideBbox({ lat: 25.44, lon: 85.14 }, bbox)).toBe(false);
     expect(isInsideBbox({ lat: 28.61, lon: 77.21 }, bbox)).toBe(false);
   });
 

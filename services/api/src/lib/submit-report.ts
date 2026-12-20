@@ -2,14 +2,13 @@
 
 import { randomUUID } from "node:crypto";
 import {
-  CITY,
+  inIndiaCoverage,
   DEVICE_ID_MAX_LENGTH,
   MS_PER_MINUTE,
   REPORT_MAX_AGE_MIN,
   REPORT_MAX_FUTURE_SKEW_MIN,
   REPORT_TTL_SECONDS,
   computeReportInterval,
-  isInsideBbox,
   roundCoord,
   type Landmark,
   type ReportCreatedResponse,
@@ -90,8 +89,8 @@ export function createSubmitReportHandler(deps: SubmitReportDeps) {
         throw new ApiError(400, "INVALID_REPORT", "accuracyM must be >= 0");
       }
       const user = { lat, lon };
-      if (!isInsideBbox(user, CITY.bbox)) {
-        throw new ApiError(400, "OUTSIDE_SERVICE_AREA", "Report location is outside Patna");
+      if (!inIndiaCoverage(user)) {
+        throw new ApiError(400, "OUTSIDE_SERVICE_AREA", "Report location is outside the coverage area");
       }
 
       const mode = readMode(body);

@@ -18,7 +18,11 @@ import {
   UpdateCommand,
 } from "@aws-sdk/lib-dynamodb";
 import {
-  CONVOY_REGION_ID,
+  CITY,
+  tileForPoint,
+  tilesAroundPoint,
+  type LatLon,
+  CONVOY_HAZARD_RADIUS_M,
   type BrakeDetectorState,
   type HazardRecord,
   type HazardType,
@@ -27,7 +31,7 @@ import {
   type VehicleState,
 } from "@kohra/core";
 
-export const CONVOY_REGION_PK = `REGION#${CONVOY_REGION_ID}`;
+export const CONVOY_REGION_PK = "REGION#patna";
 export const VEHICLE_SK_PREFIX = "VEH#";
 export const HAZARD_SK_PREFIX = "HZ#";
 export const EVENT_SK_PREFIX = "EV#";
@@ -73,11 +77,11 @@ export interface ConvoyRepository {
 
   putVehicle(vehicle: StoredVehicle): Promise<void>;
   getVehicle(vehicleId: string): Promise<StoredVehicle | null>;
-  listVehicles(): Promise<StoredVehicle[]>;
+  listVehicles(center: LatLon, radiusM: number): Promise<StoredVehicle[]>;
   deleteVehicle(vehicleId: string): Promise<void>;
 
   putHazard(hazard: HazardRecord): Promise<void>;
-  listActiveHazards(nowEpochSeconds: number): Promise<HazardRecord[]>;
+  listActiveHazards(nowEpochSeconds: number, center: LatLon, radiusM: number): Promise<HazardRecord[]>;
 
   putEvent(event: StoredConvoyEvent): Promise<void>;
 }
@@ -265,121 +269,90 @@ export class DynamoConvoyRepository implements ConvoyRepository {
   }
 
   async putVehicle(vehicle: StoredVehicle): Promise<void> {
-    await this.doc.send(
-      new PutCommand({
-        TableName: this.requireTable("vehiclesTable"),
-        Item: {
-          pk: CONVOY_REGION_PK,
-          sk: vehicleSortKey(vehicle.vehicleId),
-          vehicleId: vehicle.vehicleId,
-          lat: vehicle.lat,
-          lon: vehicle.lon,
-          speedMs: vehicle.speedMs,
-          headingDeg: vehicle.headingDeg,
-          accuracyM: vehicle.accuracyM,
-          ts: vehicle.tsMs,
-          connectionId: vehicle.connectionId,
-          source: vehicle.source,
-          expiresAt: vehicle.expiresAt,
-          brakeState: vehicle.brakeState,
-        },
-      }),
-    );
+    const table = this.requireTable("vehiclesTable");
+    const previous = await this.getVehicle(vehicle.vehicleId);
+    const tile = tileForPoint(vehicle).id;
+    const item = {
+      vehicleId: vehicle.vehicleId, lat: vehicle.lat, lon: vehicle.lon,
+      speedMs: vehicle.speedMs, headingDeg: vehicle.headingDeg, accuracyM: vehicle.accuracyM,
+      ts: vehicle.tsMs, connectionId: vehicle.connectionId, source: vehicle.source,
+      expiresAt: vehicle.expiresAt, brakeState: vehicle.brakeState,
+    };
+    await this.doc.send(new PutCommand({
+      TableName: table, Item: { ...item, pk: "VEHICLE#" + vehicle.vehicleId, sk: "CURRENT" },
+    }));
+    await this.doc.send(new PutCommand({
+      TableName: table, Item: { ...item, pk: "TILE#" + tile, sk: vehicleSortKey(vehicle.vehicleId) },
+    }));
+    if (previous !== null && tileForPoint(previous).id !== tile) {
+      await this.doc.send(new DeleteCommand({ TableName: table, Key: {
+        pk: "TILE#" + tileForPoint(previous).id, sk: vehicleSortKey(vehicle.vehicleId),
+      } }));
+    }
   }
 
   async getVehicle(vehicleId: string): Promise<StoredVehicle | null> {
-    const out = await this.doc.send(
-      new GetCommand({
-        TableName: this.requireTable("vehiclesTable"),
-        Key: { pk: CONVOY_REGION_PK, sk: vehicleSortKey(vehicleId) },
-      }),
-    );
+    const out = await this.doc.send(new GetCommand({
+      TableName: this.requireTable("vehiclesTable"),
+      Key: { pk: "VEHICLE#" + vehicleId, sk: "CURRENT" },
+      ConsistentRead: true,
+    }));
     return isRecord(out.Item) ? toStoredVehicle(out.Item) : null;
   }
 
-  async listVehicles(): Promise<StoredVehicle[]> {
-    const vehicles: StoredVehicle[] = [];
-    let exclusiveStartKey: Record<string, unknown> | undefined;
-    const tableName = this.requireTable("vehiclesTable");
-
-    do {
-      const out = await this.doc.send(
-        new QueryCommand({
-          TableName: tableName,
+  private async queryTiles(table: string, center: LatLon, radiusM: number, prefix: string) {
+    const results: Record<string, unknown>[] = [];
+    await Promise.all(tilesAroundPoint(center, radiusM).map(async (tile) => {
+      let cursor: Record<string, unknown> | undefined;
+      do {
+        const out = await this.doc.send(new QueryCommand({
+          TableName: table,
           KeyConditionExpression: "pk = :pk AND begins_with(sk, :prefix)",
-          ExpressionAttributeValues: {
-            ":pk": CONVOY_REGION_PK,
-            ":prefix": VEHICLE_SK_PREFIX,
-          },
-          ...(exclusiveStartKey !== undefined ? { ExclusiveStartKey: exclusiveStartKey } : {}),
-        }),
-      );
-      for (const item of out.Items ?? []) {
-        if (isRecord(item)) vehicles.push(toStoredVehicle(item));
-      }
-      exclusiveStartKey = out.LastEvaluatedKey as Record<string, unknown> | undefined;
-    } while (exclusiveStartKey !== undefined);
+          ExpressionAttributeValues: { ":pk": "TILE#" + tile.id, ":prefix": prefix },
+          ...(cursor === undefined ? {} : { ExclusiveStartKey: cursor }),
+        }));
+        for (const item of out.Items ?? []) if (isRecord(item)) results.push(item);
+        cursor = out.LastEvaluatedKey as Record<string, unknown> | undefined;
+      } while (cursor !== undefined);
+    }));
+    return results;
+  }
 
-    return vehicles;
+  async listVehicles(center: LatLon = CITY.center, radiusM = CONVOY_HAZARD_RADIUS_M): Promise<StoredVehicle[]> {
+    const items = await this.queryTiles(this.requireTable("vehiclesTable"), center, radiusM, VEHICLE_SK_PREFIX);
+    const latest = new Map<string, StoredVehicle>();
+    for (const vehicle of items.map(toStoredVehicle)) {
+      const previous = latest.get(vehicle.vehicleId);
+      if (previous === undefined || vehicle.tsMs > previous.tsMs) latest.set(vehicle.vehicleId, vehicle);
+    }
+    return [...latest.values()];
   }
 
   async deleteVehicle(vehicleId: string): Promise<void> {
-    await this.doc.send(
-      new DeleteCommand({
-        TableName: this.requireTable("vehiclesTable"),
-        Key: { pk: CONVOY_REGION_PK, sk: vehicleSortKey(vehicleId) },
-      }),
-    );
+    const table = this.requireTable("vehiclesTable");
+    const vehicle = await this.getVehicle(vehicleId);
+    if (vehicle === null) return;
+    await this.doc.send(new DeleteCommand({ TableName: table, Key: {
+      pk: "TILE#" + tileForPoint(vehicle).id, sk: vehicleSortKey(vehicleId),
+    } }));
+    await this.doc.send(new DeleteCommand({ TableName: table, Key: { pk: "VEHICLE#" + vehicleId, sk: "CURRENT" } }));
   }
 
   async putHazard(hazard: HazardRecord): Promise<void> {
-    await this.doc.send(
-      new PutCommand({
-        TableName: this.requireTable("hazardsTable"),
-        Item: {
-          pk: CONVOY_REGION_PK,
-          sk: hazardSortKey(hazard.tsMs, hazard.id),
-          id: hazard.id,
-          type: hazard.type,
-          lat: hazard.lat,
-          lon: hazard.lon,
-          headingDeg: hazard.headingDeg ?? null,
-          source: hazard.source,
-          ts: hazard.tsMs,
-          expiresAt: hazard.expiresAt,
-        },
-      }),
-    );
+    await this.doc.send(new PutCommand({
+      TableName: this.requireTable("hazardsTable"),
+      Item: {
+        pk: "TILE#" + tileForPoint(hazard).id, sk: hazardSortKey(hazard.tsMs, hazard.id),
+        id: hazard.id, type: hazard.type, lat: hazard.lat, lon: hazard.lon,
+        headingDeg: hazard.headingDeg ?? null, source: hazard.source, ts: hazard.tsMs,
+        expiresAt: hazard.expiresAt,
+      },
+    }));
   }
 
-  async listActiveHazards(nowEpochSeconds: number): Promise<HazardRecord[]> {
-    const hazards: HazardRecord[] = [];
-    let exclusiveStartKey: Record<string, unknown> | undefined;
-    const tableName = this.requireTable("hazardsTable");
-
-    do {
-      const out = await this.doc.send(
-        new QueryCommand({
-          TableName: tableName,
-          KeyConditionExpression: "pk = :pk AND begins_with(sk, :prefix)",
-          ExpressionAttributeValues: {
-            ":pk": CONVOY_REGION_PK,
-            ":prefix": HAZARD_SK_PREFIX,
-          },
-          ...(exclusiveStartKey !== undefined ? { ExclusiveStartKey: exclusiveStartKey } : {}),
-        }),
-      );
-      for (const item of out.Items ?? []) {
-        if (!isRecord(item)) continue;
-        const record = toHazardRecord(item);
-        if (record.expiresAt > nowEpochSeconds) {
-          hazards.push(record);
-        }
-      }
-      exclusiveStartKey = out.LastEvaluatedKey as Record<string, unknown> | undefined;
-    } while (exclusiveStartKey !== undefined);
-
-    return hazards;
+  async listActiveHazards(nowEpochSeconds: number, center: LatLon = CITY.center, radiusM = CONVOY_HAZARD_RADIUS_M): Promise<HazardRecord[]> {
+    const items = await this.queryTiles(this.requireTable("hazardsTable"), center, radiusM, HAZARD_SK_PREFIX);
+    return items.map(toHazardRecord).filter((hazard) => hazard.expiresAt > nowEpochSeconds);
   }
 
   async putEvent(event: StoredConvoyEvent): Promise<void> {
@@ -387,7 +360,7 @@ export class DynamoConvoyRepository implements ConvoyRepository {
       new PutCommand({
         TableName: this.requireTable("eventsTable"),
         Item: {
-          pk: CONVOY_REGION_PK,
+          pk: "TILE#" + tileForPoint(event).id,
           sk: eventSortKey(event.tsMs, event.id),
           id: event.id,
           kind: event.kind,

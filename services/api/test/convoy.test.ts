@@ -95,8 +95,8 @@ describe("convoy WebSocket pos handler", () => {
       makeWsEvent("c1", {
         action: "pos",
         vehicleId: "v1",
-        lat: 28.6139,
-        lon: 77.209,
+        lat: 51.5,
+        lon: -0.12,
         speedMs: 10,
         headingDeg: 90,
         accuracyM: 5,
@@ -358,6 +358,7 @@ describe("convoy hazards (WebSocket and HTTP)", () => {
         speedMs: 18,
         headingDeg: 90,
         accuracyM: 5,
+        source: "SIM",
       }),
     );
     // Vehicle moving away (eastbound past hazard at +900 m)
@@ -370,6 +371,7 @@ describe("convoy hazards (WebSocket and HTTP)", () => {
         speedMs: 18,
         headingDeg: 90,
         accuracyM: 5,
+        source: "SIM",
       }),
     );
     publisher.clear();

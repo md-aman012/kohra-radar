@@ -6,6 +6,7 @@ export interface RefreshForecastDeps {
   repo: FogRepository;
   now: () => number;
   fetchForecast: (nowMs: number) => Promise<StoredForecast>;
+  tileId?: string;
   logger?: Pick<Console, "log" | "error">;
 }
 
@@ -23,7 +24,7 @@ export function createRefreshForecastHandler(deps: RefreshForecastDeps) {
     try {
       // A failed fetch throws before putForecast, so the previous forecast is preserved.
       const forecast = await deps.fetchForecast(nowMs);
-      await deps.repo.putForecast(forecast);
+      await deps.repo.putForecast(forecast, deps.tileId);
       logger.log(
         JSON.stringify({
           event: "forecast_refreshed",

@@ -10,7 +10,8 @@ export type Lang = "en" | "hi";
 
 export const EN = {
   appName: "Kohra Radar",
-  cityLine: "Patna, Bihar",
+  cityLine: "India · local visibility",
+  tileHint: "The fog map follows the centre of your view. Use the location button to find your area.",
   languageButton: "हिंदी",
   switchLanguageAria: "Switch language to Hindi",
 
@@ -28,7 +29,7 @@ export const EN = {
     "No live reports yet — the map shows the Open-Meteo forecast prior. Be the first to report visibility.",
   liveEmptyNoForecast:
     "No live reports or forecast yet — the map shows a cautious flat prior. Be the first to report visibility.",
-  mapAria: "Interactive fog visibility map of Patna. Tap a cell for details.",
+  mapAria: "Interactive fog visibility map. Tap a cell for details.",
   devBasemapNotice:
     "Development basemap: public MapLibre demo tiles. Deployed builds use Amazon Location.",
   noBasemapNotice:
@@ -115,8 +116,8 @@ export const EN = {
     "Your device couldn't get a location fix. Move to an open spot and try again.",
   geoTimeoutTitle: "Location timed out",
   geoTimeoutBody: "Getting your location took too long. Try again from an open spot.",
-  geoOutsideTitle: "You seem to be outside Patna",
-  geoOutsideBody: "Kohra Radar covers Patna city only. Reports must be made from inside the city.",
+  geoOutsideTitle: "Outside the coverage area",
+  geoOutsideBody: "Reports are available within the India coverage area.",
   reportOfflineTitle: "You're offline",
   reportOfflineBody: "Connect to the internet to report what you can see.",
   locationFound: "Location found · accurate to about {acc}",
@@ -136,7 +137,7 @@ export const EN = {
   confirmButton: "Confirm & submit",
   submitting: "Sending…",
   submitErrorNetwork: "Couldn't send your report. Check your connection and try again.",
-  submitErrorOutside: "Your location is outside Patna, so this report can't be used.",
+  submitErrorOutside: "Your location is outside the India coverage area.",
   submitErrorLandmark: "A landmark was too far from your location. Please try again.",
   submitErrorGeneric: "The report couldn't be saved. Please try again.",
   simViewNote: "You're viewing simulated data. Your report will be added to the Live map.",
@@ -166,7 +167,7 @@ export const EN = {
   convoyGpsLabel: "GPS ±{acc}",
   convoyGpsWaiting: "GPS waiting…",
   convoyGpsDenied: "GPS blocked",
-  convoyGpsOutside: "Outside Patna region",
+  convoyGpsOutside: "Outside India coverage area",
   convoyFogLabel: "Vis p10 ~{vis}",
   convoyFogUnknown: "Fog unknown",
   convoyVoiceOn: "Voice on",
@@ -216,7 +217,8 @@ export type MessageKey = keyof typeof EN;
 
 export const HI: Record<MessageKey, string> = {
   appName: "Kohra Radar",
-  cityLine: "पटना, बिहार",
+  cityLine: "भारत · स्थानीय दृश्यता",
+  tileHint: "मैप का केंद्र बदलने पर स्थानीय कोहरा डेटा बदलता है। अपनी जगह के लिए लोकेशन बटन दबाएँ।",
   languageButton: "English",
   switchLanguageAria: "भाषा बदलकर अंग्रेज़ी करें",
 
@@ -234,7 +236,7 @@ export const HI: Record<MessageKey, string> = {
     "अभी कोई लाइव रिपोर्ट नहीं — मैप Open-Meteo के मौसम पूर्वानुमान पर आधारित है। विज़िबिलिटी की पहली रिपोर्ट आप दें।",
   liveEmptyNoForecast:
     "अभी न कोई लाइव रिपोर्ट है न मौसम पूर्वानुमान — मैप एक सतर्क सामान्य पूर्व-धारणा दिखा रहा है। विज़िबिलिटी की पहली रिपोर्ट आप दें।",
-  mapAria: "पटना का इंटरैक्टिव विज़िबिलिटी मैप। विवरण के लिए सेल पर टैप करें।",
+  mapAria: "इंटरैक्टिव विज़िबिलिटी मैप। विवरण के लिए सेल पर टैप करें।",
   devBasemapNotice:
     "डेवलपमेंट बेसमैप: सार्वजनिक MapLibre डेमो टाइल्स। तैनात बिल्ड Amazon Location का उपयोग करते हैं।",
   noBasemapNotice:
@@ -317,8 +319,8 @@ export const HI: Record<MessageKey, string> = {
   geoUnavailableBody: "डिवाइस आपकी लोकेशन का पता नहीं लगा सका। खुले स्थान पर जाकर फिर कोशिश करें।",
   geoTimeoutTitle: "लोकेशन में बहुत समय लगा",
   geoTimeoutBody: "लोकेशन लेने में बहुत समय लग गया। खुले स्थान से फिर कोशिश करें।",
-  geoOutsideTitle: "आप पटना के बाहर लगते हैं",
-  geoOutsideBody: "कोहरा रडार अभी केवल पटना शहर के लिए है। रिपोर्ट शहर के अंदर से ही दी जा सकती है।",
+  geoOutsideTitle: "आप सेवा क्षेत्र के बाहर हैं",
+  geoOutsideBody: "रिपोर्ट भारत के कवरेज क्षेत्र में उपलब्ध हैं।",
   reportOfflineTitle: "आप ऑफ़लाइन हैं",
   reportOfflineBody: "आपको क्या दिख रहा है बताने के लिए इंटरनेट से जुड़ें।",
   locationFound: "लोकेशन मिल गई · लगभग {acc} तक सटीक",
@@ -336,7 +338,7 @@ export const HI: Record<MessageKey, string> = {
   confirmButton: "पुष्टि करें और भेजें",
   submitting: "भेजा जा रहा है…",
   submitErrorNetwork: "रिपोर्ट नहीं भेजी जा सकी। कनेक्शन जांचें और फिर कोशिश करें।",
-  submitErrorOutside: "आपकी लोकेशन पटना के बाहर है, इसलिए यह रिपोर्ट उपयोग नहीं हो सकती।",
+  submitErrorOutside: "आपकी लोकेशन भारत के कवरेज क्षेत्र के बाहर है।",
   submitErrorLandmark: "एक लैंडमार्क आपकी लोकेशन से बहुत दूर था। कृपया फिर कोशिश करें।",
   submitErrorGeneric: "रिपोर्ट सेव नहीं हो सकी। कृपया फिर कोशिश करें।",
   simViewNote: "आप सिम्युलेटेड डेटा देख रहे हैं। आपकी रिपोर्ट लाइव मैप में जुड़ेगी।",
@@ -366,7 +368,7 @@ export const HI: Record<MessageKey, string> = {
   convoyGpsLabel: "GPS ±{acc}",
   convoyGpsWaiting: "GPS की प्रतीक्षा…",
   convoyGpsDenied: "GPS अनुमति बंद",
-  convoyGpsOutside: "पटना क्षेत्र के बाहर",
+  convoyGpsOutside: "भारत के कवरेज क्षेत्र के बाहर",
   convoyFogLabel: "दृश्यता p10 ~{vis}",
   convoyFogUnknown: "कोहरा अज्ञात",
   convoyVoiceOn: "आवाज़ चालू",

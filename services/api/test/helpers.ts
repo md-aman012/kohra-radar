@@ -1,4 +1,4 @@
-import type { FusionReport, Source } from "@kohra/core";
+import { tileForPoint, type FusionReport, type Source } from "@kohra/core";
 import type { FogRepository, StoredForecast, StoredReport } from "../src/lib/repository.js";
 
 export const NOW = Date.UTC(2026, 11, 18, 12, 0, 0);
@@ -19,10 +19,11 @@ export class InMemoryFogRepository implements FogRepository {
     this.reports.set(`${report.source}:${report.id}`, { report, ttlEpochSeconds });
   }
 
-  async listReportsSince(source: Source, sinceObservedAtMs: number): Promise<FusionReport[]> {
+  async listReportsSince(source: Source, sinceObservedAtMs: number, tileId?: string): Promise<FusionReport[]> {
     return [...this.reports.values()]
       .filter(
-        (entry) => entry.report.source === source && entry.report.observedAtMs >= sinceObservedAtMs,
+        (entry) => entry.report.source === source && entry.report.observedAtMs >= sinceObservedAtMs &&
+          (tileId === undefined || tileForPoint(entry.report).id === tileId),
       )
       .sort(
         (a, b) =>

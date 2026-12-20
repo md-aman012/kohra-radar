@@ -150,7 +150,7 @@ export function createOnPositionHandler(deps: PositionDeps) {
       // Fetch previous vehicle state (for brake detection), region list, and fog cell in parallel.
       const [prevVehicle, allVehicles, fogCell] = await Promise.all([
         deps.repo.getVehicle(msg.vehicleId),
-        deps.repo.listVehicles(),
+        deps.repo.listVehicles({ lat: msg.lat, lon: msg.lon }, Math.max(msg.radiusM, CONVOY_BRAKE_ALERT_RADIUS_M)),
         deps.fogCache.getFogForPosition({ lat: msg.lat, lon: msg.lon }, msg.source, startMs),
       ]);
 
@@ -198,7 +198,7 @@ export function createOnPositionHandler(deps: PositionDeps) {
       let hasCriticalNearMiss = false;
 
       for (const other of allVehicles) {
-        if (other.vehicleId === msg.vehicleId) continue;
+        if (other.vehicleId === msg.vehicleId || other.source !== msg.source) continue;
         if (other.expiresAt <= nowEpochS) continue;
         if (startMs - other.tsMs > CONVOY_MAX_VEHICLE_AGE_MS) continue;
 

@@ -625,8 +625,10 @@ of hiding it. These are the limits you should know before trusting anything on t
   model. Coverage already falls below 80% in the sharp-gradient scenarios (73-78%), so
   intervals can be overconfident where fog edges are sharp; real forecast error, human error
   and GPS error are not in that table.
-- **Single-city scope.** The app covers Patna only (one bounding box, one landmark list, one
-  table, one partition per source). There are no accounts, no authentication and no push
+- **Greater Patna scope.** The app covers Patna and surrounding areas in one bounding box
+  (25.45–25.75° N, 84.90–85.35° E). The landmark list covers the original city area, so
+  reports farther out may use generic visibility bands. The wider 24x24 grid has coarser
+  cells. Storage still uses one table and one partition per source. There are no accounts, no authentication and no push
   notifications. The device identity is a random ID in `localStorage`, so clearing the
   browser resets it. Per-device rate limiting is not implemented (see the implementation
   notes above); the only abuse control is API Gateway throttling at 50 burst / 20 req/s. The
@@ -714,3 +716,14 @@ npm run dev -w @kohra/web   # needs web/.env with VITE_API_URL and VITE_MAP_STYL
 - [DEPLOY.md](DEPLOY.md) - deploy the backend, Amplify Hosting and SIM demo data; budget
   alert; troubleshooting.
 - [DEMO.md](DEMO.md) - 3-minute video shot list, exact narration and recording checklist.
+# Pan India coverage
+
+The map and Convoy Guard now use local geographic tiles across the India coverage
+envelope. Use the map's location button or pan to another area. Reports outside
+the original Patna landmark dataset use generic visibility bands. The coverage
+envelope is a rectangle and includes some neighbouring territory and sea.
+
+See [Pan India implementation notes](docs/pan-india.md) for data layout, forecast
+behaviour and deployment considerations. The older sections below describe the
+original Patna prototype where indicated.
+

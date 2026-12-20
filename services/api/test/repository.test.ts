@@ -15,6 +15,7 @@ import {
   type StoredReport,
 } from "../src/lib/repository.js";
 import { NOW } from "./helpers.js";
+import { tileForPoint } from "@kohra/core";
 
 type SentCommand = PutCommand | QueryCommand | GetCommand;
 
@@ -91,7 +92,7 @@ describe("DynamoFogRepository command mapping", () => {
     const input = (command as PutCommand).input;
     expect(input.TableName).toBe("KohraTable");
     expect(input.Item).toEqual({
-      pk: "REPORT#LIVE",
+      pk: "REPORT#LIVE#" + tileForPoint(REPORT).id,
       sk: `${NOW}#report-1`,
       id: "report-1",
       source: "LIVE",
