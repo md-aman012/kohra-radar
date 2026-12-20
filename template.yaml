@@ -240,6 +240,494 @@ Resources:
       LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-refresh-forecast"
       RetentionInDays: 14
 
+  # ---------------------------------------------------------------------------
+  # Part 2: Convoy Guard (WebSocket API + DynamoDB TTL tables + HTTP hazards)
+  # ---------------------------------------------------------------------------
+
+  ConvoyConnectionsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: connectionId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: connectionId
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+
+  ConvoyVehiclesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+        - AttributeName: sk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+        - AttributeName: sk
+          KeyType: RANGE
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+
+  ConvoyHazardsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+        - AttributeName: sk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+        - AttributeName: sk
+          KeyType: RANGE
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+
+  ConvoyEventsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+        - AttributeName: sk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+        - AttributeName: sk
+          KeyType: RANGE
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+
+  ConvoyWebSocketApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Sub "${AWS::StackName}-convoy-ws"
+      ProtocolType: WEBSOCKET
+      RouteSelectionExpression: "$request.body.action"
+
+  ConvoyConnectFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-convoy-connect"
+      Description: WebSocket $connect handler for Convoy Guard
+      CodeUri: services/api/src/
+      Handler: connect.handler
+      Environment:
+        Variables:
+          CONNECTIONS_TABLE: !Ref ConvoyConnectionsTable
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:PutItem
+              Resource: !GetAtt ConvoyConnectionsTable.Arn
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Sourcemap: false
+        Target: es2022
+        EntryPoints:
+          - handlers/convoy/connect.ts
+
+  ConvoyDisconnectFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-convoy-disconnect"
+      Description: WebSocket $disconnect handler for Convoy Guard
+      CodeUri: services/api/src/
+      Handler: disconnect.handler
+      Environment:
+        Variables:
+          CONNECTIONS_TABLE: !Ref ConvoyConnectionsTable
+          VEHICLES_TABLE: !Ref ConvoyVehiclesTable
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:GetItem
+                - dynamodb:DeleteItem
+              Resource: !GetAtt ConvoyConnectionsTable.Arn
+            - Effect: Allow
+              Action:
+                - dynamodb:DeleteItem
+              Resource: !GetAtt ConvoyVehiclesTable.Arn
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Sourcemap: false
+        Target: es2022
+        EntryPoints:
+          - handlers/convoy/disconnect.ts
+
+  ConvoyPositionFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-convoy-pos"
+      Description: WebSocket pos handler - upsert, neighbours, fog-aware risk, brake push
+      CodeUri: services/api/src/
+      Handler: on-position.handler
+      Environment:
+        Variables:
+          CONNECTIONS_TABLE: !Ref ConvoyConnectionsTable
+          VEHICLES_TABLE: !Ref ConvoyVehiclesTable
+          EVENTS_TABLE: !Ref ConvoyEventsTable
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:GetItem
+                - dynamodb:UpdateItem
+                - dynamodb:DeleteItem
+              Resource: !GetAtt ConvoyConnectionsTable.Arn
+            - Effect: Allow
+              Action:
+                - dynamodb:GetItem
+                - dynamodb:PutItem
+                - dynamodb:Query
+                - dynamodb:DeleteItem
+              Resource: !GetAtt ConvoyVehiclesTable.Arn
+            - Effect: Allow
+              Action:
+                - dynamodb:PutItem
+              Resource: !GetAtt ConvoyEventsTable.Arn
+            - Effect: Allow
+              Action:
+                - dynamodb:Query
+                - dynamodb:GetItem
+              Resource: !GetAtt KohraTable.Arn
+            - Effect: Allow
+              Action:
+                - execute-api:ManageConnections
+              Resource: !Sub "arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${ConvoyWebSocketApi}/*"
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Sourcemap: false
+        Target: es2022
+        EntryPoints:
+          - handlers/convoy/on-position.ts
+
+  ConvoyHazardFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-convoy-hazard"
+      Description: WebSocket hazard handler - persist and push to approaching vehicles
+      CodeUri: services/api/src/
+      Handler: on-hazard.handler
+      Environment:
+        Variables:
+          CONNECTIONS_TABLE: !Ref ConvoyConnectionsTable
+          VEHICLES_TABLE: !Ref ConvoyVehiclesTable
+          HAZARDS_TABLE: !Ref ConvoyHazardsTable
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:DeleteItem
+              Resource: !GetAtt ConvoyConnectionsTable.Arn
+            - Effect: Allow
+              Action:
+                - dynamodb:Query
+                - dynamodb:DeleteItem
+              Resource: !GetAtt ConvoyVehiclesTable.Arn
+            - Effect: Allow
+              Action:
+                - dynamodb:PutItem
+              Resource: !GetAtt ConvoyHazardsTable.Arn
+            - Effect: Allow
+              Action:
+                - execute-api:ManageConnections
+              Resource: !Sub "arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${ConvoyWebSocketApi}/*"
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Sourcemap: false
+        Target: es2022
+        EntryPoints:
+          - handlers/convoy/on-hazard.ts
+
+  ConvoyPingFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-convoy-ping"
+      Description: WebSocket ping heartbeat handler for Convoy Guard
+      CodeUri: services/api/src/
+      Handler: ping.handler
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - execute-api:ManageConnections
+              Resource: !Sub "arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${ConvoyWebSocketApi}/*"
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Sourcemap: false
+        Target: es2022
+        EntryPoints:
+          - handlers/convoy/ping.ts
+
+  ListHazardsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-list-hazards"
+      Description: GET /v1/hazards - list active Convoy Guard hazards near a point
+      CodeUri: services/api/src/
+      Handler: list-hazards.handler
+      Environment:
+        Variables:
+          HAZARDS_TABLE: !Ref ConvoyHazardsTable
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:Query
+              Resource: !GetAtt ConvoyHazardsTable.Arn
+      Events:
+        ListHazards:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref KohraHttpApi
+            Path: /v1/hazards
+            Method: GET
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Sourcemap: false
+        Target: es2022
+        EntryPoints:
+          - handlers/convoy/list-hazards.ts
+
+  PostHazardFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-post-hazard"
+      Description: POST /v1/hazards - record a Convoy Guard hazard over HTTP
+      CodeUri: services/api/src/
+      Handler: post-hazard.handler
+      Environment:
+        Variables:
+          HAZARDS_TABLE: !Ref ConvoyHazardsTable
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:PutItem
+              Resource: !GetAtt ConvoyHazardsTable.Arn
+      Events:
+        PostHazard:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref KohraHttpApi
+            Path: /v1/hazards
+            Method: POST
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Sourcemap: false
+        Target: es2022
+        EntryPoints:
+          - handlers/convoy/post-hazard.ts
+
+  ConvoyConnectPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref ConvoyConnectFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub "arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${ConvoyWebSocketApi}/*/$connect"
+
+  ConvoyDisconnectPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref ConvoyDisconnectFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub "arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${ConvoyWebSocketApi}/*/$disconnect"
+
+  ConvoyPositionPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref ConvoyPositionFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub "arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${ConvoyWebSocketApi}/*/pos"
+
+  ConvoyHazardPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref ConvoyHazardFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub "arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${ConvoyWebSocketApi}/*/hazard"
+
+  ConvoyPingPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref ConvoyPingFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub "arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${ConvoyWebSocketApi}/*/ping"
+
+  ConvoyConnectIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref ConvoyWebSocketApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !Sub "arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${ConvoyConnectFunction.Arn}/invocations"
+
+  ConvoyDisconnectIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref ConvoyWebSocketApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !Sub "arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${ConvoyDisconnectFunction.Arn}/invocations"
+
+  ConvoyPositionIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref ConvoyWebSocketApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !Sub "arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${ConvoyPositionFunction.Arn}/invocations"
+
+  ConvoyHazardIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref ConvoyWebSocketApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !Sub "arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${ConvoyHazardFunction.Arn}/invocations"
+
+  ConvoyPingIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref ConvoyWebSocketApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !Sub "arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${ConvoyPingFunction.Arn}/invocations"
+
+  ConvoyConnectRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref ConvoyWebSocketApi
+      RouteKey: $connect
+      AuthorizationType: NONE
+      Target: !Sub "integrations/${ConvoyConnectIntegration}"
+
+  ConvoyDisconnectRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref ConvoyWebSocketApi
+      RouteKey: $disconnect
+      AuthorizationType: NONE
+      Target: !Sub "integrations/${ConvoyDisconnectIntegration}"
+
+  ConvoyPositionRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref ConvoyWebSocketApi
+      RouteKey: pos
+      AuthorizationType: NONE
+      Target: !Sub "integrations/${ConvoyPositionIntegration}"
+
+  ConvoyHazardRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref ConvoyWebSocketApi
+      RouteKey: hazard
+      AuthorizationType: NONE
+      Target: !Sub "integrations/${ConvoyHazardIntegration}"
+
+  ConvoyPingRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref ConvoyWebSocketApi
+      RouteKey: ping
+      AuthorizationType: NONE
+      Target: !Sub "integrations/${ConvoyPingIntegration}"
+
+  ConvoyWebSocketDeployment:
+    Type: AWS::ApiGatewayV2::Deployment
+    DependsOn:
+      - ConvoyConnectRoute
+      - ConvoyDisconnectRoute
+      - ConvoyPositionRoute
+      - ConvoyHazardRoute
+      - ConvoyPingRoute
+    Properties:
+      ApiId: !Ref ConvoyWebSocketApi
+
+  ConvoyWebSocketStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref ConvoyWebSocketApi
+      DeploymentId: !Ref ConvoyWebSocketDeployment
+      StageName: prod
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 50
+        ThrottlingRateLimit: 20
+
+  ConvoyConnectLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-convoy-connect"
+      RetentionInDays: 14
+
+  ConvoyDisconnectLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-convoy-disconnect"
+      RetentionInDays: 14
+
+  ConvoyPositionLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-convoy-pos"
+      RetentionInDays: 14
+
+  ConvoyHazardLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-convoy-hazard"
+      RetentionInDays: 14
+
+  ConvoyPingLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-convoy-ping"
+      RetentionInDays: 14
+
+  ListHazardsLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-list-hazards"
+      RetentionInDays: 14
+
+  PostHazardLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-post-hazard"
+      RetentionInDays: 14
+
 Outputs:
   ApiUrl:
     Description: Base URL of the Kohra Radar HTTP API
@@ -258,3 +746,18 @@ Outputs:
   ForecastRefreshRuleName:
     Description: EventBridge rule that triggers the 30-minute forecast refresh
     Value: !Ref ForecastRefreshRule
+  ConvoyWsUrl:
+    Description: WebSocket endpoint for Convoy Guard (wss://...)
+    Value: !Sub "wss://${ConvoyWebSocketApi}.execute-api.${AWS::Region}.amazonaws.com/prod"
+  ConvoyConnectionsTableName:
+    Description: DynamoDB table for active WebSocket connections (TTL 2 h)
+    Value: !Ref ConvoyConnectionsTable
+  ConvoyVehiclesTableName:
+    Description: DynamoDB table for live vehicle positions (TTL 60 s)
+    Value: !Ref ConvoyVehiclesTable
+  ConvoyHazardsTableName:
+    Description: DynamoDB table for reported road hazards (TTL 30 min)
+    Value: !Ref ConvoyHazardsTable
+  ConvoyEventsTableName:
+    Description: DynamoDB table for brake and near-miss events (TTL 2 h)
+    Value: !Ref ConvoyEventsTable

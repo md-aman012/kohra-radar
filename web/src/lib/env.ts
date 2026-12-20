@@ -13,12 +13,14 @@ export const MAPLIBRE_DEMO_STYLE_URL = "https://demotiles.maplibre.org/style.jso
 
 export interface WebConfig {
   apiUrl: string | null;
+  convoyWsUrl: string | null;
   mapStyleUrl: string | null;
   mapStyleIsDevFallback: boolean;
 }
 
 export interface WebEnv {
   readonly VITE_API_URL?: string;
+  readonly VITE_CONVOY_WS_URL?: string;
   readonly VITE_MAP_STYLE_URL?: string;
   readonly DEV?: boolean;
 }
@@ -26,6 +28,13 @@ export interface WebEnv {
 export function normalizeApiUrl(raw: string | null | undefined): string | null {
   const value = raw?.trim();
   if (!value) return null;
+  return value.replace(/\/+$/, "") || null;
+}
+
+export function normalizeWsUrl(raw: string | null | undefined): string | null {
+  const value = raw?.trim();
+  if (!value) return null;
+  if (!value.startsWith("wss://") && !value.startsWith("ws://")) return null;
   return value.replace(/\/+$/, "") || null;
 }
 
@@ -43,6 +52,7 @@ export function readWebConfig(env: WebEnv = import.meta.env): WebConfig {
   const style = resolveMapStyle(env.VITE_MAP_STYLE_URL, env.DEV === true);
   return {
     apiUrl: normalizeApiUrl(env.VITE_API_URL),
+    convoyWsUrl: normalizeWsUrl(env.VITE_CONVOY_WS_URL),
     mapStyleUrl: style.url,
     mapStyleIsDevFallback: style.isDevFallback,
   };
