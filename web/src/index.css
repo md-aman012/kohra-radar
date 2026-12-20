@@ -1279,3 +1279,386 @@ button:disabled {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Bottom tab bar + Convoy Guard (Part 2 dark high-contrast UI)        */
+/* ------------------------------------------------------------------ */
+
+.bottom-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: 0 0 auto;
+  border-top: 1px solid var(--border);
+  background: #070d18;
+  padding-bottom: var(--safe-bottom);
+}
+
+.bottom-tab {
+  min-height: 48px;
+  border: 0;
+  border-top: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.bottom-tab.is-active {
+  color: var(--accent);
+  border-top-color: var(--accent);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.convoy-screen {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  background: #050911;
+  color: #f8fafc;
+  overflow-y: auto;
+}
+
+.convoy-safety-wrap {
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.convoy-safety-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 24px 20px;
+  border-radius: 16px;
+  border: 2px solid #f59e0b;
+  background: #0f172a;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.convoy-safety-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(245, 158, 11, 0.18);
+  border: 2px solid #f59e0b;
+  color: #fcd34d;
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.convoy-safety-body {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #f8fafc;
+}
+
+.convoy-safety-limits {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #cbd5e1;
+}
+
+.convoy-safety-btn {
+  width: 100%;
+  min-height: 52px;
+  font-size: 1rem;
+}
+
+.convoy-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #1e293b;
+  background: #09101c;
+}
+
+.convoy-pill,
+.convoy-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+
+.convoy-pill-btn {
+  min-height: 36px;
+  margin-left: auto;
+}
+
+.convoy-pill-btn.is-on {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.16);
+  color: #bae6fd;
+}
+
+.convoy-conn-connected {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+}
+
+.convoy-conn-connecting,
+.convoy-conn-reconnecting {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.16);
+  color: #fde68a;
+}
+
+.convoy-conn-offline {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.18);
+  color: #fecaca;
+}
+
+.convoy-pill-sim {
+  border-color: #eab308;
+  background: rgba(234, 179, 8, 0.2);
+  color: #fde047;
+}
+
+.convoy-alert-banner {
+  margin: 8px 12px 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 2px solid #1e293b;
+  background: #0f172a;
+}
+
+.convoy-alert-banner.level-caution {
+  border-color: #facc15;
+  background: rgba(250, 204, 21, 0.14);
+}
+
+.convoy-alert-banner.level-warning {
+  border-color: #f97316;
+  background: rgba(249, 115, 22, 0.2);
+}
+
+.convoy-alert-banner.level-critical {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.26);
+}
+
+.convoy-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.convoy-alert-detail {
+  margin-top: 3px;
+  font-size: 0.88rem;
+  color: #f1f5f9;
+}
+
+.convoy-alert-clear {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.convoy-sim-chip {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #facc15;
+  color: #050911;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.convoy-radar-wrap {
+  position: relative;
+  flex: 1 1 250px;
+  min-height: 240px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.convoy-radar-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.convoy-speed-chip {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  background: rgba(9, 16, 28, 0.88);
+  font-size: 1rem;
+  font-weight: 800;
+  color: #7dd3fc;
+}
+
+.convoy-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 12px 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.16);
+  color: #fef3c7;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.convoy-toast-sent {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.16);
+  color: #d1fae5;
+}
+
+.convoy-undo-btn {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid #fde68a;
+  background: #f59e0b;
+  color: #050911;
+  font-weight: 800;
+}
+
+.convoy-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 12px 12px;
+  border-top: 1px solid #1e293b;
+  background: #09101c;
+}
+
+.convoy-controls-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+}
+
+.convoy-hazard-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.convoy-hazard-btn {
+  min-height: 48px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid #475569;
+  background: #172033;
+  color: #f8fafc;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.convoy-hazard-btn:hover {
+  border-color: #f97316;
+  background: #1e293b;
+}
+
+.convoy-utility-row {
+  display: flex;
+  gap: 8px;
+}
+
+.convoy-demo-btn {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #eab308;
+  background: rgba(234, 179, 8, 0.12);
+  color: #fde047;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.convoy-demo-btn.is-active {
+  background: #eab308;
+  color: #050911;
+}
+
+.convoy-debug-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #cbd5e1;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.convoy-debug-panel {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  background: #050911;
+  font-size: 0.75rem;
+  color: #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.convoy-debug-msg code {
+  word-break: break-all;
+  color: #7dd3fc;
+}
+
+.convoy-limits-note {
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.convoy-detail-card {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #1e293b;
+  background: #0f172a;
+  font-size: 0.8rem;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.convoy-why-list {
+  margin: 0;
+  padding-left: 18px;
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}

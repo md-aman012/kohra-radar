@@ -63,6 +63,7 @@ describe("readWebConfig", () => {
     });
     expect(config).toEqual({
       apiUrl: "https://api.example.test",
+      convoyWsUrl: null,
       mapStyleUrl: "https://maps.example.test/style?key=abc",
       mapStyleIsDevFallback: false,
     });
@@ -71,6 +72,7 @@ describe("readWebConfig", () => {
   it("reports missing configuration honestly", () => {
     expect(readWebConfig({ DEV: false })).toEqual({
       apiUrl: null,
+      convoyWsUrl: null,
       mapStyleUrl: null,
       mapStyleIsDevFallback: false,
     });
@@ -79,6 +81,7 @@ describe("readWebConfig", () => {
   it("uses the dev fallback style in dev when unset", () => {
     expect(readWebConfig({ DEV: true, VITE_API_URL: "http://localhost:8787" })).toEqual({
       apiUrl: "http://localhost:8787",
+      convoyWsUrl: null,
       mapStyleUrl: MAPLIBRE_DEMO_STYLE_URL,
       mapStyleIsDevFallback: true,
     });

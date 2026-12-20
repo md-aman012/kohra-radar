@@ -9,9 +9,12 @@ import type { ApiClientError } from "./lib/api.js";
 import { readWebConfig } from "./lib/env.js";
 import { elapsedMinutes } from "./lib/format.js";
 import { CellDrawer } from "./components/CellDrawer.js";
+import { ConvoyScreen } from "./components/ConvoyScreen.js";
 import { Legend } from "./components/Legend.js";
 import { MapView } from "./components/MapView.js";
 import { ReportFlow } from "./components/ReportFlow.js";
+
+type ActiveTab = "fog" | "convoy";
 
 const SKELETON_CELLS = Array.from({ length: 64 }, (_, index) => index);
 
@@ -68,6 +71,7 @@ export default function App() {
   const [reportOpen, setReportOpen] = useState(false);
   const [mapError, setMapError] = useState(false);
   const [mapKey, setMapKey] = useState(0);
+  const [activeTab, setActiveTab] = useState<ActiveTab>("fog");
 
   const { fog, source, status, error, refreshing, refreshError } = feed;
   const { refresh: refreshFog, switchSource: setFogSource } = feed;
@@ -186,115 +190,144 @@ export default function App() {
         </button>
       </header>
 
-      <div className="status-bar">
-        <div className="segmented" role="group" aria-label={t("sourceGroupLabel")}>
-          <button
-            type="button"
-            aria-pressed={source === "LIVE"}
-            onClick={() => handleSourceChange("LIVE")}
-          >
-            {t("sourceLive")}
-          </button>
-          <button
-            type="button"
-            aria-pressed={source === "SIM"}
-            onClick={() => handleSourceChange("SIM")}
-          >
-            {t("sourceSim")}
-          </button>
-        </div>
-        {isSim ? <span className="badge badge-sim">{t("simBadge")}</span> : null}
-        <div className="status-right">
-          {updatedLabel !== "" ? <span className="updated">{updatedLabel}</span> : null}
-          <button
-            type="button"
-            className="icon-button refresh-button"
-            onClick={refreshFog}
-            disabled={!online || refreshing}
-            aria-label={t("refreshAria")}
-            aria-busy={refreshing}
-          >
-            <svg
-              className={refreshing ? "icon spinning" : "icon"}
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
+      {activeTab === "fog" ? (
+        <>
+          <div className="status-bar">
+            <div className="segmented" role="group" aria-label={t("sourceGroupLabel")}>
+              <button
+                type="button"
+                aria-pressed={source === "LIVE"}
+                onClick={() => handleSourceChange("LIVE")}
+              >
+                {t("sourceLive")}
+              </button>
+              <button
+                type="button"
+                aria-pressed={source === "SIM"}
+                onClick={() => handleSourceChange("SIM")}
+              >
+                {t("sourceSim")}
+              </button>
+            </div>
+            {isSim ? <span className="badge badge-sim">{t("simBadge")}</span> : null}
+            <div className="status-right">
+              {updatedLabel !== "" ? <span className="updated">{updatedLabel}</span> : null}
+              <button
+                type="button"
+                className="icon-button refresh-button"
+                onClick={refreshFog}
+                disabled={!online || refreshing}
+                aria-label={t("refreshAria")}
+                aria-busy={refreshing}
+              >
+                <svg
+                  className={refreshing ? "icon spinning" : "icon"}
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v6h-6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          {isSim ? (
+            <div className="banner banner-sim" role="status">
+              {t("simBanner")}
+            </div>
+          ) : null}
+          {!online && fog !== null ? (
+            <div className="banner banner-offline" role="status">
+              {t("offlineBanner")}
+            </div>
+          ) : null}
+          {showLiveEmpty && fog !== null ? (
+            <div className="banner banner-info" role="status">
+              {fog.forecast.available ? t("liveEmpty") : t("liveEmptyNoForecast")}
+            </div>
+          ) : null}
+
+          <section className="map-stage" aria-busy={showSkeleton}>
+            {mapFailed ? (
+              <FogErrorCard error={status === "error" ? error : null} onRetry={refreshFog} />
+            ) : (
+              <>
+                <MapView
+                  key={mapKey}
+                  fog={fog}
+                  selectedCell={selectedCell}
+                  styleUrl={config.mapStyleUrl}
+                  ariaLabel={t("mapAria")}
+                  onSelectCell={handleSelectCell}
+                  onMapError={handleMapError}
+                />
+                {showSkeleton ? (
+                  <div className="map-skeleton" role="status" aria-label={t("loadingAria")}>
+                    <div className="map-skeleton-grid" aria-hidden="true">
+                      {SKELETON_CELLS.map((cell) => (
+                        <span className="map-skeleton-cell" key={cell} />
+                      ))}
+                    </div>
+                    <span className="map-skeleton-label">{t("loadingMap")}</span>
+                  </div>
+                ) : null}
+                {notices.length > 0 ? <div className="map-notices">{notices}</div> : null}
+              </>
+            )}
+          </section>
+
+          <footer className="app-footer">
+            <Legend />
+            <button
+              type="button"
+              className="primary report-button"
+              onClick={handleOpenReport}
+              disabled={config.apiUrl === null}
             >
-              <path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v6h-6" />
-            </svg>
-          </button>
-        </div>
-      </div>
+              {t("reportButton")}
+            </button>
+            <p className="attribution">
+              {FORECAST_ATTRIBUTION} · {LANDMARKS_ATTRIBUTION}
+            </p>
+          </footer>
+        </>
+      ) : (
+        <ConvoyScreen apiUrl={config.apiUrl} wsUrl={config.convoyWsUrl} online={online} />
+      )}
 
-      {isSim ? (
-        <div className="banner banner-sim" role="status">
-          {t("simBanner")}
-        </div>
-      ) : null}
-      {!online && fog !== null ? (
-        <div className="banner banner-offline" role="status">
-          {t("offlineBanner")}
-        </div>
-      ) : null}
-      {showLiveEmpty && fog !== null ? (
-        <div className="banner banner-info" role="status">
-          {fog.forecast.available ? t("liveEmpty") : t("liveEmptyNoForecast")}
-        </div>
-      ) : null}
-
-      <section className="map-stage" aria-busy={showSkeleton}>
-        {mapFailed ? (
-          <FogErrorCard error={status === "error" ? error : null} onRetry={refreshFog} />
-        ) : (
-          <>
-            <MapView
-              key={mapKey}
-              fog={fog}
-              selectedCell={selectedCell}
-              styleUrl={config.mapStyleUrl}
-              ariaLabel={t("mapAria")}
-              onSelectCell={handleSelectCell}
-              onMapError={handleMapError}
-            />
-            {showSkeleton ? (
-              <div className="map-skeleton" role="status" aria-label={t("loadingAria")}>
-                <div className="map-skeleton-grid" aria-hidden="true">
-                  {SKELETON_CELLS.map((cell) => (
-                    <span className="map-skeleton-cell" key={cell} />
-                  ))}
-                </div>
-                <span className="map-skeleton-label">{t("loadingMap")}</span>
-              </div>
-            ) : null}
-            {notices.length > 0 ? <div className="map-notices">{notices}</div> : null}
-          </>
-        )}
-      </section>
-
-      <footer className="app-footer">
-        <Legend />
+      <nav className="bottom-tabs" aria-label={t("tabsAria")}>
         <button
           type="button"
-          className="primary report-button"
-          onClick={handleOpenReport}
-          disabled={config.apiUrl === null}
+          className={activeTab === "fog" ? "bottom-tab is-active" : "bottom-tab"}
+          aria-current={activeTab === "fog" ? "page" : undefined}
+          onClick={() => setActiveTab("fog")}
         >
-          {t("reportButton")}
+          {t("tabFogMap")}
         </button>
-        <p className="attribution">
-          {FORECAST_ATTRIBUTION} · {LANDMARKS_ATTRIBUTION}
-        </p>
-      </footer>
+        <button
+          type="button"
+          className={activeTab === "convoy" ? "bottom-tab is-active" : "bottom-tab"}
+          aria-current={activeTab === "convoy" ? "page" : undefined}
+          onClick={() => {
+            setSelectedIndex(null);
+            setReportOpen(false);
+            setActiveTab("convoy");
+          }}
+        >
+          {t("tabConvoy")}
+        </button>
+      </nav>
 
-      {selectedCell !== null && fog !== null ? (
+      {activeTab === "fog" && selectedCell !== null && fog !== null ? (
         <CellDrawer cell={selectedCell} fog={fog} nowMs={nowMs} onClose={handleCloseDrawer} />
       ) : null}
 
-      {reportOpen && config.apiUrl !== null ? (
+      {activeTab === "fog" && reportOpen && config.apiUrl !== null ? (
         <ReportFlow
           apiUrl={config.apiUrl}
           online={online}
