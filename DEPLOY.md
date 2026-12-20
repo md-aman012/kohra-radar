@@ -554,6 +554,42 @@ Only do this if you want to remove the deployment:
 - The SAM CLI's managed S3 staging bucket (`resolve_s3`) and any budget you created are not
   part of the stack; review and remove them separately if you no longer need them.
 
+## 12. Part 2: Convoy Guard (WebSocket API, env & origin checks)
+
+The same `template.yaml` stack now also deploys:
+
+- **WebSocket API (`ConvoyWsUrl`):** `wss://<api-id>.execute-api.ap-south-1.amazonaws.com/prod`
+  with routes `$connect`, `$disconnect`, `pos`, `hazard`, and `ping`.
+- **DynamoDB TTL tables:** `ConvoyConnectionsTable` (2 h), `ConvoyVehiclesTable` (60 s),
+  `ConvoyHazardsTable` (30 min), `ConvoyEventsTable` (2 h).
+- **HTTP hazard routes on `KohraHttpApi`:** `GET /v1/hazards?lat&lon&radiusM`, `POST /v1/hazards`.
+
+When building `web/` for Amplify Hosting, set all three Vite variables:
+
+```powershell
+$env:VITE_API_URL = "https://<http-api-id>.execute-api.ap-south-1.amazonaws.com"
+$env:VITE_CONVOY_WS_URL = "wss://<ws-api-id>.execute-api.ap-south-1.amazonaws.com/prod"
+$env:VITE_MAP_STYLE_URL = "https://maps.geo.ap-south-1.amazonaws.com/maps/v0/maps/kohra-radar-map/style-descriptor?key=<API_KEY>"
+npm run build -w @kohra/web
+```
+
+**CORS & WebSocket origin note:** API Gateway HTTP API enforces `AllowedOrigins` on all HTTP routes (`/v1/fog`, `/v1/reports`, `/v1/landmarks`, `/v1/hazards`). API Gateway WebSocket APIs do not enforce CORS automatically; if you tighten access beyond the prototype, validate the `Origin` header inside the `$connect` Lambda against your Amplify domain and `http://localhost:5173`.
+
+**Budget guardrail:** Keep the monthly AWS Budget alert (step 10, e.g. USD 5 at 50%/80% actual) enabled. Convoy Guard stays within Free Tier for short demos, and TTL automatically removes position items after 60 s, hazards after 30 min, and connections/events after 2 h.
+
+**Live highway simulation against the deployed stack:**
+
+```powershell
+# Re-authenticate if your aws login session expired:
+aws login --profile kohra --region ap-south-1
+
+$env:AWS_PROFILE = "kohra"
+$env:AWS_REGION = "ap-south-1"
+npx tsx scripts/simulate-highway.ts `
+  --ws-url="wss://<ws-api-id>.execute-api.ap-south-1.amazonaws.com/prod" `
+  --scenario=brake --fog=thick --table="<KohraTable>" --duration-seconds=20
+```
+
 ## Troubleshooting
 
 | Symptom                                                             | Likely cause and fix                                                                                                                                                                                                                                 |

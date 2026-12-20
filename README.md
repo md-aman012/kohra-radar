@@ -15,60 +15,71 @@ Live fog-visibility map built from tiny crowd reports, for Patna, Bihar.
 - [x] Phase 0 - scaffold
 - [x] Phase 1 - shared core (geo, ladder, Bayesian fusion, tests)
 - [x] Phase 2 - Patna landmarks
-- [ ] Phase 3 - AWS backend (code, tests and SAM build verified locally; cloud deploy pending
-      AWS credentials)
-- [x] Phase 4 - simulation + evaluation (offline synthetic evaluation and SIM seeding
-      scripts verified locally; cloud seeding pending AWS credentials)
-- [x] Phase 5 - web app (map, report flow, drawer, EN/HI, verified locally against a
-      temporary mock API and the dev basemap; deployed API, Amazon Location tiles and
-      real-device GPS pending)
-- [ ] Phase 6 - ship (DEPLOY.md, DEMO.md, architecture diagram and limitations written;
-      cloud deployment, CORS lock, budget alert, SIM seeding and phone E2E pending AWS
-      credentials)
+- [x] Phase 3 - AWS backend (deployed to `ap-south-1`, HTTP API + DynamoDB + EventBridge + Location live)
+- [x] Phase 4 - simulation + evaluation (offline synthetic evaluation and SIM seeding verified)
+- [x] Phase 5 - web app (map, report flow, drawer, EN/HI, real Amazon Location tiles configured locally)
+- [x] Part 2 Phase A - Convoy Guard core (projection, relative state, TTC, fog-aware risk, brake detector, hazard relevance, alert dedupe)
+- [x] Part 2 Phase B - Convoy Guard realtime backend (WebSocket API + 4 TTL tables + HTTP hazards deployed to `ap-south-1` and smoke-tested live)
+- [x] Part 2 Phase C - Highway simulator (9 real WebSocket connections) + offline `eval-convoy` table
+- [x] Part 2 Phase D - Convoy Guard frontend (bottom tab bar, heading-up radar, alerts, voice, hazard buttons + undo, safety screen, demo mode)
+- [x] Part 2 Phase E - Fog link polish (confidence badge, reused prior-vs-posterior chart, risk "why" panel)
+- [x] Part 2 Phase F - Ship docs (unified architecture diagram, honest limitations, DEPLOY.md, DEMO.md) — Amplify Hosting, CORS lock, AWS Budget alert, and real-phone E2E remain manual post-deploy steps
 
 ## Architecture
 
 ```mermaid
 flowchart LR
   subgraph Client["Browser: phone or desktop"]
-    UI["Kohra Radar web app<br/>React 18 + MapLibre GL JS<br/>imports @kohra/core"]
+    UI["Kohra Radar web app<br/>React 18 + MapLibre GL JS + Radar Canvas<br/>imports @kohra/core"]
   end
 
   subgraph AWS["AWS, ap-south-1 Mumbai"]
     AMP["AWS Amplify Hosting<br/>serves static web/dist"]
     APIGW["Amazon API Gateway HTTP API<br/>CORS + throttling 50 burst / 20 req/s"]
-    POST["AWS Lambda submit-report<br/>arm64, 512 MB, 10 s<br/>validates + recomputes interval"]
-    FOG["AWS Lambda get-fog<br/>arm64, 512 MB, 15 s<br/>Bayesian fusion on 24x24 grid"]
-    LAND["AWS Lambda list-landmarks<br/>arm64, 512 MB, 10 s<br/>static Patna landmarks"]
-    REFRESH["AWS Lambda refresh-forecast<br/>arm64, 512 MB, 10 s"]
-    EB["Amazon EventBridge rule<br/>rate 30 minutes"]
-    DDB[("Amazon DynamoDB<br/>on-demand, TTL<br/>REPORT#LIVE, REPORT#SIM, FORECAST")]
-    LOC["Amazon Location Service<br/>map kohra-radar-map + API key<br/>geo:GetMap* only"]
-    CW["Amazon CloudWatch Logs<br/>14-day retention"]
+    WSAPI["Amazon API Gateway WebSocket API<br/>$connect, $disconnect, pos, hazard, ping"]
+    POST["Lambda submit-report<br/>arm64, 512 MB, 10 s"]
+    FOG["Lambda get-fog<br/>arm64, 512 MB, 15 s"]
+    LAND["Lambda list-landmarks<br/>arm64, 512 MB, 10 s"]
+    REFRESH["Lambda refresh-forecast<br/>arm64, 512 MB, 10 s"]
+    HZHTTP["Lambdas list/post-hazards<br/>GET/POST /v1/hazards"]
+    WSFN["Convoy WS Lambdas<br/>connect, disconnect, pos, hazard, ping<br/>PostToConnection + 410 cleanup"]
+    EB["EventBridge rule<br/>rate 30 minutes"]
+    DDB[("KohraTable (DynamoDB)<br/>TTL 3 h<br/>REPORT#LIVE, REPORT#SIM, FORECAST")]
+    CDDB[("Convoy DynamoDB tables (TTL)<br/>Connections 2h, Vehicles 60s<br/>Hazards 30m, Events 2h")]
+    LOC["Amazon Location Service<br/>kohra-radar-map + API key"]
+    CW["CloudWatch Logs<br/>14-day retention, no raw coords"]
   end
 
   OM["Open-Meteo forecast API"]
-  SEED["Operator scripts<br/>seed-sim / simulate-live"]
+  SEED["Operator scripts<br/>seed-sim / simulate-live / simulate-highway"]
 
   AMP -->|"serves app"| UI
-  UI -->|"GET /v1/fog?source=LIVE or SIM"| APIGW
-  UI -->|"POST /v1/reports"| APIGW
-  UI -->|"GET /v1/landmarks"| APIGW
+  UI -->|"GET /v1/fog, /v1/landmarks, /v1/hazards<br/>POST /v1/reports, /v1/hazards"| APIGW
+  UI <-->|"WSS pos / hazard / ping / state / alerts"| WSAPI
   APIGW --> POST
   APIGW --> FOG
   APIGW --> LAND
+  APIGW --> HZHTTP
+  WSAPI --> WSFN
   POST -->|"PutItem REPORT#LIVE"| DDB
   FOG -->|"Query reports, GetItem forecast"| DDB
+  HZHTTP --> CDDB
+  WSFN -->|"Upsert/query vehicles, hazards, events"| CDDB
+  WSFN -->|"In-process fuseCell (30 s cache)"| DDB
   EB --> REFRESH
   REFRESH -->|"GET 3x3 visibility forecast"| OM
   REFRESH -->|"PutItem FORECAST"| DDB
   UI -->|"style descriptor + tiles"| LOC
-  SEED -.->|"PutItem REPORT#SIM with source SIM"| DDB
+  SEED -.->|"PutItem REPORT#SIM"| DDB
+  SEED -.->|"9 real WSS connections (source=SIM)"| WSAPI
   POST -.-> CW
   FOG -.-> CW
-  LAND -.-> CW
-  REFRESH -.-> CW
+  WSFN -.-> CW
 ```
+
+### Convoy Guard scaling note (geohash-prefix sharding)
+
+For the single-city hackathon demo (`<= 50` vehicles), Convoy Guard stores all active vehicles under one DynamoDB partition (`PK = REGION#patna`, `SK = VEH#<vehicleId>`) and queries + filters in Lambda. **This does not scale to thousands of vehicles or pan-India.** For production scale, shard `Vehicles` and `Hazards` by geohash prefix (e.g. `REGION#<geohash5>`), query only the sender's cell plus its 8 neighbours within the alert radius, and index hazards spatially.
 
 ### AWS services used and why
 
@@ -633,20 +644,22 @@ of hiding it. These are the limits you should know before trusting anything on t
   expiry on the stored forecast) and the drawer shows how many minutes ago it was fetched;
   with no forecast at all the prior is uniform and confidence stays low.
 
+### Convoy Guard honest limitations
+
+- **Only detects participating apps.** Convoy Guard only sees phones actively running the Convoy tab with location allowed; non-participating cars, trucks, bikes, and pedestrians are invisible.
+- **No lane-level positioning.** Phone GPS (~3–10 m accuracy, ~1 Hz) cannot tell lanes apart. The ±20 m cross-track corridor test can misjudge parallel carriageways, service roads, slip roads, and flyovers as the same lane.
+- **Oncoming and cross traffic are not alerted.** Oncoming vehicles (`|heading diff| > 150°`) are drawn dimmed on the radar but do not trigger collision alerts in this MVP; cross traffic is excluded.
+- **Noisy GPS speed & braking detection.** Phone GPS speed at 1 Hz is noisy. Although smoothed with a 3-sample median filter, sudden-braking detection can still false-trigger or miss real stops (accelerometer fusion is future work).
+- **Network latency adds delay.** Alerts travel phone -> API Gateway WebSocket -> Lambda -> DynamoDB -> `PostToConnection` -> phone. Warm RTT measured from India to `ap-south-1` was ~170 ms, while cold starts and poor cellular links add extra delay.
+- **Fog visibility is an estimate, not a sensor measurement.** Convoy Guard uses the conservative `p10` from Part 1's crowd-and-Open-Meteo Bayesian fusion (cached 30 s per cell). When fog data is unavailable, no fog adjustment is applied.
+- **Simulated evaluation only.** Both the offline `eval-convoy` table and the 9-vehicle `simulate-highway` runs use synthetic positions along a hand-defined Patna fallback polyline (`data/corridor/patna-corridor.json`, because Overpass returned 502). Real driving conditions, multipath GPS, and real human reaction times have not been field-tested.
+- **Not a safety system.** Convoy Guard is a supplementary hackathon prototype and must never replace driver attention, safe speed, or vehicle safety systems. Do not interact with your phone while driving.
+
 ### Deployment and verification status
 
-- **Not yet executed against AWS:** `sam deploy`, the live API Gateway/Lambda/DynamoDB
-  behavior, a real Lambda call to Open-Meteo, the real Amazon Location map and tiles,
-  Amplify Hosting deployment, CORS lock to the Amplify origin, seeded SIM data in the real
-  table, the AWS Budget alert and the real-phone E2E test. The workspace had no AWS
-  credentials, so those steps exist only as commands in [DEPLOY.md](DEPLOY.md), written
-  from current AWS documentation and CLI help. The phone report flow was verified in a
-  desktop browser with stubbed geolocation against a local mock server, not on a handset.
-- **Verified locally:** 243 unit tests (core 92, API 49, web 102), typecheck, ESLint,
-  Prettier, production Vite build, `sam validate --lint`, `sam build`, `npm run eval`, and
-  dry-run outputs of the seeding scripts. The web UI was exercised in a browser at 360 px
-  and desktop widths in English and Hindi with stubbed GPS and the public MapLibre demo
-  basemap as the dev fallback.
+- **Deployed & smoke-tested on AWS (`ap-south-1`):** `kohra-radar` SAM stack including HTTP API, WebSocket API (`wss://s90blde426.execute-api.ap-south-1.amazonaws.com/prod`), all 11 Lambdas, all 5 DynamoDB TTL tables, EventBridge refresh rule, Open-Meteo fetch (`sampleCount: 9`), Amazon Location map/key (`HTTP 200`), and 9-vehicle live WebSocket `cruise`, `hazard`, and `brake` scenarios.
+- **Verified locally:** **282 unit tests** (`@kohra/core` 119, `@kohra/api` 57, `@kohra/web` 106), typecheck, ESLint, Prettier, production Vite build, `sam validate --lint`, `sam build`, `npm run eval`, and `npm run eval-convoy`.
+- **Still pending (manual):** Amplify Hosting deployment of `web/dist`, locking CORS to the Amplify origin, AWS Budget alert, `--fog=thick` DynamoDB re-seed after refreshing `aws login --profile kohra`, and real-phone E2E testing on a handset.
 - **Smaller limits:** `web/dist` is about 1.27 MB of JavaScript (353 kB gzip), mostly
   MapLibre GL JS; map tiles need a network connection and there is no offline tile cache
   (the app only shows an offline notice). "Updated just now" comes from when the API built

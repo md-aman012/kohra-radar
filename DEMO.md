@@ -25,6 +25,18 @@ timer before recording and trim words (never the Simulated labels) if you run lo
 | 2:10-2:40 | Architecture on AWS       | Diagram naming Amplify Hosting, API Gateway, Lambda, DynamoDB, EventBridge, Amazon Location, SAM |
 | 2:40-3:00 | Honest limitations + next | Six limitations, then what comes next                                                            |
 
+## Updated 3:00 dual-part beat sheet (Fog Map + Convoy Guard)
+
+| Time      | Beat                      | Must show                                                                                                              |
+| --------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| 0:00-0:20 | Problem                   | Hyperlocal fog + blind highway driving in Patna; forecasts are too coarse                                              |
+| 0:20-0:50 | Part 1: Fog Map           | Live Patna map on Amazon Location tiles, confidence legend, EN/HI toggle, cell drawer prior-vs-posterior chart         |
+| 0:50-1:15 | Part 1: One-tap report    | Phone: GPS -> landmark ladder -> tap -> confirm -> thank-you interval (clearly state LIVE vs test location)            |
+| 1:15-1:45 | Part 2: Convoy Guard live | Switch to `[Convoy]` tab -> Safety notice -> **Join simulated highway** while `simulate-highway --scenario=brake` runs |
+| 1:45-2:15 | Brake + Fog + Why panel   | Lead vehicle brakes hard -> red **Hard braking ahead!** alert + spoken warning -> open **Fog & risk details** chart    |
+| 2:15-2:40 | Hazard + AWS architecture | Tap **Stopped vehicle** (show 5 s Undo) -> unified Mermaid architecture diagram (HTTP + WebSocket + 5 TTL tables)      |
+| 2:40-3:00 | Honest limitations + next | Participating apps only, ~3-10 m GPS (no lane level), oncoming unalerted, simulated eval only, geohash sharding next   |
+
 ## Before you record
 
 ### Accounts and deployment
