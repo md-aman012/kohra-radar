@@ -25,6 +25,7 @@ import {
 } from "@kohra/core";
 import { useConvoySocket } from "../hooks/useConvoySocket.js";
 import { useVoiceAlerts } from "../hooks/useVoiceAlerts.js";
+import { confidenceLabel } from "../i18n.js";
 import { useI18n } from "../i18n-context.js";
 import {
   ensureRotatingVehicleId,
@@ -39,8 +40,9 @@ import type {
   ConvoyNeighbour,
   ConvoyStateMessage,
 } from "../lib/convoy-types.js";
-import { formatDistance } from "../lib/format.js";
+import { formatDistance, formatVisibility } from "../lib/format.js";
 import { ConvoyRadarCanvas } from "./ConvoyRadarCanvas.js";
+import { FusionChart } from "./FusionChart.js";
 
 const CORRIDOR = buildCorridorMetric(PATNA_SIM_CORRIDOR);
 const SAFETY_KEY = "kohra.convoy.safetyAccepted.v1";
@@ -61,7 +63,7 @@ export interface ConvoyScreenProps {
 }
 
 export function ConvoyScreen({ apiUrl, wsUrl, online }: ConvoyScreenProps) {
-  const { lang, t } = useI18n();
+  const { lang, t, units } = useI18n();
 
   const [safetyAccepted, setSafetyAccepted] = useState<boolean>(() => {
     try {
@@ -73,6 +75,7 @@ export function ConvoyScreen({ apiUrl, wsUrl, online }: ConvoyScreenProps) {
   const [voiceEnabled, setVoiceEnabled] = useState(true);
   const [demoMode, setDemoMode] = useState(false);
   const [debugOpen, setDebugOpen] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
 
   const [egoPos, setEgoPos] = useState({
     lat: CITY.center.lat,
@@ -414,8 +417,21 @@ export function ConvoyScreen({ apiUrl, wsUrl, online }: ConvoyScreenProps) {
 
   const fogText =
     fogCell?.available && fogCell.visibilityP10M !== null
-      ? t("convoyFogLabel", { vis: formatDistance(fogCell.visibilityP10M) })
+      ? `${t("convoyFogLabel", { vis: formatVisibility(fogCell.visibilityP10M, units) })}${
+          fogCell.level ? ` (${confidenceLabel(lang, fogCell.level)})` : ""
+        }`
       : t("convoyFogUnknown");
+
+  const topRiskNeighbour = useMemo<ConvoyNeighbour | null>(() => {
+    let best: ConvoyNeighbour | null = null;
+    for (const n of neighbours) {
+      if (n.risk.level === "none") continue;
+      if (best === null || RISK_ORDER[n.risk.level] > RISK_ORDER[best.risk.level]) {
+        best = n;
+      }
+    }
+    return best;
+  }, [neighbours]);
 
   if (!wsUrl) {
     return (
@@ -559,12 +575,68 @@ export function ConvoyScreen({ apiUrl, wsUrl, online }: ConvoyScreenProps) {
           <button
             type="button"
             className="convoy-debug-btn"
+            onClick={() => setDetailsOpen((v) => !v)}
+            aria-expanded={detailsOpen}
+          >
+            {t("convoyWhyToggle")}
+          </button>
+          <button
+            type="button"
+            className="convoy-debug-btn"
             onClick={() => setDebugOpen((v) => !v)}
             aria-expanded={debugOpen}
           >
             {t("convoyDebugToggle")}
           </button>
         </div>
+
+        {detailsOpen ? (
+          <div className="convoy-detail-card">
+            <h3>{t("convoyWhyTitle")}</h3>
+            {topRiskNeighbour !== null ? (
+              <>
+                <ul className="convoy-why-list">
+                  {topRiskNeighbour.risk.reasons.map((reason, idx) => (
+                    <li key={idx}>{reason}</li>
+                  ))}
+                </ul>
+                {topRiskNeighbour.risk.fogFactor > 0 ? (
+                  <p className="muted small">
+                    {t("convoyFogFactorNote", {
+                      pct: Math.round(topRiskNeighbour.risk.fogFactor * 100),
+                    })}
+                  </p>
+                ) : null}
+              </>
+            ) : (
+              <p className="muted small">{t("convoyWhyEmpty")}</p>
+            )}
+
+            {fogCell?.available &&
+            fogCell.visibilityP10M !== null &&
+            fogCell.medianM !== null &&
+            fogCell.medianM !== undefined ? (
+              <p className="small">
+                {t("convoyFogSummary", {
+                  median: formatVisibility(fogCell.medianM, units),
+                  p10: formatVisibility(fogCell.visibilityP10M, units),
+                  conf: fogCell.level ? confidenceLabel(lang, fogCell.level) : "—",
+                  n: fogCell.reportCount,
+                })}
+              </p>
+            ) : (
+              <p className="muted small">{t("convoyFogNoData")}</p>
+            )}
+
+            {fogCell?.prior && fogCell.posterior && fogCell.binEdgesM ? (
+              <FusionChart
+                prior={fogCell.prior}
+                posterior={fogCell.posterior}
+                binEdgesM={fogCell.binEdgesM}
+              />
+            ) : null}
+          </div>
+        ) : null}
 
         {debugOpen ? (
           <div className="convoy-debug-panel">

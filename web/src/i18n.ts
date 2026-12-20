@@ -202,6 +202,14 @@ export const EN = {
   convoyLimitations:
     "Prototype limitations: only detects phones running this app. GPS (~3–10 m, 1 Hz) cannot tell lanes, flyovers, or parallel carriageways. Oncoming and cross traffic are shown but not alerted. GPS speed is noisy and network lag adds delay. Fog visibility is a crowd+forecast estimate. Evaluated on simulated data only.",
   convoyPausedBanner: "Radar paused while tab is hidden to save battery.",
+  convoyWhyToggle: "Fog & risk details",
+  convoyWhyTitle: "Why this risk level?",
+  convoyWhyEmpty: "No forward same-lane collision risk detected right now.",
+  convoyFogSummary:
+    "Fog estimate: median ~{median}, conservative p10 ~{p10} ({conf} confidence, {n} reports).",
+  convoyFogNoData:
+    "Fog visibility unavailable here — no fog adjustment is applied to TTC thresholds.",
+  convoyFogFactorNote: "Fog margin widening active (+{pct}% on TTC thresholds).",
 } as const;
 
 export type MessageKey = keyof typeof EN;
@@ -394,6 +402,12 @@ export const HI: Record<MessageKey, string> = {
   convoyLimitations:
     "प्रोटोटाइप सीमाएँ: केवल इस ऐप वाले फ़ोन दिखते हैं। GPS (~3–10 मी, 1 Hz) लेन, फ्लाईओवर या समानांतर सड़क नहीं पहचान सकता। सामने से आने वाले और क्रॉस ट्रैफ़िक पर अलर्ट नहीं है। GPS गति में शोर और नेटवर्क देरी संभव है। कोहरा अनुमान केवल भीड़+पूर्वानुमान है। केवल सिम्युलेटेड डेटा पर जाँचा गया।",
   convoyPausedBanner: "बैटरी बचाने के लिए टैब छिपा होने पर रडार रुका है।",
+  convoyWhyToggle: "कोहरा और जोखिम विवरण",
+  convoyWhyTitle: "यह जोखिम स्तर क्यों?",
+  convoyWhyEmpty: "अभी आगे समान लेन में कोई टकराव जोखिम नहीं दिख रहा।",
+  convoyFogSummary: "कोहरा अनुमान: मध्य ~{median}, सतर्क p10 ~{p10} ({conf} विश्वास, {n} रिपोर्ट)।",
+  convoyFogNoData: "यहाँ कोहरा डेटा उपलब्ध नहीं — TTC सीमाओं में कोहरा समायोजन नहीं किया गया।",
+  convoyFogFactorNote: "कोहरा सुरक्षा मार्जिन सक्रिय (TTC सीमाओं में +{pct}%)।",
 };
 
 export const MESSAGES: Record<Lang, Record<MessageKey, string>> = { en: EN, hi: HI };
