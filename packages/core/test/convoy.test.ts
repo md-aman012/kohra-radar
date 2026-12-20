@@ -3,22 +3,27 @@ import {
   applyRiskHysteresis,
   assessCollisionRisk,
   bearingDeg,
+  buildCorridorMetric,
   CITY,
   computeFogFactor,
   computeRelativeState,
   computeTtc,
   createAlertDedupeState,
   createBrakeDetectorState,
+  createSeededRng,
   detectBrakesInSeries,
   evaluateAlertDedupe,
   evaluateHazardRelevance,
   formatConvoyScenarioTable,
   haversineMeters,
+  nextGaussian,
   normalizeAngleDeg,
+  PATNA_SIM_CORRIDOR,
   projectToLocalMeters,
   RISK_ORDER,
   roundConvoyCoord,
   runConvoyScenarioTable,
+  sampleCorridor,
   signedAngleDiffDeg,
   stoppingDistanceMeters,
   unprojectFromLocalMeters,
@@ -394,5 +399,23 @@ describe("convoy scenario table helper", () => {
     expect(md).toContain("Cruise (clear)");
     expect(md).toContain("Hard brake ahead (clear)");
     expect(md).toContain("Closing (thick fog 100 m)");
+  });
+});
+
+describe("convoy corridor polyline helpers", () => {
+  it("samples positions and headings in both directions along the Patna sim corridor", () => {
+    const corridor = buildCorridorMetric(PATNA_SIM_CORRIDOR);
+    expect(corridor.totalLengthM).toBeGreaterThan(4500);
+    const fwd = sampleCorridor(corridor, 1000, 1);
+    const rev = sampleCorridor(corridor, 1000, -1);
+    expect(fwd.lat).toBeCloseTo(rev.lat, 6);
+    expect(fwd.lon).toBeCloseTo(rev.lon, 6);
+    expect(Math.abs(signedAngleDiffDeg(rev.headingDeg, fwd.headingDeg))).toBeCloseTo(180, 1);
+  });
+
+  it("produces deterministic Gaussian samples for a fixed seed", () => {
+    const r1 = createSeededRng(42);
+    const r2 = createSeededRng(42);
+    expect(nextGaussian(r1)).toBeCloseTo(nextGaussian(r2), 10);
   });
 });

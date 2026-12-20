@@ -1,0 +1,14 @@
+{
+  "id": "patna-sim-corridor",
+  "name": "Patna East-West Simulated Highway Corridor (synthetic fallback)",
+  "dataSource": "fallback-synthetic",
+  "note": "Overpass API returned 502 / non-JSON during Phase C fetch. This hand-defined ~5.5 km polyline with a gentle bend stays inside CITY.bbox along the Patna riverfront axis and is strictly SIMULATED geometry.",
+  "points": [
+    { "lat": 25.622, "lon": 85.105 },
+    { "lat": 25.6223, "lon": 85.118 },
+    { "lat": 25.6232, "lon": 85.13 },
+    { "lat": 25.6254, "lon": 85.14 },
+    { "lat": 25.6262, "lon": 85.15 },
+    { "lat": 25.626, "lon": 85.16 }
+  ]
+}

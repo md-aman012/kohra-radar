@@ -7,3 +7,4 @@ export * from "./braking.js";
 export * from "./hazard.js";
 export * from "./alerts.js";
 export * from "./scenario.js";
+export * from "./corridor.js";

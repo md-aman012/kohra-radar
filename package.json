@@ -18,8 +18,10 @@
     "build": "npm run build --workspaces --if-present",
     "fetch-landmarks": "tsx scripts/fetch-landmarks.ts",
     "eval": "tsx scripts/evaluate.ts",
+    "eval-convoy": "tsx scripts/evaluate-convoy.ts",
     "seed-sim": "tsx scripts/seed-sim.ts",
     "simulate-live": "tsx scripts/simulate-live.ts",
+    "simulate-highway": "tsx scripts/simulate-highway.ts",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
